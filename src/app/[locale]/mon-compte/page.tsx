@@ -1,11 +1,13 @@
 // src/app/[locale]/mon-compte/page.tsx
 
-import { setRequestLocale } from "next-intl/server";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import AccountDashboard from "@/components/account/AccountDashboard";
 import { Container } from "@/components/layout/container";
 import { isAdminEmail } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
+import { createMetadata } from "@/lib/seo";
 import { listQuizResults, toQuizResultDTOs } from "@/lib/quiz-results";
 import { supabaseAdmin } from "@/lib/supabase";
 import { requireUserPageAccess } from "@/lib/user-auth";
@@ -20,6 +22,20 @@ type Props = {
     locale: string;
   }>;
 };
+
+// Private page (signed-out visitors, including Googlebot, are redirected to
+// the login page): never index it.
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "AccountPage.dashboard" });
+
+  return createMetadata({
+    title: t("badge"),
+    path: `/${locale}/mon-compte`,
+    locale,
+    noIndex: true,
+  });
+}
 
 // A problem with the quiz tables must not take the whole account page down.
 async function loadQuizResults(userId: string) {

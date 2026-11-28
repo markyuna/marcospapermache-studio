@@ -26,18 +26,38 @@ const staticRoutes: RouteConfig[] = [
 
 export const revalidate = 300;
 
+type Locale = (typeof siteConfig.locales)[number];
+
+function localizedUrl(locale: Locale, path: string) {
+  return `${siteConfig.domain}/${locale}${path}`;
+}
+
+// hreflang annotations for one page, mirroring the <link rel="alternate">
+// tags createMetadata() puts in each page's <head>.
+function languageAlternates(path: string) {
+  return {
+    languages: {
+      ...Object.fromEntries(
+        siteConfig.locales.map((locale) => [locale, localizedUrl(locale, path)])
+      ),
+      "x-default": localizedUrl(siteConfig.defaultLocale as Locale, path),
+    },
+  };
+}
+
+function toDate(value?: string | null) {
+  if (!value) return undefined;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? undefined : date;
+}
+
+// Pages whose content is the artwork list; their lastmod follows the latest
+// artwork change. Other static pages carry no lastmod: stamping them with the
+// time the sitemap was generated tells Google every page changes every five
+// minutes, and Google then ignores lastmod for the whole site.
+const ARTWORK_LISTING_PATHS = new Set(["", "/sculptures"]);
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
-
-  const staticUrls: MetadataRoute.Sitemap = siteConfig.locales.flatMap((locale) =>
-    staticRoutes.map(({ path, changeFrequency, priority }) => ({
-      url: `${siteConfig.domain}/${locale}${path}`,
-      lastModified: now,
-      changeFrequency,
-      priority,
-    }))
-  );
-
   let artworks;
 
   try {
@@ -50,17 +70,41 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     throw error;
   }
 
-  const artworkUrls: MetadataRoute.Sitemap = siteConfig.locales.flatMap((locale) =>
-    artworks.map((artwork) => ({
-      url: `${siteConfig.domain}/${locale}/sculptures/${artwork.slug}`,
-      lastModified: artwork.updated_at
-        ? new Date(artwork.updated_at)
-        : artwork.created_at
-          ? new Date(artwork.created_at)
-          : now,
-      changeFrequency: "monthly" as const,
-      priority: artwork.is_featured ? 0.85 : 0.75,
+  const artworkEntries = artworks.map((artwork) => ({
+    artwork,
+    lastModified: toDate(artwork.updated_at) ?? toDate(artwork.created_at),
+  }));
+
+  const latestArtworkChange = artworkEntries.reduce<Date | undefined>(
+    (latest, { lastModified }) =>
+      lastModified && (!latest || lastModified > latest) ? lastModified : latest,
+    undefined
+  );
+
+  const staticUrls: MetadataRoute.Sitemap = siteConfig.locales.flatMap((locale) =>
+    staticRoutes.map(({ path, changeFrequency, priority }) => ({
+      url: localizedUrl(locale, path),
+      ...(ARTWORK_LISTING_PATHS.has(path) && latestArtworkChange
+        ? { lastModified: latestArtworkChange }
+        : {}),
+      changeFrequency,
+      priority,
+      alternates: languageAlternates(path),
     }))
+  );
+
+  const artworkUrls: MetadataRoute.Sitemap = siteConfig.locales.flatMap((locale) =>
+    artworkEntries.map(({ artwork, lastModified }) => {
+      const path = `/sculptures/${artwork.slug}`;
+
+      return {
+        url: localizedUrl(locale, path),
+        ...(lastModified ? { lastModified } : {}),
+        changeFrequency: "monthly" as const,
+        priority: artwork.is_featured ? 0.85 : 0.75,
+        alternates: languageAlternates(path),
+      };
+    })
   );
 
   return [...staticUrls, ...artworkUrls];

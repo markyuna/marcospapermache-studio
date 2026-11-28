@@ -339,7 +339,7 @@
   },
   "CommandePage": {
     "badge": "Order",
-    "title": "Custom creation request.",
+    "title": "Custom creation request",
     "description": "Describe your project, dimensions, budget and visual universe to begin a custom-made creation.",
     "highlights": {
       "fast": "Fast response",
@@ -430,8 +430,9 @@
   },
   "SculptureDetailPage": {
     "metadata": {
-      "fallbackTitle": "Sculpture | Marcos Papermache",
-      "fallbackDescription": "Discover a singular sculptural work by Marcos Papermache."
+      "fallbackTitle": "Sculpture",
+      "fallbackDescription": "Discover a singular sculptural work by Marcos Papermache.",
+      "titleSuffix": "Papier-mâché sculpture"
     },
     "noImage": "No image available",
     "fallbackCategory": "Sculpture",
@@ -708,7 +709,7 @@
   },
   "ContactPage": {
     "metadata": {
-      "title": "Contact | Marcos Papermache",
+      "title": "Contact",
       "description": "Contact Marcos Papermache for a custom order, an artistic collaboration or a question about a work."
     },
     "badge": "Premium contact",
@@ -811,7 +812,7 @@
     "lastUpdated": "Last updated: {date}",
     "mentionsLegales": {
       "metadata": {
-        "title": "Legal notice — Marcos Papermache",
+        "title": "Legal notice",
         "description": "Legal notice for marcospapermache.com: publisher, hosting, intellectual property and governing law."
       },
       "title": "Legal notice",
@@ -861,7 +862,7 @@
     },
     "confidentialite": {
       "metadata": {
-        "title": "Privacy policy — Marcos Papermache",
+        "title": "Privacy policy",
         "description": "Privacy policy for marcospapermache.com: data collected, purposes, processors and your GDPR rights."
       },
       "title": "Privacy policy",
@@ -939,7 +940,7 @@
   },
   "Exhibitions": {
     "metadata": {
-      "title": "Exhibitions — Marcos Papermache",
+      "title": "Exhibitions",
       "description": "Exhibitions and recognitions from the Marcos Papermache studio: galleries, art fairs and featured works in France and abroad."
     },
     "hero": {

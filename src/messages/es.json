@@ -339,7 +339,7 @@
   },
   "CommandePage": {
     "badge": "Encargo",
-    "title": "Solicitud de creación personalizada.",
+    "title": "Solicitud de creación personalizada",
     "description": "Describe tu proyecto, tus dimensiones, tu presupuesto y tu universo visual para iniciar una creación a medida.",
     "highlights": {
       "fast": "Respuesta rápida",
@@ -430,8 +430,9 @@
   },
   "SculptureDetailPage": {
     "metadata": {
-      "fallbackTitle": "Escultura | Marcos Papermache",
-      "fallbackDescription": "Descubre una obra escultórica singular de Marcos Papermache."
+      "fallbackTitle": "Escultura",
+      "fallbackDescription": "Descubre una obra escultórica singular de Marcos Papermache.",
+      "titleSuffix": "Escultura de papel maché"
     },
     "noImage": "No hay imagen disponible",
     "fallbackCategory": "Escultura",
@@ -708,7 +709,7 @@
   },
   "ContactPage": {
     "metadata": {
-      "title": "Contacto | Marcos Papermache",
+      "title": "Contacto",
       "description": "Contacta con Marcos Papermache para un encargo a medida, una colaboración artística o una pregunta sobre una obra."
     },
     "badge": "Contacto premium",
@@ -811,7 +812,7 @@
     "lastUpdated": "Última actualización: {date}",
     "mentionsLegales": {
       "metadata": {
-        "title": "Aviso legal — Marcos Papermache",
+        "title": "Aviso legal",
         "description": "Aviso legal del sitio marcospapermache.com: editor, alojamiento, propiedad intelectual y legislación aplicable."
       },
       "title": "Aviso legal",
@@ -861,7 +862,7 @@
     },
     "confidentialite": {
       "metadata": {
-        "title": "Política de privacidad — Marcos Papermache",
+        "title": "Política de privacidad",
         "description": "Política de privacidad del sitio marcospapermache.com: datos recopilados, finalidades, encargados del tratamiento y sus derechos RGPD."
       },
       "title": "Política de privacidad",
@@ -939,7 +940,7 @@
   },
   "Exhibitions": {
     "metadata": {
-      "title": "Exposiciones — Marcos Papermache",
+      "title": "Exposiciones",
       "description": "Exposiciones y reconocimientos del estudio Marcos Papermache: galerías, ferias de arte y obras presentadas en Francia y en el extranjero."
     },
     "hero": {

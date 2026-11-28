@@ -35,15 +35,10 @@ export async function generateMetadata({
   return {
     metadataBase: new URL(siteConfig.domain),
 
-    alternates: {
-      canonical: `/${locale}`,
-      languages: {
-        fr: "/fr",
-        en: "/en",
-        es: "/es",
-        "x-default": "/fr",
-      },
-    },
+    // No `alternates` here on purpose: every child page inherits them, so a
+    // layout-level canonical of `/${locale}` made any page without its own
+    // metadata (login, account…) declare the home page as its canonical.
+    // Each indexable page sets its own canonical + hreflang via createMetadata.
 
     openGraph: {
       siteName: siteConfig.name,

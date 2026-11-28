@@ -158,7 +158,7 @@ export async function generateMetadata({
   const localizedArtwork = localizeArtwork(artwork, locale);
   const coverImage = localizedArtwork.images[0]?.image_url;
 
-  const title = `${localizedArtwork.title} — Sculpture en papier mâché`;
+  const title = `${localizedArtwork.title} — ${t("metadata.titleSuffix")}`;
 
   const description = getArtworkSeoDescription({
     title: localizedArtwork.title,
@@ -233,7 +233,7 @@ export default async function SculptureDetailPage({
       url: siteConfig.domain,
       sameAs: [siteConfig.instagram],
     },
-    artform: "Sculpture en papier mâché",
+    artform: t("metadata.titleSuffix"),
     artMedium: localizedArtwork.materials || "Papier mâché",
     dateCreated: localizedArtwork.year || undefined,
     width: localizedArtwork.dimensions || undefined,

@@ -33,6 +33,13 @@ function cleanPath(path: string) {
   return path.startsWith("/") ? path : `/${path}`;
 }
 
+// Browser-tab / search-result titles read as labels, not sentences: drop a
+// single trailing period (headings such as "Imaginez votre sculpture avant de
+// lui donner vie." keep theirs on the page). An ellipsis is left alone.
+function toTitle(value: string) {
+  return value.trim().replace(/(?<!\.)\.$/, "");
+}
+
 function getLocalizedPath(path: string) {
   return cleanPath(path).replace(/^\/(fr|en|es)/, "");
 }
@@ -55,6 +62,7 @@ export function createMetadata({
   noIndex = false,
   absoluteTitle = false,
 }: SeoParams): Metadata {
+  title = toTitle(title);
   const safePath = cleanPath(path);
   const localizedPath = getLocalizedPath(safePath);
   const url = `${siteConfig.domain}${safePath}`;
