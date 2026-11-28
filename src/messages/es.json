@@ -430,7 +430,7 @@
   },
   "SculptureDetailPage": {
     "metadata": {
-      "fallbackTitle": "Escultura | Marcos Papermache",
+      "fallbackTitle": "Escultura",
       "fallbackDescription": "Descubre una obra escultórica singular de Marcos Papermache.",
       "titleSuffix": "Escultura de papel maché"
     },
@@ -709,7 +709,7 @@
   },
   "ContactPage": {
     "metadata": {
-      "title": "Contacto | Marcos Papermache",
+      "title": "Contacto",
       "description": "Contacta con Marcos Papermache para un encargo a medida, una colaboración artística o una pregunta sobre una obra."
     },
     "badge": "Contacto premium",
@@ -812,7 +812,7 @@
     "lastUpdated": "Última actualización: {date}",
     "mentionsLegales": {
       "metadata": {
-        "title": "Aviso legal — Marcos Papermache",
+        "title": "Aviso legal",
         "description": "Aviso legal del sitio marcospapermache.com: editor, alojamiento, propiedad intelectual y legislación aplicable."
       },
       "title": "Aviso legal",
@@ -862,7 +862,7 @@
     },
     "confidentialite": {
       "metadata": {
-        "title": "Política de privacidad — Marcos Papermache",
+        "title": "Política de privacidad",
         "description": "Política de privacidad del sitio marcospapermache.com: datos recopilados, finalidades, encargados del tratamiento y sus derechos RGPD."
       },
       "title": "Política de privacidad",
@@ -940,7 +940,7 @@
   },
   "Exhibitions": {
     "metadata": {
-      "title": "Exposiciones — Marcos Papermache",
+      "title": "Exposiciones",
       "description": "Exposiciones y reconocimientos del estudio Marcos Papermache: galerías, ferias de arte y obras presentadas en Francia y en el extranjero."
     },
     "hero": {
