@@ -1,10 +1,12 @@
 // src/app/[locale]/connexion/page.tsx
 
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import CustomerLoginForm from "@/components/account/CustomerLoginForm";
 import { routing } from "@/i18n/routing";
+import { createMetadata } from "@/lib/seo";
 
 type Props = {
   params: Promise<{
@@ -14,6 +16,21 @@ type Props = {
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
+}
+
+// Utility page: keep it out of Google's index (it has no search value and
+// otherwise shows up under "Alternate page with proper canonical tag").
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "AccountPage.login" });
+
+  return createMetadata({
+    title: t("title"),
+    description: t("description"),
+    path: `/${locale}/connexion`,
+    locale,
+    noIndex: true,
+  });
 }
 
 export default async function ConnexionPage({ params }: Props) {

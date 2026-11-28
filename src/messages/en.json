@@ -431,7 +431,8 @@
   "SculptureDetailPage": {
     "metadata": {
       "fallbackTitle": "Sculpture | Marcos Papermache",
-      "fallbackDescription": "Discover a singular sculptural work by Marcos Papermache."
+      "fallbackDescription": "Discover a singular sculptural work by Marcos Papermache.",
+      "titleSuffix": "Papier-mâché sculpture"
     },
     "noImage": "No image available",
     "fallbackCategory": "Sculpture",
