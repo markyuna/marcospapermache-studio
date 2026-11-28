@@ -339,7 +339,7 @@
   },
   "CommandePage": {
     "badge": "Commande",
-    "title": "Demande de création personnalisée.",
+    "title": "Demande de création personnalisée",
     "description": "Décrivez votre projet, vos dimensions, votre budget et votre univers visuel pour lancer une création sur mesure.",
     "highlights": {
       "fast": "Réponse rapide",

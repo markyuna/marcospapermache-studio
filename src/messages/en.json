@@ -339,7 +339,7 @@
   },
   "CommandePage": {
     "badge": "Order",
-    "title": "Custom creation request.",
+    "title": "Custom creation request",
     "description": "Describe your project, dimensions, budget and visual universe to begin a custom-made creation.",
     "highlights": {
       "fast": "Fast response",
