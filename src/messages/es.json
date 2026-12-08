@@ -457,6 +457,62 @@
       "play": "Reanudar el desplazamiento"
     }
   },
+  "RoomPreview": {
+    "button": "Ver en mi casa",
+    "buttonHint": "Coloca esta escultura en una foto de tu interior",
+    "title": "«{title}» en tu casa",
+    "subtitle": "Prueba la escultura con tu decoración",
+    "stageLabel": "Vista de «{title}» en tu habitación. Arrastra para mover, flechas para ajustar, + y − para el tamaño.",
+    "intro": {
+      "title": "Imagínala en tu casa",
+      "steps": {
+        "photo": "Haz una foto del lugar donde la imaginas: una pared, una consola, una estantería…",
+        "adjust": "Coloca la escultura y ajusta su tamaño, orientación y luz.",
+        "save": "Descarga o comparte el resultado."
+      },
+      "choose": "Elegir una foto",
+      "tip": "Consejo: haz la foto de frente, a la altura del mueble y con luz suave."
+    },
+    "privacy": "Tu foto se queda en tu dispositivo: nunca se envía a nuestros servidores.",
+    "gestureHint": "Arrastra para mover · rueda o pellizco para el tamaño · dos dedos para girar",
+    "sizeValue": "≈ {cm} cm",
+    "shareText": "«{title}» de Marcos Paper Mâché, en mi casa",
+    "tools": {
+      "size": "Tamaño",
+      "rotation": "Girar",
+      "light": "Luz",
+      "flip": "Espejo",
+      "shadow": "Sombra",
+      "realSize": "Tamaño real",
+      "backToRealSize": "Volver al tamaño real"
+    },
+    "actions": {
+      "changePhoto": "Foto",
+      "download": "Descargar",
+      "share": "Compartir",
+      "close": "Cerrar"
+    },
+    "calibrate": {
+      "help": "Coloca los dos puntos en los extremos de algo de la foto cuyo tamaño conozcas (una puerta, una mesa…) e indica su longitud.",
+      "length": "Longitud de la referencia (cm)",
+      "presets": {
+        "door": "Altura de puerta · {cm} cm",
+        "table": "Altura de mesa · {cm} cm",
+        "a4": "Folio A4 · {cm} cm"
+      },
+      "depthNote": "Para un tamaño exacto, la referencia debe estar a la misma distancia que el lugar donde colocas la escultura.",
+      "pointA": "Primer punto de referencia",
+      "pointB": "Segundo punto de referencia",
+      "apply": "Aplicar",
+      "cancel": "Cancelar",
+      "applied": "Tamaño real aplicado: {cm} cm de alto"
+    },
+    "errors": {
+      "load": "No se puede abrir esta foto. Prueba con una imagen JPG o PNG.",
+      "cutout": "No se ha podido cargar la imagen de la escultura. Inténtalo de nuevo en un momento.",
+      "export": "No se ha podido crear la imagen. Inténtalo de nuevo."
+    }
+  },
   "SculptureCard": {
     "status": {
       "sold": "Vendida",

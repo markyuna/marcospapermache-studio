@@ -13,6 +13,8 @@ import {
   Upload,
 } from "lucide-react";
 
+import ArtworkCutoutManager from "@/components/admin/ArtworkCutoutManager";
+
 type ArtworkImage = {
   id: string;
   artwork_id: string;
@@ -79,6 +81,7 @@ type Artwork = {
   story_content_en: string | null;
   story_content_es: string | null;
   story_video_url: string | null;
+  cutout_url: string | null;
 
   artwork_images: ArtworkImage[];
   artwork_story_images: ArtworkStoryImage[];
@@ -1027,6 +1030,14 @@ export default function ArtworkDetailManager({ artwork }: Props) {
                 </button>
               </form>
             </div>
+
+            {/* "Voir chez moi" cut-out */}
+            <ArtworkCutoutManager
+              artworkId={artwork.id}
+              title={artwork.title}
+              cutoutUrl={artwork.cutout_url}
+              dimensions={artwork.dimensions}
+            />
 
             {/* Story images grid */}
             <div className="rounded-2xl border border-black/5 bg-paper-surface p-5 shadow-sm">

@@ -57,6 +57,7 @@ type Artwork = {
   story_content_en: string | null;
   story_content_es: string | null;
   story_video_url: string | null;
+  cutout_url: string | null;
   artwork_images: ArtworkImage[];
   artwork_story_images: ArtworkStoryImage[];
 };
@@ -104,6 +105,7 @@ async function getArtworkById(id: string): Promise<Artwork | null> {
       story_content_en,
       story_content_es,
       story_video_url,
+      cutout_url,
       artwork_images (
         id,
         artwork_id,

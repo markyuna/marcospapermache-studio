@@ -457,6 +457,62 @@
       "play": "Resume scrolling"
     }
   },
+  "RoomPreview": {
+    "button": "See it in my home",
+    "buttonHint": "Place this sculpture on a photo of your interior",
+    "title": "“{title}” in your home",
+    "subtitle": "Try the sculpture with your decor",
+    "stageLabel": "Preview of “{title}” in your room. Drag to move, arrow keys to adjust, + and − to resize.",
+    "intro": {
+      "title": "Picture it in your home",
+      "steps": {
+        "photo": "Take a photo of the spot you have in mind: a wall, a sideboard, a shelf…",
+        "adjust": "Place the sculpture, then adjust its size, orientation and light.",
+        "save": "Download or share the result."
+      },
+      "choose": "Choose a photo",
+      "tip": "Tip: shoot straight on, at furniture height, in soft light."
+    },
+    "privacy": "Your photo stays on your device: it is never sent to our servers.",
+    "gestureHint": "Drag to move · scroll or pinch to resize · two fingers to rotate",
+    "sizeValue": "≈ {cm} cm",
+    "shareText": "“{title}” by Marcos Paper Mâché, in my home",
+    "tools": {
+      "size": "Size",
+      "rotation": "Rotate",
+      "light": "Light",
+      "flip": "Mirror",
+      "shadow": "Shadow",
+      "realSize": "Real size",
+      "backToRealSize": "Back to real size"
+    },
+    "actions": {
+      "changePhoto": "Photo",
+      "download": "Download",
+      "share": "Share",
+      "close": "Close"
+    },
+    "calibrate": {
+      "help": "Put the two points at the ends of something in the photo whose size you know (a door, a table…), then enter its length.",
+      "length": "Reference length (cm)",
+      "presets": {
+        "door": "Door height · {cm} cm",
+        "table": "Table height · {cm} cm",
+        "a4": "A4 sheet · {cm} cm"
+      },
+      "depthNote": "For an accurate size, the reference must be at the same distance as the spot where you place the sculpture.",
+      "pointA": "First reference point",
+      "pointB": "Second reference point",
+      "apply": "Apply",
+      "cancel": "Cancel",
+      "applied": "Real size applied: {cm} cm tall"
+    },
+    "errors": {
+      "load": "This photo can’t be opened. Try a JPG or PNG image.",
+      "cutout": "The sculpture image couldn’t be loaded. Please try again shortly.",
+      "export": "The image couldn’t be created. Please try again."
+    }
+  },
   "SculptureCard": {
     "status": {
       "sold": "Sold",

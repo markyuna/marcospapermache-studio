@@ -64,6 +64,9 @@ export type Artwork = {
   story_content_es: string | null;
   story_video_url: string | null;
 
+  /** Transparent cut-out used by the "Voir chez moi" room preview. */
+  cutout_url: string | null;
+
   images: ArtworkImage[];
   story_images: ArtworkStoryImage[];
 };

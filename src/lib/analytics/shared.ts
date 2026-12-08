@@ -36,6 +36,10 @@ export const EVENT_CATALOG = {
   email_click: { label: "Clic sur l’adresse e-mail", conversion: true },
   phone_click: { label: "Clic sur le téléphone", conversion: false },
   file_download: { label: "Téléchargement de fichier", conversion: false },
+  room_preview_opened: { label: "Voir chez moi : ouvert", conversion: false },
+  room_preview_photo: { label: "Voir chez moi : photo ajoutée", conversion: false },
+  room_preview_real_size: { label: "Voir chez moi : taille réelle calibrée", conversion: false },
+  room_preview_saved: { label: "Voir chez moi : image téléchargée / partagée", conversion: false },
 } as const satisfies Record<string, { label: string; conversion: boolean }>;
 
 export type KnownEventName = keyof typeof EVENT_CATALOG;
