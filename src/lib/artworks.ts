@@ -48,6 +48,7 @@ type ArtworkRow = {
   story_content_en: string | null;
   story_content_es: string | null;
   story_video_url: string | null;
+  cutout_url: string | null;
 
   images:
     | {
@@ -124,6 +125,7 @@ const artworkSelect = `
   story_content_en,
   story_content_es,
   story_video_url,
+  cutout_url,
   images:artwork_images(
     id,
     artwork_id,

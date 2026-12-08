@@ -457,6 +457,62 @@
       "play": "Reprendre le défilement"
     }
   },
+  "RoomPreview": {
+    "button": "Voir chez moi",
+    "buttonHint": "Placez cette sculpture sur une photo de votre intérieur",
+    "title": "«\u00A0{title}\u00A0» chez vous",
+    "subtitle": "Essayez la sculpture dans votre décoration",
+    "stageLabel": "Aperçu de «\u00A0{title}\u00A0» dans votre pièce. Glissez pour déplacer, flèches pour ajuster, + et − pour la taille.",
+    "intro": {
+      "title": "Imaginez-la dans votre intérieur",
+      "steps": {
+        "photo": "Prenez en photo l’endroit où vous l’imaginez\u00A0: un mur, une console, une étagère…",
+        "adjust": "Placez la sculpture, puis ajustez sa taille, son orientation et sa lumière.",
+        "save": "Téléchargez ou partagez le résultat."
+      },
+      "choose": "Choisir une photo",
+      "tip": "Astuce\u00A0: photographiez de face, à hauteur du meuble, avec une lumière douce."
+    },
+    "privacy": "Votre photo reste sur votre appareil\u00A0: elle n’est jamais envoyée sur nos serveurs.",
+    "gestureHint": "Glissez pour déplacer · molette ou pincement pour la taille · deux doigts pour tourner",
+    "sizeValue": "≈ {cm} cm",
+    "shareText": "«\u00A0{title}\u00A0» de Marcos Paper Mâché, chez moi",
+    "tools": {
+      "size": "Taille",
+      "rotation": "Rotation",
+      "light": "Lumière",
+      "flip": "Miroir",
+      "shadow": "Ombre",
+      "realSize": "Taille réelle",
+      "backToRealSize": "Revenir à la taille réelle"
+    },
+    "actions": {
+      "changePhoto": "Photo",
+      "download": "Télécharger",
+      "share": "Partager",
+      "close": "Fermer"
+    },
+    "calibrate": {
+      "help": "Placez les deux points aux extrémités d’un objet de la photo dont vous connaissez la taille (une porte, une table…), puis indiquez sa longueur.",
+      "length": "Longueur de la référence (cm)",
+      "presets": {
+        "door": "Hauteur de porte · {cm} cm",
+        "table": "Hauteur de table · {cm} cm",
+        "a4": "Feuille A4 · {cm} cm"
+      },
+      "depthNote": "Pour une taille juste, la référence doit se trouver à la même distance que l’endroit où vous placez la sculpture.",
+      "pointA": "Premier point de la référence",
+      "pointB": "Second point de la référence",
+      "apply": "Appliquer",
+      "cancel": "Annuler",
+      "applied": "Taille réelle appliquée\u00A0: {cm} cm de haut"
+    },
+    "errors": {
+      "load": "Impossible d’ouvrir cette photo. Essayez une image JPG ou PNG.",
+      "cutout": "L’image de la sculpture n’a pas pu être chargée. Réessayez dans un instant.",
+      "export": "Impossible de créer l’image. Réessayez."
+    }
+  },
   "SculptureCard": {
     "status": {
       "sold": "Vendue",

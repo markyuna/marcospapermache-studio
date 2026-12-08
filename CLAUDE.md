@@ -49,6 +49,7 @@ Public:
 Admin (all require `requireAdmin()` from `src/lib/admin-auth.ts`):
 - `/api/admin/artworks` — artwork CRUD
 - `/api/admin/artworks/[id]/images` — image upload/delete per artwork
+- `/api/admin/artworks/[id]/cutout` — upload/delete the transparent cut-out used by "Voir chez moi"
 - `/api/admin/commandes/[id]` — order detail & status updates
 - `/api/admin/analytics/realtime` — live visitors + latest visits (polled by the dashboard)
 - `/api/admin/analytics/sessions/[id]` — page-by-page journey of one visit
@@ -76,6 +77,13 @@ Cookieless, first-party audience measurement (replaced Microsoft Clarity):
 - Ingestion: `src/lib/analytics/collect.ts` — daily-rotating visitor hash (no IP/UA stored), 30-min sessions, bots dropped. Recording is off in dev and on Vercel previews unless `ANALYTICS_ENABLED=1`.
 - Dashboard queries: `src/lib/analytics/dashboard.ts`; UI in `src/components/admin/analytics/`. Period/filters are URL search params on `/admin/analytics`.
 - Admin browsers are excluded via the `mp_analytics_ignore` localStorage flag (set automatically on admin pages, toggle on the Analytics page).
+
+### "Voir chez moi" (room preview)
+
+On a sculpture page, visitors place the piece on a photo of their own room (`src/components/sculptures/room-preview/`). The photo never leaves the browser; the composite is rendered client-side for download/share.
+
+- Needs a transparent cut-out per artwork (`artworks.cutout_url`, columns added by `supabase/room_preview.sql`), uploaded from the admin artwork page. The API trims empty margins, so the image is the sculpture's bounding box. No cut-out → no button.
+- "Taille réelle": the visitor marks an object of known length; the real height comes from the free-text `dimensions` field, disambiguated by the cut-out's aspect ratio (`src/lib/room-preview/dimensions.ts`).
 
 ### i18n
 

@@ -7,6 +7,7 @@ import { getTranslations } from "next-intl/server";
 
 import { Container } from "@/components/layout/container";
 import AtelierStorySection from "@/components/sculptures/AtelierStorySection";
+import RoomPreviewButton from "@/components/sculptures/room-preview/RoomPreviewButton";
 import SculptureImageGallery from "@/components/sculptures/SculptureImageGallery";
 import JsonLd from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/button";
@@ -411,6 +412,19 @@ export default async function SculptureDetailPage({
                       <p className="mt-1 text-sm font-medium leading-6 text-neutral-800">{localizedArtwork.materials}</p>
                     </div>
                   ) : null}
+                </div>
+              ) : null}
+
+              {/* "Voir chez moi" — only once a cut-out has been uploaded */}
+              {localizedArtwork.cutout_url ? (
+                <div className="mt-5">
+                  <RoomPreviewButton
+                    cutoutUrl={localizedArtwork.cutout_url}
+                    title={localizedArtwork.title}
+                    slug={slug}
+                    dimensions={localizedArtwork.dimensions}
+                    caption={`${localizedArtwork.title} · ${new URL(siteConfig.domain).host.replace(/^www\./, "")}`}
+                  />
                 </div>
               ) : null}
 
