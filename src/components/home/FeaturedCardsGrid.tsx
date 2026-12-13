@@ -1,5 +1,6 @@
 "use client";
 
+import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
@@ -97,24 +98,103 @@ function SculptureCard({
   );
 }
 
+const containerVariants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.13 } },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 40 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] as const },
+  },
+};
+
+/**
+ * Mobile: horizontal snap carousel (next card peeks in, dots below).
+ * md and up: regular 2-col / 3-col grid.
+ */
 export function FeaturedCardsGrid({ cards }: { cards: FeaturedCardData[] }) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const handleScroll = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const center = track.scrollLeft + track.clientWidth / 2;
+    let closest = 0;
+    let closestDistance = Infinity;
+
+    Array.from(track.children).forEach((child, i) => {
+      const el = child as HTMLElement;
+      const distance = Math.abs(el.offsetLeft + el.offsetWidth / 2 - center);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closest = i;
+      }
+    });
+
+    setActiveIndex(closest);
+  }, []);
+
+  const scrollToCard = (i: number) => {
+    const track = trackRef.current;
+    const card = track?.children[i] as HTMLElement | undefined;
+    if (!track || !card) return;
+
+    track.scrollTo({
+      left: card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  };
+
   return (
-    <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-3">
-      {cards.map((card, i) => (
-        <motion.div
-          key={card.slug}
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{
-            duration: 0.65,
-            delay: i * 0.13,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-        >
-          <SculptureCard {...card} />
-        </motion.div>
-      ))}
+    <div>
+      <motion.div
+        ref={trackRef}
+        onScroll={handleScroll}
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, margin: "-60px" }}
+        className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain px-6 py-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-7 md:overflow-visible md:px-0 md:py-0 xl:grid-cols-3"
+      >
+        {cards.map((card) => (
+          <motion.div
+            key={card.slug}
+            variants={cardVariants}
+            className="w-[84%] max-w-[360px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink"
+          >
+            <SculptureCard {...card} />
+          </motion.div>
+        ))}
+      </motion.div>
+
+      {cards.length > 1 ? (
+        <div className="mt-2 flex items-center justify-center gap-2 md:hidden">
+          {cards.map((card, i) => (
+            <button
+              key={card.slug}
+              type="button"
+              onClick={() => scrollToCard(i)}
+              aria-label={card.title}
+              aria-current={i === activeIndex ? "true" : undefined}
+              className="flex h-6 items-center justify-center px-1"
+            >
+              <span
+                className={`block h-1.5 rounded-full transition-all duration-300 ${
+                  i === activeIndex
+                    ? "w-7 bg-[#c65400]"
+                    : "w-1.5 bg-[#d8c3af]"
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }
