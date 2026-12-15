@@ -32,7 +32,7 @@ export async function FeaturedSection() {
       <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#ff6a00]/10 to-transparent" />
 
       <Container className="relative z-10">
-        <div className="mb-14 flex flex-col gap-8 md:mb-16 md:flex-row md:items-end md:justify-between">
+        <div className="mb-8 flex flex-col gap-8 md:mb-16 md:flex-row md:items-end md:justify-between">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#ead9cb] bg-white/78 px-4 py-2 shadow-[0_10px_30px_rgba(70,48,24,0.04)] backdrop-blur-sm">
               <Sparkles className="h-3.5 w-3.5 text-[#c8873f]" />
