@@ -12,27 +12,74 @@ import type {
 } from "./generator";
 import { PROFILES, type ProfileId } from "./profiles";
 import { QUESTIONS, type QuizOption, type QuizQuestion } from "./questions";
+import type { QuizSeason } from "./season";
 import { encodeAnswers, mixSeed, seedFromCode } from "./share";
 
 export type Answers = Record<string, string>;
 
-export function getVisibleQuestions(answers: Answers): QuizQuestion[] {
-  return QUESTIONS.filter((q) => !q.visibleIf || q.visibleIf(answers));
+type VisibilityOptions = {
+  // The season the quiz is being taken in. Seasonal questions are only ASKED in
+  // their season; leave it undefined to validate or score answers, where a
+  // seasonal question that was answered still counts whatever the date.
+  season?: QuizSeason;
+};
+
+export function getVisibleQuestions(
+  answers: Answers,
+  { season }: VisibilityOptions = {},
+): QuizQuestion[] {
+  return QUESTIONS.filter((q) => {
+    if (q.visibleIf && !q.visibleIf(answers)) return false;
+    if (q.season && season !== undefined && q.season !== season) return false;
+    return true;
+  });
+}
+
+// The options offered for a question given the answers so far, featured ones
+// first (e.g. the Christmas palette when the Christmas theme was chosen).
+export function getVisibleOptions(
+  question: QuizQuestion,
+  answers: Answers,
+): QuizOption[] {
+  const visible = question.options.filter(
+    (o) => !o.visibleIf || o.visibleIf(answers),
+  );
+  return [
+    ...visible.filter((o) => o.featured),
+    ...visible.filter((o) => !o.featured),
+  ];
+}
+
+function visibleAnswer(question: QuizQuestion, answers: Answers) {
+  return getVisibleOptions(question, answers).find(
+    (o) => o.id === answers[question.id],
+  );
 }
 
 // Drops answers to questions that are no longer visible (e.g. "marco" after
-// switching "forma" away from mural), so equal journeys give equal codes.
+// switching "forma" away from mural), answers whose option is no longer
+// offered (the Christmas palette after switching back to the year-round
+// theme) and neutral answers, so equal journeys give equal codes.
 export function pruneAnswers(answers: Answers): Answers {
   const pruned: Answers = {};
   for (const q of getVisibleQuestions(answers)) {
-    if (answers[q.id] !== undefined) pruned[q.id] = answers[q.id];
+    const option = visibleAnswer(q, answers);
+    if (option && !option.neutral) pruned[q.id] = option.id;
   }
   return pruned;
 }
 
+// Whether every visible question in `ids` has an answer that is still offered.
+export function answersAreComplete(answers: Answers, ids: string[]): boolean {
+  const covered = new Set(ids);
+  return getVisibleQuestions(answers).every(
+    (q) => !covered.has(q.id) || visibleAnswer(q, answers) !== undefined,
+  );
+}
+
 function selectedOptions(answers: Answers): QuizOption[] {
   return getVisibleQuestions(answers).flatMap((q) => {
-    const option = q.options.find((o) => o.id === answers[q.id]);
+    const option = visibleAnswer(q, answers);
     return option ? [option] : [];
   });
 }
