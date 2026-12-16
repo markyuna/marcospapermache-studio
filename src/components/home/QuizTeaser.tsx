@@ -1,13 +1,18 @@
 // src/components/home/QuizTeaser.tsx
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Snowflake, Sparkles } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { Container } from "@/components/layout/container";
 import { GradientTitle } from "@/components/ui/GradientTitle";
+import { getQuizSeason } from "@/data/quiz/season";
 import { Link } from "@/i18n/navigation";
 
 export async function QuizTeaser() {
   const t = await getTranslations("quiz.teaser");
+  // During the Christmas edition the teaser invites to a Christmas piece.
+  const christmas = getQuizSeason() === "christmas";
+  const copy = (key: "title" | "text" | "cta") =>
+    christmas ? t(`christmas.${key}`) : t(key);
 
   return (
     <section className="relative overflow-hidden py-16 md:py-24">
@@ -18,22 +23,26 @@ export async function QuizTeaser() {
 
           <div className="relative mx-auto max-w-2xl">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#ead9cb] bg-white/80">
-              <Sparkles className="h-5 w-5 text-[#c8873f]" />
+              {christmas ? (
+                <Snowflake className="h-5 w-5 text-[#b3261e]" />
+              ) : (
+                <Sparkles className="h-5 w-5 text-[#c8873f]" />
+              )}
             </div>
 
             <h2 className="mt-6 text-3xl font-semibold tracking-[-0.05em] text-[#1c1c1a] md:text-5xl">
-              <GradientTitle text={t("title")} />
+              <GradientTitle text={copy("title")} />
             </h2>
 
             <p className="mt-5 text-[15px] leading-8 text-[#5f5348] md:text-base">
-              {t("text")}
+              {copy("text")}
             </p>
 
             <Link
               href="/quiz"
               className="btn-gold-shimmer mt-8 inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition duration-300 hover:-translate-y-0.5"
             >
-              {t("cta")}
+              {copy("cta")}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

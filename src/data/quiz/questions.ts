@@ -5,6 +5,13 @@ export interface QuizOption {
   id: string; // clave: quiz.questions.<questionId>.options.<id>
   scores: Partial<Record<ProfileId, number>>;
   generator?: GeneratorHints;
+  // Si existe y devuelve false, la opción no se ofrece (y no es una respuesta válida)
+  visibleIf?: (answers: Record<string, string>) => boolean;
+  // Se muestra la primera cuando es visible (p. ej. la paleta navideña)
+  featured?: boolean;
+  // Elegirla equivale a no responder: no entra en el código. "Para todo el año"
+  // en diciembre da así el mismo código (y resultado) que el quiz de siempre.
+  neutral?: boolean;
 }
 
 export interface QuizQuestion {
@@ -12,9 +19,37 @@ export interface QuizQuestion {
   options: QuizOption[];
   // Si existe y devuelve false, la pregunta se salta
   visibleIf?: (answers: Record<string, string>) => boolean;
+  // Solo se pregunta durante esa temporada (ver season.ts). Fuera de ella la
+  // pregunta no se hace, pero un código que la responde sigue siendo válido.
+  season?: "christmas";
 }
 
+export const isChristmasTheme = (answers: Record<string, string>) =>
+  answers.tema === "navidad";
+
 export const QUESTIONS: QuizQuestion[] = [
+  // Edición de Navidad: primero el tema, luego el motivo.
+  {
+    id: "tema",
+    season: "christmas",
+    options: [
+      { id: "clasica", scores: {}, neutral: true },
+      { id: "navidad", scores: {} },
+    ],
+  },
+  {
+    id: "motivo",
+    season: "christmas",
+    visibleIf: isChristmasTheme,
+    options: [
+      { id: "estrella", scores: {} },
+      { id: "abeto", scores: {} },
+      { id: "reno", scores: {} },
+      { id: "angel", scores: {} },
+      { id: "corona", scores: {} },
+      { id: "copo", scores: {} },
+    ],
+  },
   {
     id: "ambiente",
     options: [
@@ -80,8 +115,15 @@ export const QUESTIONS: QuizQuestion[] = [
       { id: "nocturna", scores: { onirico: 2, contemplativo: 1 }, generator: { colors: ["bleu", "dore"], direction: { lumineux: 1 } } },
       { id: "pasteles", scores: { animal: 1, vibrante: 1 }, generator: { colors: ["rose", "beige", "blanc"] } },
       { id: "mar", scores: { contemplativo: 2, onirico: 1 }, generator: { colors: ["turquoise", "bleu", "degrade"], direction: { oceanique: 1 } } },
-      // Last on purpose: share codes store the option's index.
+      // Las nuevas van al final: los códigos guardan el índice de la opción.
       { id: "crema", scores: { minimalista: 2, contemplativo: 1 }, generator: { colors: ["blanc", "beige"] } },
+      {
+        id: "navidad",
+        scores: { vibrante: 1, contemplativo: 1 },
+        generator: { colors: ["rouge", "vert", "dore"] },
+        visibleIf: isChristmasTheme,
+        featured: true,
+      },
     ],
   },
   {

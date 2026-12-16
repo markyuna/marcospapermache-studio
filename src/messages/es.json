@@ -1034,7 +1034,12 @@
     "teaser": {
       "title": "¿Qué escultura va contigo?",
       "text": "Responde unas pocas preguntas y descubre la pieza que encaja con lo que sientes.",
-      "cta": "Hacer el quiz"
+      "cta": "Hacer el quiz",
+      "christmas": {
+        "title": "¿Qué escultura de Navidad va contigo?",
+        "text": "Responde unas preguntas y descubre tu pieza navideña: estrella, abeto, reno… lista para crear con la IA.",
+        "cta": "Hacer el quiz de Navidad"
+      }
     },
     "result": {
       "yourProfile": "Tu perfil escultórico",
@@ -1053,6 +1058,24 @@
       "tryNowSignup": "Crear cuenta para generar"
     },
     "questions": {
+      "tema": {
+        "title": "¿Para qué ocasión es tu escultura?",
+        "options": {
+          "clasica": "Una pieza para todo el año",
+          "navidad": "Una pieza para Navidad"
+        }
+      },
+      "motivo": {
+        "title": "¿Qué motivo navideño te inspira?",
+        "options": {
+          "estrella": "Una estrella",
+          "abeto": "Un abeto",
+          "reno": "Un reno",
+          "angel": "Un ángel",
+          "corona": "Una corona de Navidad",
+          "copo": "Un copo de nieve"
+        }
+      },
       "ambiente": {
         "title": "¿Qué ambiente te relaja más?",
         "options": {
@@ -1116,7 +1139,8 @@
           "nocturna": "Azules profundos y dorados",
           "pasteles": "Pasteles suaves",
           "mar": "Turquesas y azules del mar",
-          "crema": "Blancos y cremas"
+          "crema": "Blancos y cremas",
+          "navidad": "Rojo, verde y dorado navideños"
         }
       },
       "textura": {
@@ -1260,6 +1284,55 @@
       "deleteQuestion": "¿Eliminar este resultado y su imagen?",
       "deleteConfirm": "Sí, eliminar",
       "cancel": "Cancelar"
+    },
+    "christmas": {
+      "badge": "Edición Navidad",
+      "introSubtitle": "Unas preguntas, 2 minutos. Elige una pieza para todo el año o una escultura de Navidad, y te la dejamos lista para crear.",
+      "resultBadge": "Escultura de Navidad · {motif}",
+      "motifs": {
+        "estrella": {
+          "prompts": {
+            "p1": "Escultura de papel maché de una estrella de Navidad de puntas alargadas, capas de papel superpuestas, pequeños destellos dorados, acabado artesanal, ambiente cálido de fiesta",
+            "p2": "Escultura de papel maché de una estrella fugaz con una estela curva de copos y espirales, formas fluidas, textura hecha a mano, atmósfera mágica de noche de Navidad",
+            "p3": "Escultura de papel maché de una constelación de estrellas de distintos tamaños unidas por finos hilos, composición ligera y elegante, papel visible, espíritu navideño contemporáneo"
+          }
+        },
+        "abeto": {
+          "prompts": {
+            "p1": "Escultura de papel maché de un abeto estilizado formado por capas de ramas superpuestas, pequeñas bolas en relieve, nieve ligera en las puntas, acabado artesanal",
+            "p2": "Escultura de papel maché de un bosque de tres abetos nevados de alturas distintas, formas suaves, textura de papel visible, calma de una mañana de Navidad",
+            "p3": "Escultura de papel maché de un abeto geométrico de facetas plegadas como un origami, estrella en la cima, líneas limpias, estilo navideño contemporáneo"
+          }
+        },
+        "reno": {
+          "prompts": {
+            "p1": "Escultura de papel maché de un reno elegante con grandes astas ramificadas, postura serena, textura rugosa hecha a mano, pequeños detalles navideños",
+            "p2": "Escultura de papel maché de una cabeza de reno con astas decoradas con bayas y ramitas de acebo, relieve delicado, acabado artesanal, ambiente festivo",
+            "p3": "Escultura de papel maché de un reno saltando entre copos de nieve, movimiento ligero, formas fluidas, papel visible, magia de la noche de Navidad"
+          }
+        },
+        "angel": {
+          "prompts": {
+            "p1": "Escultura de papel maché de un ángel de Navidad con grandes alas de capas de papel, silueta suave y estilizada, expresión serena, acabado artesanal",
+            "p2": "Escultura de papel maché de un ángel que sostiene una pequeña estrella, alas abiertas con relieve de plumas, textura delicada, luz cálida de Navidad",
+            "p3": "Escultura de papel maché de un ángel minimalista de formas puras, alas como un abanico plisado, superficie mate, elegancia navideña contemporánea"
+          }
+        },
+        "corona": {
+          "prompts": {
+            "p1": "Escultura de papel maché de una corona de Navidad con hojas de acebo, bayas y piñas en relieve, composición circular equilibrada, acabado artesanal",
+            "p2": "Escultura de papel maché de una corona de ramas de abeto entrelazadas con un gran lazo, textura de papel visible, ambiente acogedor de fiesta",
+            "p3": "Escultura de papel maché de una corona de Adviento con cuatro velas y ramas de pino, formas suaves, relieve delicado, espíritu cálido de Navidad"
+          }
+        },
+        "copo": {
+          "prompts": {
+            "p1": "Escultura de papel maché de un gran copo de nieve de brazos ramificados, simetría delicada, relieve fino, acabado artesanal, magia invernal de Navidad",
+            "p2": "Escultura de papel maché de una lluvia de copos de nieve de distintos tamaños, composición ligera y aérea, papel visible, calma de una noche de invierno",
+            "p3": "Escultura de papel maché de un copo de nieve geométrico de facetas plegadas como un origami, líneas limpias, estilo navideño contemporáneo"
+          }
+        }
+      }
     }
   }
 }

@@ -4,8 +4,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import QuizResultDeleteButton from "@/components/account/QuizResultDeleteButton";
 import { PROFILE_GRADIENTS } from "@/components/quiz/profile-gradients";
 import { buildGeneratorQuery } from "@/data/quiz/generator-params";
-import { PROFILES, isProfileId } from "@/data/quiz/profiles";
-import { pickPromptKeys, seedFromCode } from "@/data/quiz/share";
+import { isProfileId } from "@/data/quiz/profiles";
+import { getQuizPromptSet } from "@/data/quiz/prompts";
 import { Link } from "@/i18n/navigation";
 import { MAX_QUIZ_RESULTS, type QuizResultDTO } from "@/lib/quiz-api";
 
@@ -67,16 +67,14 @@ export default async function QuizResultsSection({ results }: Props) {
 
             // Same prompt the result screen offers: the one that produced the
             // image, or the first of the two picked for this code.
-            const profile = PROFILES.find((p) => p.id === profileId);
-            const promptKey =
-              result.promptKey ??
-              (profile
-                ? pickPromptKeys(profile.promptKeys, seedFromCode(result.code))[0]
-                : null);
+            const promptSet = profileId
+              ? getQuizPromptSet(profileId, result.code)
+              : null;
+            const promptKey = result.promptKey ?? promptSet?.keys[0] ?? null;
             const generatorHref =
-              profileId && promptKey && result.config
+              promptSet && promptKey && result.config
                 ? `/create?${buildGeneratorQuery(
-                    t(`profiles.${profileId}.prompts.${promptKey}`),
+                    t(promptSet.messageKey(promptKey)),
                     result.config,
                   )}`
                 : null;
@@ -116,6 +114,13 @@ export default async function QuizResultsSection({ results }: Props) {
                     <p className="text-sm font-semibold text-[#181512]">
                       {profileName}
                     </p>
+                    {promptSet?.motif ? (
+                      <p className="mt-0.5 text-xs font-medium text-[#b3261e]">
+                        {t("christmas.resultBadge", {
+                          motif: t(`questions.motivo.options.${promptSet.motif}`),
+                        })}
+                      </p>
+                    ) : null}
                     <p className="mt-0.5 text-xs text-neutral-500">
                       {t("account.savedOn", {
                         date: formatDate.format(new Date(result.createdAt)),

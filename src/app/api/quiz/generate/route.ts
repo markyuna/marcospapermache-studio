@@ -68,8 +68,7 @@ export async function POST(request: Request) {
       locale,
       confirmReplace: body.confirmReplace === true,
       prompts: {
-        quizPrompt: (profileId, promptKey) =>
-          tQuiz(`profiles.${profileId}.prompts.${promptKey}`),
+        quizPrompt: (messageKey) => tQuiz(messageKey),
         generation: {
           enrichedSuffix: tPanel("promptEnrichedSuffix"),
           stylePrompt: (styleId) => tPanel(`styles.${styleId}.prompt`),

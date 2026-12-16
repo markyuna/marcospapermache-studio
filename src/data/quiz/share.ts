@@ -16,6 +16,10 @@ const CODE_ORDER = [
   "ubicacion_luz",
   "difusion_luz",
   "textura",
+  // Edición de Navidad. Sin respuesta quedan como "-" al final y se quitan, así
+  // los códigos de fuera de temporada son los mismos que antes.
+  "tema",
+  "motivo",
 ];
 export const LEGACY_CODE_LENGTH = 7;
 
