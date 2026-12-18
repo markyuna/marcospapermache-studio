@@ -4,7 +4,15 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Check, Copy, RotateCcw, Share2, Sparkles } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  PenLine,
+  RotateCcw,
+  Share2,
+  Sparkles,
+} from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import QuizSavePanel from "@/components/quiz/QuizSavePanel";
@@ -384,6 +392,30 @@ export default function QuizResult({
             );
           })}
         </ul>
+
+        {/* None of the prompts fits: open the generator with the profile's
+            options preselected and an empty prompt for the visitor's own idea. */}
+        <Link
+          href={config ? `/create?${buildGeneratorQuery("", config)}` : "/create"}
+          data-analytics="quiz_own_idea"
+          className="group mt-4 flex items-center gap-4 rounded-[1.5rem] border border-dashed border-[#d9b08c] bg-white/50 p-5 transition duration-300 hover:-translate-y-0.5 hover:border-[#c8873f] hover:bg-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c65400]/50 focus-visible:ring-offset-2 md:p-6"
+        >
+          <span
+            aria-hidden="true"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#f6e7d8] text-[#c65400]"
+          >
+            <PenLine className="h-5 w-5" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-base font-semibold text-[#1c1c1a]">
+              {t("result.ownIdeaTitle")}
+            </span>
+            <span className="mt-1 block text-sm leading-6 text-[#6c5d50]">
+              {t("result.ownIdeaText")}
+            </span>
+          </span>
+          <ArrowUpRight className="h-5 w-5 shrink-0 text-[#c65400] transition duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </Link>
       </section>
 
       {/* Custom commission */}
