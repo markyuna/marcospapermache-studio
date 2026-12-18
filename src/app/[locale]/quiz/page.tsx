@@ -9,7 +9,6 @@ import QuizFlow from "@/components/quiz/QuizFlow";
 import type { QuizArtwork } from "@/components/quiz/QuizResult";
 import JsonLd from "@/components/seo/JsonLd";
 import { PROFILES } from "@/data/quiz/profiles";
-import { getQuizSeason } from "@/data/quiz/season";
 import { localizeArtwork } from "@/lib/artwork-i18n";
 import { getArtworksBySlugs } from "@/lib/artworks";
 import { createMetadata, getAbsoluteUrl, siteConfig } from "@/lib/seo";
@@ -98,7 +97,7 @@ export default async function QuizPage({ params }: Props) {
       <main className="bg-paper-base py-16 md:py-24">
         <Container className="max-w-4xl">
           <Suspense fallback={null}>
-            <QuizFlow artworks={artworks} season={getQuizSeason()} />
+            <QuizFlow artworks={artworks} />
           </Suspense>
         </Container>
       </main>

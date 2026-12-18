@@ -1034,12 +1034,7 @@
     "teaser": {
       "title": "Which sculpture is yours?",
       "text": "Answer a few questions and discover the piece that matches what you feel.",
-      "cta": "Take the quiz",
-      "christmas": {
-        "title": "Which Christmas sculpture is yours?",
-        "text": "Answer a few questions and discover your Christmas piece: a star, a fir tree, a reindeer… ready to create with AI.",
-        "cta": "Take the Christmas quiz"
-      }
+      "cta": "Take the quiz"
     },
     "result": {
       "yourProfile": "Your sculptural profile",
@@ -1058,24 +1053,6 @@
       "tryNowSignup": "Create account to generate"
     },
     "questions": {
-      "tema": {
-        "title": "What is your sculpture for?",
-        "options": {
-          "clasica": "A piece for all year round",
-          "navidad": "A piece for Christmas"
-        }
-      },
-      "motivo": {
-        "title": "Which Christmas motif inspires you?",
-        "options": {
-          "estrella": "A star",
-          "abeto": "A fir tree",
-          "reno": "A reindeer",
-          "angel": "An angel",
-          "corona": "A Christmas wreath",
-          "copo": "A snowflake"
-        }
-      },
       "ambiente": {
         "title": "Which setting relaxes you most?",
         "options": {
@@ -1139,8 +1116,7 @@
           "nocturna": "Deep blues and golds",
           "pasteles": "Soft pastels",
           "mar": "Sea turquoises and blues",
-          "crema": "Whites and creams",
-          "navidad": "Christmas red, green and gold"
+          "crema": "Whites and creams"
         }
       },
       "textura": {
@@ -1284,55 +1260,6 @@
       "deleteQuestion": "Delete this result and its image?",
       "deleteConfirm": "Yes, delete",
       "cancel": "Cancel"
-    },
-    "christmas": {
-      "badge": "Christmas edition",
-      "introSubtitle": "A few questions, 2 minutes. Choose a piece for all year round or a Christmas sculpture, and we’ll leave it ready to create.",
-      "resultBadge": "Christmas sculpture · {motif}",
-      "motifs": {
-        "estrella": {
-          "prompts": {
-            "p1": "Paper mâché sculpture of a Christmas star with elongated points, layered paper, small golden glints, handcrafted finish, warm festive atmosphere",
-            "p2": "Paper mâché sculpture of a shooting star trailing a curved wake of snowflakes and spirals, flowing shapes, handmade texture, magical Christmas night atmosphere",
-            "p3": "Paper mâché sculpture of a constellation of stars in different sizes linked by fine threads, light and elegant composition, visible paper, contemporary Christmas spirit"
-          }
-        },
-        "abeto": {
-          "prompts": {
-            "p1": "Paper mâché sculpture of a stylized fir tree made of layered branches, small baubles in relief, light snow on the tips, handcrafted finish",
-            "p2": "Paper mâché sculpture of a forest of three snow-covered fir trees of different heights, soft shapes, visible paper texture, the calm of a Christmas morning",
-            "p3": "Paper mâché sculpture of a geometric fir tree with facets folded like origami, a star on top, clean lines, contemporary Christmas style"
-          }
-        },
-        "reno": {
-          "prompts": {
-            "p1": "Paper mâché sculpture of an elegant reindeer with large branching antlers, serene pose, rough handmade texture, small Christmas details",
-            "p2": "Paper mâché sculpture of a reindeer head with antlers decorated with berries and holly sprigs, delicate relief, handcrafted finish, festive atmosphere",
-            "p3": "Paper mâché sculpture of a reindeer leaping among snowflakes, light movement, flowing shapes, visible paper, the magic of Christmas night"
-          }
-        },
-        "angel": {
-          "prompts": {
-            "p1": "Paper mâché sculpture of a Christmas angel with large wings made of paper layers, soft stylized silhouette, serene expression, handcrafted finish",
-            "p2": "Paper mâché sculpture of an angel holding a small star, open wings with feather relief, delicate texture, warm Christmas light",
-            "p3": "Paper mâché sculpture of a minimalist angel with pure shapes, wings like a pleated fan, matte surface, contemporary Christmas elegance"
-          }
-        },
-        "corona": {
-          "prompts": {
-            "p1": "Paper mâché sculpture of a Christmas wreath with holly leaves, berries and pine cones in relief, balanced circular composition, handcrafted finish",
-            "p2": "Paper mâché sculpture of a wreath of intertwined fir branches with a large bow, visible paper texture, warm festive atmosphere",
-            "p3": "Paper mâché sculpture of an Advent wreath with four candles and pine branches, soft shapes, delicate relief, warm Christmas spirit"
-          }
-        },
-        "copo": {
-          "prompts": {
-            "p1": "Paper mâché sculpture of a large snowflake with branching arms, delicate symmetry, fine relief, handcrafted finish, wintry Christmas magic",
-            "p2": "Paper mâché sculpture of a shower of snowflakes in different sizes, light and airy composition, visible paper, the calm of a winter night",
-            "p3": "Paper mâché sculpture of a geometric snowflake with facets folded like origami, clean lines, contemporary Christmas style"
-          }
-        }
-      }
     }
   }
 }

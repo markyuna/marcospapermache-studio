@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Lock, Snowflake, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Lock, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import AuthModal from "@/components/auth/AuthModal";
@@ -17,14 +17,7 @@ import {
   type QuizOutcome,
 } from "@/data/quiz/outcome";
 import { isProfileId } from "@/data/quiz/profiles";
-import { christmasMotif } from "@/data/quiz/prompts";
-import {
-  getVisibleOptions,
-  getVisibleQuestions,
-  pruneAnswers,
-  type Answers,
-} from "@/data/quiz/scoring";
-import type { QuizSeason } from "@/data/quiz/season";
+import { getVisibleQuestions, pruneAnswers, type Answers } from "@/data/quiz/scoring";
 import { useRouter } from "@/i18n/navigation";
 import { track } from "@/lib/analytics/track";
 import { supabase } from "@/lib/supabase/client";
@@ -54,11 +47,9 @@ function outcomeFromParams(params: {
 
 type QuizFlowProps = {
   artworks: QuizArtwork[];
-  // Decided on the server (see season.ts): which seasonal questions to ask.
-  season: QuizSeason;
 };
 
-export default function QuizFlow({ artworks, season }: QuizFlowProps) {
+export default function QuizFlow({ artworks }: QuizFlowProps) {
   const t = useTranslations("quiz");
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -139,16 +130,11 @@ export default function QuizFlow({ artworks, season }: QuizFlowProps) {
 
   // "marco" only exists for mural pieces, so the total can change after the
   // "forma" answer; clamp in case the user went back and shrank the list.
-  const visibleQuestions = getVisibleQuestions(answers, { season });
+  const visibleQuestions = getVisibleQuestions(answers);
   const total = visibleQuestions.length;
   const safeIndex = Math.min(index, total - 1);
   const question = visibleQuestions[safeIndex];
-  // An earlier answer can hide options (the Christmas palette after switching
-  // back to the year-round theme): such an answer no longer counts.
-  const options = getVisibleOptions(question, answers);
-  const selectedOptionId = options.some((o) => o.id === answers[question.id])
-    ? answers[question.id]
-    : undefined;
+  const selectedOptionId = answers[question.id];
 
   const finish = useCallback(
     (finalAnswers: Answers) => {
@@ -156,10 +142,7 @@ export default function QuizFlow({ artworks, season }: QuizFlowProps) {
       const result = outcomeFromAnswers(pruned);
 
       setOutcome(result);
-      track("quiz_completed", {
-        profile: result.profileId,
-        theme: christmasMotif(result.code) ? "christmas" : "classic",
-      });
+      track("quiz_completed", { profile: result.profileId });
       router.replace(`/quiz?r=${result.code}`, { scroll: false });
     },
     [router]
@@ -169,17 +152,14 @@ export default function QuizFlow({ artworks, season }: QuizFlowProps) {
     (currentAnswers: Answers) => {
       clearAdvanceTimer();
 
-      if (
-        safeIndex >=
-        getVisibleQuestions(currentAnswers, { season }).length - 1
-      ) {
+      if (safeIndex >= getVisibleQuestions(currentAnswers).length - 1) {
         finish(currentAnswers);
         return;
       }
 
       setIndex(safeIndex + 1);
     },
-    [clearAdvanceTimer, finish, safeIndex, season]
+    [clearAdvanceTimer, finish, safeIndex]
   );
 
   function handleSelect(optionId: string) {
@@ -236,27 +216,15 @@ export default function QuizFlow({ artworks, season }: QuizFlowProps) {
         className="mx-auto max-w-2xl py-8 text-center md:py-16"
       >
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#ead9cb] bg-white/80 shadow-[0_10px_30px_rgba(70,48,24,0.06)]">
-          {season === "christmas" ? (
-            <Snowflake className="h-6 w-6 text-[#b3261e]" />
-          ) : (
-            <Sparkles className="h-6 w-6 text-[#c8873f]" />
-          )}
+          <Sparkles className="h-6 w-6 text-[#c8873f]" />
         </div>
 
-        {season === "christmas" && (
-          <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#b3261e]">
-            {t("christmas.badge")}
-          </p>
-        )}
-
-        <h1
-          className={`${season === "christmas" ? "mt-4" : "mt-8"} text-4xl font-semibold tracking-[-0.05em] text-[#1c1c1a] md:text-6xl`}
-        >
+        <h1 className="mt-8 text-4xl font-semibold tracking-[-0.05em] text-[#1c1c1a] md:text-6xl">
           <GradientTitle text={t("title")} />
         </h1>
 
         <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-[#6c5d50] md:text-lg">
-          {season === "christmas" ? t("christmas.introSubtitle") : t("subtitle")}
+          {t("subtitle")}
         </p>
 
         <button
@@ -328,7 +296,6 @@ export default function QuizFlow({ artworks, season }: QuizFlowProps) {
         >
           <QuestionCard
             question={question}
-            options={options}
             selectedOptionId={selectedOptionId}
             onSelect={handleSelect}
           />

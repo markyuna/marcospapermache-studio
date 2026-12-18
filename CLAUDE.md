@@ -102,4 +102,3 @@ Locale routing is handled by next-intl middleware. Translation files: `src/messa
 | `ADMIN_EMAILS` | Comma-separated list of allowed admin emails |
 | `ANALYTICS_SALT` | Secret for the daily visitor hash (falls back to `SUPABASE_SERVICE_ROLE_KEY`) |
 | `ANALYTICS_ENABLED` | `1` forces analytics recording (e.g. in dev), `0` disables it |
-| `QUIZ_SEASON` | `christmas` forces the quiz's Christmas edition on, `off` forces it off (by default it runs 1 Dec – 6 Jan, Paris time) |

@@ -4,15 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowUpRight,
-  Check,
-  Copy,
-  RotateCcw,
-  Share2,
-  Snowflake,
-  Sparkles,
-} from "lucide-react";
+import { ArrowUpRight, Check, Copy, RotateCcw, Share2, Sparkles } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import QuizSavePanel from "@/components/quiz/QuizSavePanel";
@@ -32,7 +24,7 @@ import {
   PANEL_TYPE,
 } from "@/data/quiz/generator-params";
 import { PROFILES, type ProfileId } from "@/data/quiz/profiles";
-import { getQuizPromptSet } from "@/data/quiz/prompts";
+import { pickPromptKeys, seedFromCode } from "@/data/quiz/share";
 import { Link } from "@/i18n/navigation";
 import { supabase } from "@/lib/supabase/client";
 
@@ -129,8 +121,10 @@ export default function QuizResult({
   const profile = PROFILES.find((p) => p.id === profileId);
   if (!profile) return null;
 
-  // Christmas results offer prompts for their motif instead of the profile's.
-  const promptSet = getQuizPromptSet(profileId, code);
+  const promptKeys = pickPromptKeys(
+    profile.promptKeys,
+    code ? seedFromCode(code) : 0
+  );
 
   // Chips reuse the generator panel's own labels, so both screens say the same.
   const configChips: string[] = [];
@@ -235,15 +229,6 @@ export default function QuizResult({
           <p className="mt-5 text-base leading-8 text-[#6c5d50] md:text-lg">
             {t(`profiles.${profileId}.tagline`)}
           </p>
-
-          {promptSet.motif && (
-            <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#e9c9c3] bg-[#fdf3f1] px-4 py-2 text-sm font-medium text-[#9f2a20]">
-              <Snowflake className="h-4 w-4" aria-hidden />
-              {t("christmas.resultBadge", {
-                motif: t(`questions.motivo.options.${promptSet.motif}`),
-              })}
-            </p>
-          )}
 
           <div className="mt-8 flex flex-wrap gap-3">
             <button
@@ -354,8 +339,8 @@ export default function QuizResult({
         )}
 
         <ul className="mt-6 space-y-4">
-          {promptSet.keys.map((key) => {
-            const prompt = t(promptSet.messageKey(key));
+          {promptKeys.map((key) => {
+            const prompt = t(`profiles.${profileId}.prompts.${key}`);
             const isCopied = copiedKey === key;
 
             return (

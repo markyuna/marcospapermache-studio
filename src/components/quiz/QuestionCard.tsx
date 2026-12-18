@@ -5,20 +5,17 @@ import { useRef, type KeyboardEvent } from "react";
 import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import type { QuizOption, QuizQuestion } from "@/data/quiz/questions";
+import type { QuizQuestion } from "@/data/quiz/questions";
 import { cn } from "@/lib/utils";
 
 type QuestionCardProps = {
   question: QuizQuestion;
-  // The options offered given the earlier answers, in display order.
-  options: QuizOption[];
   selectedOptionId: string | undefined;
   onSelect: (optionId: string) => void;
 };
 
 export default function QuestionCard({
   question,
-  options,
   selectedOptionId,
   onSelect,
 }: QuestionCardProps) {
@@ -26,9 +23,9 @@ export default function QuestionCard({
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const titleId = `quiz-question-${question.id}`;
-  const lastIndex = options.length - 1;
-  const isLong = options.length >= 5;
-  const selectedIndex = options.findIndex(
+  const lastIndex = question.options.length - 1;
+  const isLong = question.options.length >= 5;
+  const selectedIndex = question.options.findIndex(
     (option) => option.id === selectedOptionId
   );
   // Roving tabindex: a single tab stop, on the selected option (or the first).
@@ -82,7 +79,7 @@ export default function QuestionCard({
           isLong ? "grid-cols-1 min-[360px]:grid-cols-2" : "sm:grid-cols-2"
         )}
       >
-        {options.map((option, index) => {
+        {question.options.map((option, index) => {
           const isSelected = option.id === selectedOptionId;
 
           return (

@@ -1,10 +1,9 @@
 import type { GeneratorConfig } from "./generator";
 import type { ProfileId } from "./profiles";
-import { QUESTIONS } from "./questions";
 import {
-  answersAreComplete,
   computeGeneratorConfig,
   computeProfile,
+  getVisibleQuestions,
   pruneAnswers,
   type Answers,
 } from "./scoring";
@@ -48,16 +47,12 @@ export function resolveQuizOutcome(
   const decoded = decodeAnswers(code ?? null);
   if (!decoded) return null;
 
-  // A code only answers the questions that existed when it was made. Seasonal
-  // questions are only required once the code answers one of them: a code
-  // from outside the Christmas season was never asked them.
-  const seasonal = QUESTIONS.filter((q) => q.season).map((q) => q.id);
-  const answersSeason = seasonal.some((id) => decoded[id] !== undefined);
-  const required = [
-    ...codeQuestionIds(code ?? "").filter((id) => !seasonal.includes(id)),
-    ...(answersSeason ? seasonal : []),
-  ];
-  if (!answersAreComplete(decoded, required)) return null;
+  // A code only answers the questions that existed when it was made.
+  const covered = new Set(codeQuestionIds(code ?? ""));
+  const complete = getVisibleQuestions(decoded).every(
+    (question) => !covered.has(question.id) || decoded[question.id] !== undefined
+  );
+  if (!complete) return null;
 
   // Re-encoding gives the canonical code, so a hand-edited one cannot alias.
   return outcomeFromAnswers(decoded);
