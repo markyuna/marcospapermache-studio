@@ -11,10 +11,6 @@ import { ProcessSection } from "@/components/home/process-section";
 import ReviewsSection from "@/components/home/ReviewsSection";
 import { createMetadata } from "@/lib/seo";
 
-// Re-rendered at least hourly so seasonal content (the quiz teaser's
-// Christmas edition, see getQuizSeason) switches on and off by itself.
-export const revalidate = 3600;
-
 type Props = {
   params: Promise<{
     locale: string;

@@ -4,7 +4,8 @@
 // key. The caller (the API route) only authenticates and parses the request.
 import { quizConfigToSelection } from "@/data/quiz/generator-params";
 import type { ResolvedQuizOutcome } from "@/data/quiz/outcome";
-import { getQuizPromptSet } from "@/data/quiz/prompts";
+import { PROFILES } from "@/data/quiz/profiles";
+import { pickPromptKeys, seedFromCode } from "@/data/quiz/share";
 import {
   generateImageWithQuota,
   MODERATION_ERROR_MESSAGE,
@@ -34,8 +35,8 @@ import {
 
 // The translated pieces, resolved by the caller for the requested locale.
 export type QuizPromptSource = {
-  // A message key under the "quiz" namespace (see getQuizPromptSet).
-  quizPrompt: (messageKey: string) => string;
+  // quiz.profiles.<profile>.prompts.<key>
+  quizPrompt: (profileId: string, promptKey: string) => string;
   generation: GenerationText;
 };
 
@@ -81,15 +82,17 @@ export async function generateQuizImage(params: {
     params;
 
   // 1. Everything the client could have lied about is recomputed here.
-  // Always the first of the two prompts the result screen shows (the
-  // Christmas ones for a Christmas result).
-  const promptSet = getQuizPromptSet(outcome.profileId, outcome.code);
-  const promptKey = promptSet.keys[0];
-  if (!promptKey) return fail(500, { errorCode: "generation_failed" });
+  const profile = PROFILES.find((p) => p.id === outcome.profileId);
+  if (!profile) return fail(500, { errorCode: "generation_failed" });
 
+  // Always the first of the two prompts the result screen shows.
+  const promptKey = pickPromptKeys(
+    profile.promptKeys,
+    seedFromCode(outcome.code),
+  )[0];
   const selection = quizConfigToSelection(
     outcome.config,
-    prompts.quizPrompt(promptSet.messageKey(promptKey)),
+    prompts.quizPrompt(outcome.profileId, promptKey),
   );
   const prompt = buildGenerationPrompt(selection, prompts.generation);
   if (!prompt) return fail(500, { errorCode: "generation_failed" });

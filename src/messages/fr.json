@@ -1034,12 +1034,7 @@
     "teaser": {
       "title": "Quelle sculpture te correspond ?",
       "text": "Réponds à quelques questions et découvre la pièce qui épouse ce que tu ressens.",
-      "cta": "Faire le quiz",
-      "christmas": {
-        "title": "Quelle sculpture de Noël te ressemble ?",
-        "text": "Réponds à quelques questions et découvre ta pièce de Noël : étoile, sapin, renne… prête à créer avec l’IA.",
-        "cta": "Faire le quiz de Noël"
-      }
+      "cta": "Faire le quiz"
     },
     "result": {
       "yourProfile": "Ton profil sculptural",
@@ -1058,24 +1053,6 @@
       "tryNowSignup": "Créer un compte pour générer"
     },
     "questions": {
-      "tema": {
-        "title": "Pour quelle occasion est ta sculpture ?",
-        "options": {
-          "clasica": "Une pièce pour toute l’année",
-          "navidad": "Une pièce pour Noël"
-        }
-      },
-      "motivo": {
-        "title": "Quel motif de Noël t’inspire ?",
-        "options": {
-          "estrella": "Une étoile",
-          "abeto": "Un sapin",
-          "reno": "Un renne",
-          "angel": "Un ange",
-          "corona": "Une couronne de Noël",
-          "copo": "Un flocon de neige"
-        }
-      },
       "ambiente": {
         "title": "Quelle ambiance te détend le plus ?",
         "options": {
@@ -1139,8 +1116,7 @@
           "nocturna": "Bleus profonds et dorés",
           "pasteles": "Pastels doux",
           "mar": "Turquoises et bleus de la mer",
-          "crema": "Blancs et crèmes",
-          "navidad": "Rouge, vert et or de Noël"
+          "crema": "Blancs et crèmes"
         }
       },
       "textura": {
@@ -1284,55 +1260,6 @@
       "deleteQuestion": "Supprimer ce résultat et son image ?",
       "deleteConfirm": "Oui, supprimer",
       "cancel": "Annuler"
-    },
-    "christmas": {
-      "badge": "Édition Noël",
-      "introSubtitle": "Quelques questions, 2 minutes. Choisis une pièce pour toute l’année ou une sculpture de Noël, et nous te la préparons prête à créer.",
-      "resultBadge": "Sculpture de Noël · {motif}",
-      "motifs": {
-        "estrella": {
-          "prompts": {
-            "p1": "Sculpture en papier mâché d’une étoile de Noël aux branches allongées, couches de papier superposées, petits éclats dorés, finition artisanale, ambiance chaleureuse de fête",
-            "p2": "Sculpture en papier mâché d’une étoile filante suivie d’une traînée courbe de flocons et de spirales, formes fluides, texture faite main, atmosphère magique d’une nuit de Noël",
-            "p3": "Sculpture en papier mâché d’une constellation d’étoiles de tailles différentes reliées par de fins fils, composition légère et élégante, papier apparent, esprit de Noël contemporain"
-          }
-        },
-        "abeto": {
-          "prompts": {
-            "p1": "Sculpture en papier mâché d’un sapin stylisé formé de couches de branches superposées, petites boules en relief, neige légère sur les pointes, finition artisanale",
-            "p2": "Sculpture en papier mâché d’une forêt de trois sapins enneigés de hauteurs différentes, formes douces, texture de papier apparente, calme d’un matin de Noël",
-            "p3": "Sculpture en papier mâché d’un sapin géométrique aux facettes pliées comme un origami, étoile au sommet, lignes épurées, style de Noël contemporain"
-          }
-        },
-        "reno": {
-          "prompts": {
-            "p1": "Sculpture en papier mâché d’un renne élégant aux grands bois ramifiés, posture sereine, texture rugueuse faite main, petits détails de Noël",
-            "p2": "Sculpture en papier mâché d’une tête de renne aux bois ornés de baies et de brins de houx, relief délicat, finition artisanale, ambiance festive",
-            "p3": "Sculpture en papier mâché d’un renne bondissant parmi les flocons de neige, mouvement léger, formes fluides, papier apparent, magie de la nuit de Noël"
-          }
-        },
-        "angel": {
-          "prompts": {
-            "p1": "Sculpture en papier mâché d’un ange de Noël aux grandes ailes en couches de papier, silhouette douce et stylisée, expression sereine, finition artisanale",
-            "p2": "Sculpture en papier mâché d’un ange tenant une petite étoile, ailes ouvertes au relief de plumes, texture délicate, lumière chaleureuse de Noël",
-            "p3": "Sculpture en papier mâché d’un ange minimaliste aux formes pures, ailes en éventail plissé, surface mate, élégance de Noël contemporaine"
-          }
-        },
-        "corona": {
-          "prompts": {
-            "p1": "Sculpture en papier mâché d’une couronne de Noël avec feuilles de houx, baies et pommes de pin en relief, composition circulaire équilibrée, finition artisanale",
-            "p2": "Sculpture en papier mâché d’une couronne de branches de sapin entrelacées avec un grand nœud, texture de papier apparente, ambiance de fête chaleureuse",
-            "p3": "Sculpture en papier mâché d’une couronne de l’Avent avec quatre bougies et des branches de pin, formes douces, relief délicat, esprit chaleureux de Noël"
-          }
-        },
-        "copo": {
-          "prompts": {
-            "p1": "Sculpture en papier mâché d’un grand flocon de neige aux branches ramifiées, symétrie délicate, relief fin, finition artisanale, magie hivernale de Noël",
-            "p2": "Sculpture en papier mâché d’une pluie de flocons de neige de tailles différentes, composition légère et aérienne, papier apparent, calme d’une nuit d’hiver",
-            "p3": "Sculpture en papier mâché d’un flocon de neige géométrique aux facettes pliées comme un origami, lignes épurées, style de Noël contemporain"
-          }
-        }
-      }
     }
   }
 }
