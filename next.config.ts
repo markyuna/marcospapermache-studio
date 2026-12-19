@@ -19,10 +19,10 @@ const nextConfig: NextConfig = {
         destination: "/fr",
         permanent: true,
       },
-      // Legacy URLs from the previous site. `/:path*` also matches the bare path
-      // and a stray trailing slash (Google has `/…/` variants indexed), so every
-      // variant resolves in one 308 hop. Specific sub-paths must come before the
-      // `/contactez-nous` catch-all — first match wins.
+      // Legacy URLs from the previous site. `/:path*` also matches the bare path.
+      // A trailing-slash variant (`/…/`) takes one extra hop: Next strips the
+      // slash before these rules run. Specific paths must come before their
+      // catch-all — first match wins.
       {
         source: "/contactez-nous/avis-juridique/:path*",
         destination: "/fr/mentions-legales",
@@ -38,6 +38,13 @@ const nextConfig: NextConfig = {
         destination: "/fr/contact",
         permanent: true,
       },
+      // Bare `/sculptures` would match the catch-all below with an empty
+      // `:path*` and land on `/fr/sculptures/`, costing a second hop.
+      {
+        source: "/sculptures",
+        destination: "/fr/sculptures",
+        permanent: true,
+      },
       {
         source: "/sculptures/:path*",
         destination: "/fr/sculptures/:path*",
@@ -45,6 +52,13 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/a-propos-de-nous/:path*",
+        destination: "/fr/about",
+        permanent: true,
+      },
+      // Pre-i18n URL still crawled by Google. Without this rule the next-intl
+      // proxy answers with a temporary 307, so Google keeps the old URL around.
+      {
+        source: "/about",
         destination: "/fr/about",
         permanent: true,
       },
