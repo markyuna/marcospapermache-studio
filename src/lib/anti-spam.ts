@@ -92,6 +92,20 @@ const KEYWORDS = [
   "unsubscribe",
 ].map((word) => new RegExp(`(?<!\\p{L})(?:${word})(?!\\p{L})`, "iu"));
 
+// Unsolicited offers (catalogues, directories, partnerships) read politely and
+// often carry no link, so they are recognised by what they say.
+const EMAIL_IN_TEXT = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/;
+const DOMAIN_IN_TEXT = /(?<![\w@.-])(?:[\w-]+\.)+(?:com|net|org|info|io|co|biz)(?![\w-])/gi;
+const OWN_DOMAIN = "marcospapermache.com";
+
+const PITCH_PHRASES = [
+  /\bno commission\b/i,
+  /\bfeature you\b/i,
+  /\bthrough (?:your (?:web ?site|contact) form|the contact form on your site)\b/i,
+  /\byour free (?:page|listing|profile)\b/i,
+  /\bif (?:it is|it's|this is) not for you\b/i,
+];
+
 const DISPOSABLE_DOMAINS = new Set([
   "mailinator.com",
   "guerrillamail.com",
@@ -120,6 +134,13 @@ export function looksLikeSpam({ name, email, message, extras }: Submission) {
   if (shortFields.match(LINK)) score += SPAM_SCORE;
   // One or two links in a message can be inspiration pictures.
   score += message.match(LINK)?.length ?? 0;
+  // "Write to me over there" and "about your own website" are each a clue, not
+  // proof: a customer can do either. Together they are enough.
+  if (EMAIL_IN_TEXT.test(message)) score += 2;
+  if (text.toLowerCase().includes(OWN_DOMAIN)) score += 2;
+  const domains = message.match(DOMAIN_IN_TEXT) ?? [];
+  if (domains.some((domain) => domain.toLowerCase() !== OWN_DOMAIN)) score += 1;
+  score += PITCH_PHRASES.filter((phrase) => phrase.test(text)).length * 2;
   if (MARKUP.test(text)) score += SPAM_SCORE;
   score += KEYWORDS.filter((keyword) => keyword.test(text)).length * 2;
   if ((text.match(FOREIGN_SCRIPT)?.length ?? 0) > text.length * 0.3) score += SPAM_SCORE;
