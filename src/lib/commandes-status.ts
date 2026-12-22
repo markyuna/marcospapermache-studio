@@ -4,6 +4,7 @@ export const COMMANDE_STATUSES = [
   "en_attente",
   "terminee",
   "annulee",
+  "spam",
 ] as const;
 
 export type CommandeStatus = (typeof COMMANDE_STATUSES)[number];
@@ -17,6 +18,7 @@ export const COMMANDE_STATUS_OPTIONS: Array<{
   { value: "en_attente", label: "En attente" },
   { value: "terminee", label: "Terminée" },
   { value: "annulee", label: "Annulée" },
+  { value: "spam", label: "Spam" },
 ];
 
 export function isCommandeStatus(value: string): value is CommandeStatus {
@@ -42,6 +44,8 @@ export function getCommandeStatusLabel(status: CommandeStatus | null) {
       return "Terminée";
     case "annulee":
       return "Annulée";
+    case "spam":
+      return "Spam";
     default:
       return "Nouvelle";
   }
@@ -59,6 +63,8 @@ export function getCommandeStatusClasses(status: CommandeStatus | null) {
       return "border-emerald-200 bg-emerald-50 text-emerald-700 ring-emerald-200";
     case "annulee":
       return "border-rose-200 bg-rose-50 text-rose-700 ring-rose-200";
+    case "spam":
+      return "border-neutral-300 bg-neutral-200 text-neutral-600 ring-neutral-300";
     default:
       return "border-neutral-200 bg-neutral-50 text-neutral-700 ring-neutral-200";
   }

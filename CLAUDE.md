@@ -42,6 +42,7 @@ Admin pages live under `src/app/admin/`. Protected admin pages are inside the `(
 Public:
 - `GET /api/artworks` — gallery listing
 - `POST /api/commandes` — submit a custom order (sends email via Resend)
+- `GET /api/commandes/token` — signed token the order form must send back (anti-spam)
 - `POST /api/generate-image` — OpenAI image generation (DALL-E 3)
 - `GET /api/health` — health check
 - `POST /api/analytics/collect` — first-party analytics beacon (page views, engagement, events)
@@ -78,6 +79,10 @@ Cookieless, first-party audience measurement (replaced Microsoft Clarity):
 - Dashboard queries: `src/lib/analytics/dashboard.ts`; UI in `src/components/admin/analytics/`. Period/filters are URL search params on `/admin/analytics`.
 - Admin browsers are excluded via the `mp_analytics_ignore` localStorage flag (set automatically on admin pages, toggle on the Analytics page).
 
+### Anti-spam (order form)
+
+`src/lib/anti-spam.ts`: signed form token, honeypot, rate limits (3/day per email, 5/hour per IP per instance) and content scoring. Suspicious requests are stored with status `spam` without any email; the admin finds them under the "Spam" filter and can restore them by changing the status.
+
 ### "Voir chez moi" (room preview)
 
 On a sculpture page, visitors place the piece on a photo of their own room (`src/components/sculptures/room-preview/`). The photo never leaves the browser; the composite is rendered client-side for download/share.
@@ -100,5 +105,6 @@ Locale routing is handled by next-intl middleware. Translation files: `src/messa
 | `DATABASE_URL` | PostgreSQL pooler connection string |
 | `RESEND_API_KEY` / `RESEND_FROM_EMAIL` / `RESEND_TO_EMAIL` | Transactional email |
 | `ADMIN_EMAILS` | Comma-separated list of allowed admin emails |
+| `ANTI_SPAM_SECRET` | Signs the order form token (falls back to `SUPABASE_SERVICE_ROLE_KEY`) |
 | `ANALYTICS_SALT` | Secret for the daily visitor hash (falls back to `SUPABASE_SERVICE_ROLE_KEY`) |
 | `ANALYTICS_ENABLED` | `1` forces analytics recording (e.g. in dev), `0` disables it |

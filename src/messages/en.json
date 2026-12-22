@@ -334,7 +334,12 @@
     },
     "errors": {
       "invalidResponse": "The server returned an invalid response.",
-      "generic": "An error occurred."
+      "generic": "An error occurred.",
+      "invalidEmail": "Invalid email address.",
+      "tooLong": "One of the fields is too long.",
+      "badFile": "Invalid image (JPG, PNG or WEBP, 5 MB maximum).",
+      "formExpired": "The form has expired. Please send your request again.",
+      "rateLimited": "Too many requests sent. Please try again later."
     }
   },
   "CommandePage": {

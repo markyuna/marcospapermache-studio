@@ -166,6 +166,9 @@ export default async function AccountDashboard({
         ) : (
           <div className="mt-5 space-y-3">
             {commandes.map((commande) => {
+              // The spam flag is internal: the customer never sees it.
+              const status =
+                commande.status === "spam" ? "nouvelle" : commande.status;
               const sourceImage = commande.source_ai_image_id
                 ? imageById.get(commande.source_ai_image_id)
                 : undefined;
@@ -200,9 +203,9 @@ export default async function AccountDashboard({
                   </div>
 
                   <span
-                    className={`inline-flex shrink-0 items-center rounded-full border px-3 py-1 text-xs font-medium ${getCommandeStatusClasses(commande.status)}`}
+                    className={`inline-flex shrink-0 items-center rounded-full border px-3 py-1 text-xs font-medium ${getCommandeStatusClasses(status)}`}
                   >
-                    {getCommandeStatusLabel(commande.status)}
+                    {getCommandeStatusLabel(status)}
                   </span>
                 </div>
               );

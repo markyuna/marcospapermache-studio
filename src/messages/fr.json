@@ -334,7 +334,12 @@
     },
     "errors": {
       "invalidResponse": "Le serveur a retourné une réponse invalide.",
-      "generic": "Une erreur est survenue."
+      "generic": "Une erreur est survenue.",
+      "invalidEmail": "Adresse email invalide.",
+      "tooLong": "Un des champs est trop long.",
+      "badFile": "Image invalide (JPG, PNG ou WEBP, 5 MB maximum).",
+      "formExpired": "Le formulaire a expiré. Envoyez à nouveau votre demande.",
+      "rateLimited": "Trop de demandes envoyées. Réessayez plus tard."
     }
   },
   "CommandePage": {
