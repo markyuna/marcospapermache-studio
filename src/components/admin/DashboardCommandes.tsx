@@ -43,6 +43,7 @@ const statusOptions = [
   { value: "en_attente", label: "En attente" },
   { value: "terminee", label: "Terminée" },
   { value: "annulee", label: "Annulée" },
+  { value: "spam", label: "Spam" },
 ] as const;
 
 function formatDate(date: string) {
@@ -69,6 +70,8 @@ function getStatusLabel(status: string | null) {
       return "Terminée";
     case "annulee":
       return "Annulée";
+    case "spam":
+      return "Spam";
     default:
       return "Nouvelle";
   }
@@ -733,15 +736,20 @@ export default function DashboardCommandes({ commandes }: Props) {
 
       const matchesQuery = searchable.includes(normalizedQuery);
       const currentStatus = localStatuses[commande.id] ?? "nouvelle";
+      // "Tous" means every real order: spam only shows under its own filter.
       const matchesStatus =
-        statusFilter === "all" || currentStatus === statusFilter;
+        statusFilter === "all"
+          ? currentStatus !== "spam"
+          : currentStatus === statusFilter;
 
       return matchesQuery && matchesStatus;
     });
   }, [visibleCommandes, normalizedQuery, statusFilter, localStatuses]);
 
   const stats = useMemo(() => {
-    const source = visibleCommandes;
+    const source = visibleCommandes.filter(
+      (commande) => localStatuses[commande.id] !== "spam",
+    );
 
     return {
       total: source.length,

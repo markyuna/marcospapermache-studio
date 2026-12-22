@@ -23,11 +23,21 @@ const getCachedCommandes = unstable_cache(
       image_url: string | null;
       file_url: string | null;
     }>(
-      `SELECT id, name, email, project_type, message, budget, dimensions,
-              status, created_at, image_url, file_url
-       FROM commandes
-       ORDER BY created_at DESC
-       LIMIT 100`
+      // Separate limits, so a flood of spam never pushes real orders out.
+      `(SELECT id, name, email, project_type, message, budget, dimensions,
+               status, created_at, image_url, file_url
+        FROM commandes
+        WHERE status::text IS DISTINCT FROM 'spam'
+        ORDER BY created_at DESC
+        LIMIT 100)
+       UNION ALL
+       (SELECT id, name, email, project_type, message, budget, dimensions,
+               status, created_at, image_url, file_url
+        FROM commandes
+        WHERE status::text = 'spam'
+        ORDER BY created_at DESC
+        LIMIT 50)
+       ORDER BY created_at DESC`
     );
     return result.rows.map((r) => ({
       ...r,

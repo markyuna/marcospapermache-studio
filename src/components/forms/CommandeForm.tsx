@@ -60,6 +60,23 @@ export default function CommandeForm({
     return sessionStorage.getItem("generatedImage") || defaultImage || null;
   });
 
+  // Anti-spam token, asked for as soon as the form is shown (see lib/anti-spam).
+  const tokenRef = useRef("");
+
+  async function loadFormToken() {
+    try {
+      const response = await fetch("/api/commandes/token", { cache: "no-store" });
+      const result = await response.json();
+      tokenRef.current = typeof result.token === "string" ? result.token : "";
+    } catch {
+      tokenRef.current = "";
+    }
+  }
+
+  useEffect(() => {
+    void loadFormToken();
+  }, []);
+
   useEffect(() => {
     return () => {
       if (imagePreview) {
@@ -193,6 +210,13 @@ export default function CommandeForm({
     }
 
     try {
+      if (!tokenRef.current) {
+        await loadFormToken();
+        // A token used right away would look like a bot.
+        await new Promise((resolve) => window.setTimeout(resolve, 3500));
+      }
+      formData.set("form_token", tokenRef.current);
+
       const response = await fetch("/api/commandes", {
         method: "POST",
         body: formData,
@@ -209,7 +233,14 @@ export default function CommandeForm({
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || t("errors.generic"));
+        if (result.code === "formExpired") {
+          void loadFormToken();
+        }
+        throw new Error(
+          result.code && t.has(`errors.${result.code}`)
+            ? t(`errors.${result.code}`)
+            : result.error || t("errors.generic"),
+        );
       }
 
       track("commande_submitted", {
@@ -418,6 +449,18 @@ export default function CommandeForm({
           }
         />
       ) : null}
+
+      {/* Honeypot: invisible to people, bots tend to fill it in. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="commande-website-url">Website</label>
+        <input
+          id="commande-website-url"
+          name="website_url"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
 
       <div className={generatedImage ? "grid gap-6 lg:grid-cols-[2fr_3fr] lg:items-start" : ""}>
         {generatedImage ? (

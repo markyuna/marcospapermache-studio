@@ -334,7 +334,12 @@
     },
     "errors": {
       "invalidResponse": "El servidor devolvió una respuesta inválida.",
-      "generic": "Se ha producido un error."
+      "generic": "Se ha producido un error.",
+      "invalidEmail": "Dirección de email no válida.",
+      "tooLong": "Uno de los campos es demasiado largo.",
+      "badFile": "Imagen no válida (JPG, PNG o WEBP, máximo 5 MB).",
+      "formExpired": "El formulario ha caducado. Vuelve a enviar tu solicitud.",
+      "rateLimited": "Has enviado demasiadas solicitudes. Inténtalo más tarde."
     }
   },
   "CommandePage": {
