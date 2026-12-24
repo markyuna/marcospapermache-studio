@@ -6,101 +6,65 @@ export default function CreateArtworkForm() {
   const [activeLang, setActiveLang] = useState<"fr" | "en" | "es">("fr");
 
   const inputCls =
-    "w-full rounded-xl border border-neutral-200 bg-paper-surface px-4 py-2.5 text-sm outline-none transition focus:border-neutral-400";
+    "w-full rounded-lg border border-neutral-200 bg-paper-surface px-3 py-2 text-base outline-none transition focus:border-neutral-400 sm:text-sm";
   const labelCls =
-    "text-xs font-medium uppercase tracking-[0.1em] text-neutral-500";
+    "text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500";
+  const summaryCls = `cursor-pointer select-none py-1 ${labelCls}`;
 
   return (
     <form
       action="/api/admin/artworks"
       method="POST"
       encType="multipart/form-data"
-      className="space-y-4"
+      className="space-y-3 rounded-2xl border border-black/5 bg-paper-surface p-3 shadow-sm md:p-4"
     >
-      {/* General info */}
-      <div className="rounded-2xl border border-black/5 bg-paper-surface p-5 shadow-sm">
-        <p className={`mb-4 ${labelCls}`}>Informations générales</p>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="space-y-1.5 sm:col-span-2">
-            <label htmlFor="title" className={labelCls}>
-              Titre (FR) *
-            </label>
-            <input
-              id="title"
-              name="title"
-              required
-              className={inputCls}
-              placeholder="Ex. Fusion des Consciences"
-            />
-          </div>
-          <div className="space-y-1.5">
-            <label htmlFor="year" className={labelCls}>
-              Année
-            </label>
-            <input
-              id="year"
-              name="year"
-              type="number"
-              inputMode="numeric"
-              className={inputCls}
-              placeholder="2026"
-            />
-          </div>
-          <div className="space-y-1.5">
-            <label htmlFor="dimensions" className={labelCls}>
-              Dimensions
-            </label>
-            <input
-              id="dimensions"
-              name="dimensions"
-              className={inputCls}
-              placeholder="50 × 70 cm"
-            />
-          </div>
-          <div className="space-y-1.5">
-            <label htmlFor="price" className={labelCls}>
-              Prix
-            </label>
-            <input
-              id="price"
-              name="price"
-              className={inputCls}
-              placeholder="2 000 €"
-            />
-          </div>
-          <div className="space-y-1.5">
-            <label htmlFor="etsy_url" className={labelCls}>
-              URL Etsy
-            </label>
-            <input
-              id="etsy_url"
-              name="etsy_url"
-              type="url"
-              className={inputCls}
-              placeholder="https://etsy.com/…"
-            />
-          </div>
-          <div className="sm:col-span-2">
-            <label className="flex items-center gap-3 rounded-xl border border-neutral-200 bg-paper-base px-4 py-3">
-              <input
-                type="checkbox"
-                name="is_featured"
-                value="true"
-                className="h-4 w-4 rounded border-neutral-300"
-              />
-              <span className="text-sm text-neutral-700">
-                Marquer comme œuvre mise en avant
-              </span>
-            </label>
-          </div>
+      {/* Essentials: everything required is visible */}
+      <div className="grid grid-cols-6 gap-2">
+        <div className="col-span-6 space-y-1 lg:col-span-3">
+          <label htmlFor="title" className={labelCls}>Titre (FR) *</label>
+          <input id="title" name="title" required className={inputCls} placeholder="Ex. Fusion des Consciences" />
+        </div>
+        <div className="col-span-6 space-y-1 lg:col-span-3">
+          <label htmlFor="images" className={labelCls}>Images *</label>
+          <input
+            id="images"
+            type="file"
+            name="images"
+            multiple
+            required
+            accept="image/*"
+            className="block w-full rounded-lg border border-dashed border-neutral-300 bg-paper-base px-2 py-1.5 text-sm text-neutral-600 file:mr-3 file:rounded-md file:border-0 file:bg-neutral-900 file:px-3 file:py-1 file:text-xs file:font-medium file:text-white hover:file:bg-neutral-800"
+          />
+        </div>
+        <div className="col-span-2 space-y-1">
+          <label htmlFor="year" className={labelCls}>Année</label>
+          <input id="year" name="year" type="number" inputMode="numeric" className={inputCls} placeholder="2026" />
+        </div>
+        <div className="col-span-2 space-y-1">
+          <label htmlFor="dimensions" className={labelCls}>Dimensions</label>
+          <input id="dimensions" name="dimensions" className={inputCls} placeholder="50 × 70 cm" />
+        </div>
+        <div className="col-span-2 space-y-1">
+          <label htmlFor="price" className={labelCls}>Prix</label>
+          <input id="price" name="price" className={inputCls} placeholder="2 000 €" />
         </div>
       </div>
 
-      {/* Multilingual tabs */}
-      <div className="rounded-2xl border border-black/5 bg-paper-surface p-5 shadow-sm">
-        <p className={`mb-4 ${labelCls}`}>Contenu multilingue</p>
+      <label className="flex items-center gap-2 text-sm text-neutral-700">
+        <input type="checkbox" name="is_featured" value="true" className="h-4 w-4 rounded border-neutral-300" />
+        Mettre en avant
+      </label>
 
-        <div className="mb-5 flex w-fit gap-1 rounded-xl border border-neutral-200 bg-paper-base p-1">
+      {/* Optional content, folded to save space (values are still submitted) */}
+      <details className="border-t border-black/5 pt-2">
+        <summary className={summaryCls}>Textes, traductions et lien Etsy</summary>
+
+        <div className="mt-2 space-y-1">
+          <label htmlFor="etsy_url" className={labelCls}>URL Etsy</label>
+          <input id="etsy_url" name="etsy_url" type="url" className={inputCls} placeholder="https://etsy.com/…" />
+        </div>
+
+        <div className="my-3 flex w-fit gap-1 rounded-xl border border-neutral-200 bg-paper-base p-1">
           {(["fr", "en", "es"] as const).map((lang) => (
             <button
               key={lang}
@@ -172,7 +136,7 @@ export default function CreateArtworkForm() {
             <textarea
               id="description"
               name="description"
-              rows={4}
+              rows={3}
               className={inputCls}
               placeholder="Description de l'œuvre"
             />
@@ -245,7 +209,7 @@ export default function CreateArtworkForm() {
             <textarea
               id="description_en"
               name="description_en"
-              rows={4}
+              rows={3}
               className={inputCls}
               placeholder="Artwork description in English"
             />
@@ -318,36 +282,17 @@ export default function CreateArtworkForm() {
             <textarea
               id="description_es"
               name="description_es"
-              rows={4}
+              rows={3}
               className={inputCls}
               placeholder="Descripción de la obra en español"
             />
           </div>
         </div>
-      </div>
-
-      {/* Image upload */}
-      <div className="rounded-2xl border border-black/5 bg-paper-surface p-5 shadow-sm">
-        <label htmlFor="images" className={`mb-3 block ${labelCls}`}>
-          Images *
-        </label>
-        <input
-          id="images"
-          type="file"
-          name="images"
-          multiple
-          required
-          accept="image/*"
-          className="block w-full rounded-xl border border-dashed border-neutral-300 bg-paper-base px-3 py-3 text-sm text-neutral-600 file:mr-3 file:rounded-lg file:border-0 file:bg-neutral-900 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-white hover:file:bg-neutral-800"
-        />
-        <p className="mt-2 text-xs text-neutral-400">
-          Plusieurs fichiers acceptés.
-        </p>
-      </div>
+      </details>
 
       <button
         type="submit"
-        className="flex w-full items-center justify-center rounded-xl bg-neutral-950 py-3 text-sm font-medium text-white transition hover:bg-neutral-800"
+        className="flex w-full items-center justify-center rounded-lg bg-neutral-950 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-800"
       >
         Ajouter l&apos;œuvre
       </button>

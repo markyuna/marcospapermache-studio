@@ -24,13 +24,12 @@ export default function AdminNav() {
 
   return (
     <div className="sticky top-0 z-40 border-b border-neutral-200 bg-paper-base/95 backdrop-blur">
-      {/* Phones: brand + logout on the first row, links on a full-width second row. */}
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 md:px-8">
+      <div className="mx-auto flex h-12 max-w-7xl items-center gap-2 px-3 md:gap-4 md:px-8">
 
-        {/* Brand */}
+        {/* Brand (hidden on phones to keep everything on one row) */}
         <Link
           href="/admin/artworks"
-          className="shrink-0 text-sm font-semibold text-neutral-900 transition hover:text-neutral-600"
+          className="hidden shrink-0 text-sm font-semibold text-neutral-900 transition hover:text-neutral-600 sm:block"
         >
           Marcos Papermache
         </Link>
@@ -38,7 +37,7 @@ export default function AdminNav() {
         {/* Nav links */}
         <nav
           aria-label="Navigation administration"
-          className="order-last flex w-full items-center gap-1 sm:order-none sm:w-auto"
+          className="flex min-w-0 flex-1 items-center gap-1 sm:justify-center"
         >
           {links.map((link) => {
             const isActive =
@@ -51,7 +50,7 @@ export default function AdminNav() {
                 prefetch
                 aria-current={isActive ? "page" : undefined}
                 className={clsx(
-                  "inline-flex flex-1 items-center justify-center rounded-lg px-3 py-1.5 text-sm font-medium transition sm:flex-none",
+                  "inline-flex flex-1 items-center justify-center rounded-lg px-2 py-1.5 text-sm font-medium transition sm:flex-none sm:px-3",
                   isActive
                     ? "bg-neutral-200 text-neutral-900"
                     : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"

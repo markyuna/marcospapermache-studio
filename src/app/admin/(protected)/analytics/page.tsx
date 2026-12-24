@@ -147,12 +147,11 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
   }
 
   const header = (
-    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <p className="text-xs uppercase tracking-[0.28em] text-neutral-400">Admin</p>
-        <h1 className="mt-2 text-2xl font-semibold text-neutral-950 md:text-3xl">Analytics</h1>
-        <p className="mt-1 flex items-center gap-1.5 text-sm text-neutral-500">
-          <ShieldCheck className="h-4 w-4" aria-hidden />
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex items-baseline gap-3">
+        <h1 className="text-xl font-semibold text-neutral-950">Analytics</h1>
+        <p className="hidden items-center gap-1.5 text-xs text-neutral-500 md:flex">
+          <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
           Mesure d’audience interne, sans cookie · données conservées 13 mois
         </p>
       </div>
@@ -162,7 +161,7 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
 
   if (!ready) {
     return (
-      <main className="min-h-screen bg-paper-base px-4 py-8 text-neutral-950 md:px-8 md:py-10">
+      <main className="min-h-screen bg-paper-base px-3 py-4 text-neutral-950 md:px-8 md:py-6">
         <div className="mx-auto max-w-7xl">
           {header}
           <SetupNotice />
@@ -301,8 +300,8 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
   ];
 
   return (
-    <main className="min-h-screen bg-paper-base px-4 py-8 text-neutral-950 md:px-8 md:py-10">
-      <div className="mx-auto max-w-7xl space-y-5">
+    <main className="min-h-screen bg-paper-base px-3 py-4 text-neutral-950 md:px-8 md:py-6">
+      <div className="mx-auto max-w-7xl space-y-3">
         {header}
 
         <FilterBar range={range} filters={filters} mergeLocales={mergeLocales} query={query} />
@@ -321,7 +320,7 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
           <RealtimePanel initial={realtime} />
         </div>
 
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid gap-3 lg:grid-cols-2">
           <BreakdownCard title="Pages" subtitle="Contenus consultés" tabs={pageTabs} query={query} />
           <BreakdownCard title="Acquisition" subtitle="D’où viennent vos visiteurs" tabs={acquisitionTabs} query={query} />
           <BreakdownCard title="Géographie" subtitle={`${formatNumber(visitors)} visiteurs`} tabs={geoTabs} query={query} />

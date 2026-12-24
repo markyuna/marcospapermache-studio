@@ -1,25 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  CalendarDays,
-  Download,
-  ExternalLink,
-  FolderKanban,
-  Mail,
-  Palette,
-  Wallet,
-} from "lucide-react";
+import { ArrowLeft, Download, Mail } from "lucide-react";
 
 import { supabaseAdmin } from "@/lib/supabase";
 import type { Commande } from "@/types/commande";
 import CommandeStatusSelect from "@/components/admin/CommandeStatusSelect";
 import AdminCommandeImagePreview from "@/components/admin/AdminCommandeImagePreview";
 import ExpandableMessage from "@/components/admin/ExpandableMessage";
-import {
-  getCommandeStatusClasses,
-  getCommandeStatusLabel,
-} from "@/lib/commandes-status";
 
 type PageProps = {
   params: Promise<{
@@ -36,69 +23,6 @@ function formatDate(date: string) {
   } catch {
     return date;
   }
-}
-
-function InfoCard({
-  icon,
-  label,
-  value,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string | null | undefined;
-}) {
-  return (
-    <div className="rounded-2xl border border-neutral-200 bg-paper-surface p-4">
-      <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(to_bottom_right,#fff1e6,#ffe2c7)] text-orange-700">
-          {icon}
-        </div>
-
-        <div className="min-w-0">
-          <p className="text-xs uppercase tracking-[0.18em] text-neutral-400">
-            {label}
-          </p>
-          <p className="mt-2 break-words text-sm font-medium leading-6 text-neutral-900">
-            {value || "—"}
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function InfoRow({
-  label,
-  value,
-  isLink = false,
-}: {
-  label: string;
-  value: string | null | undefined;
-  isLink?: boolean;
-}) {
-  return (
-    <div className="grid gap-2 border-b border-neutral-100 py-4 md:grid-cols-[190px_minmax(0,1fr)]">
-      <dt className="text-sm font-medium text-neutral-500">{label}</dt>
-
-      <dd className="min-w-0 text-neutral-900">
-        {!value ? (
-          "—"
-        ) : isLink ? (
-          <a
-            href={value}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 break-all text-amber-700 underline decoration-amber-300 underline-offset-4 transition hover:text-amber-800"
-          >
-            <span>{value}</span>
-            <ExternalLink className="h-4 w-4 shrink-0" />
-          </a>
-        ) : (
-          <span className="break-words">{value}</span>
-        )}
-      </dd>
-    </div>
-  );
 }
 
 export const dynamic = "force-dynamic";
@@ -123,166 +47,92 @@ export default async function AdminCommandeDetailPage({ params }: PageProps) {
 
   const commande = data as Commande;
 
+  const card =
+    "rounded-2xl border border-black/5 bg-paper-surface p-3 shadow-sm md:p-4";
+  const actionCls =
+    "inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-paper-surface px-3 py-2 text-sm font-medium text-neutral-700 transition hover:border-orange-200 hover:bg-orange-50";
+
+  const details: [string, string | null][] = [
+    ["Nom", commande.name],
+    ["Email", commande.email],
+    ["Type de projet", commande.project_type],
+    ["Dimensions", commande.dimensions],
+    ["Budget", commande.budget],
+    ["Créée le", formatDate(commande.created_at)],
+  ];
+
   return (
-    <main className="min-h-screen bg-[linear-gradient(to_bottom,var(--paper-base),var(--paper-surface),var(--paper-base))] px-4 py-8 md:px-6 md:py-10">
-      <div className="mx-auto max-w-7xl space-y-8">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <Link
-              href="/admin/commandes"
-              className="inline-flex items-center gap-2 text-sm font-medium text-neutral-500 transition hover:text-neutral-900"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Retour aux commandes
-            </Link>
-
-            <div className="mt-4">
-              <p className="text-xs uppercase tracking-[0.32em] text-orange-500">
-                Commande client
-              </p>
-
-              <h1 className="mt-3 text-3xl font-semibold tracking-tight text-neutral-900 md:text-4xl">
-                Commande #{commande.id}
-              </h1>
-            </div>
-          </div>
-
-          <span
-            className={`inline-flex rounded-full px-4 py-2 text-sm font-medium ring-1 ring-inset ${getCommandeStatusClasses(
-              commande.status,
-            )}`}
+    <main className="min-h-screen bg-paper-base px-3 py-4 md:px-6 md:py-6">
+      <div className="mx-auto max-w-7xl space-y-3">
+        <div className="flex items-center gap-2">
+          <Link
+            href="/admin/commandes"
+            aria-label="Retour aux commandes"
+            className="rounded-lg p-2 text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-900"
           >
-            {getCommandeStatusLabel(commande.status)}
-          </span>
+            <ArrowLeft className="h-4 w-4" />
+          </Link>
+          <h1 className="min-w-0 flex-1 truncate text-lg font-semibold text-neutral-900 md:text-xl">
+            Commande #{commande.id}
+          </h1>
+          <div className="w-36 shrink-0">
+            <CommandeStatusSelect
+              compact
+              commandeId={commande.id}
+              initialStatus={commande.status}
+            />
+          </div>
         </div>
 
-        <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <InfoCard
-            icon={<Mail className="h-5 w-5" />}
-            label="Client"
-            value={commande.email}
-          />
-          <InfoCard
-            icon={<Palette className="h-5 w-5" />}
-            label="Projet"
-            value={commande.project_type}
-          />
-          <InfoCard
-            icon={<Wallet className="h-5 w-5" />}
-            label="Budget"
-            value={commande.budget}
-          />
-          <InfoCard
-            icon={<CalendarDays className="h-5 w-5" />}
-            label="Créée le"
-            value={formatDate(commande.created_at)}
-          />
-        </section>
+        <div className="flex flex-wrap gap-2">
+          <a
+            href={`mailto:${commande.email}?subject=Suivi de votre commande #${commande.id}`}
+            className={actionCls}
+          >
+            <Mail className="h-4 w-4" />
+            Envoyer un email
+          </a>
+          {commande.file_url ? (
+            <a href={commande.file_url} target="_blank" rel="noreferrer" className={actionCls}>
+              <Download className="h-4 w-4" />
+              Ouvrir le fichier
+            </a>
+          ) : null}
+        </div>
 
-        <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
-          <section className="min-w-0 space-y-6">
-            <div className="rounded-3xl border border-white/70 bg-paper-surface/90 p-5 shadow-[0_10px_30px_rgba(15,23,42,0.06)] md:p-6">
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[linear-gradient(to_bottom_right,#fff1e6,#ffe2c7)] text-orange-700">
-                  <FolderKanban className="h-5 w-5" />
+        <div
+          className={
+            commande.image_url
+              ? "grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]"
+              : ""
+          }
+        >
+          <section className="min-w-0 space-y-3">
+            <dl className={`grid grid-cols-2 gap-3 sm:grid-cols-3 ${card}`}>
+              {details.map(([label, value]) => (
+                <div key={label} className="min-w-0">
+                  <dt className="text-[11px] uppercase tracking-wide text-neutral-400">{label}</dt>
+                  <dd className="break-words text-sm font-medium text-neutral-900">{value || "—"}</dd>
                 </div>
-                <div>
-                  <h2 className="text-lg font-semibold text-neutral-900">
-                    Informations de la commande
-                  </h2>
-                  <p className="text-sm text-neutral-500">
-                    Données transmises par le client
-                  </p>
-                </div>
-              </div>
+              ))}
+            </dl>
 
-              <dl className="mt-6">
-                <InfoRow label="Nom" value={commande.name} />
-                <InfoRow label="Email" value={commande.email} />
-                <InfoRow label="Type de projet" value={commande.project_type} />
-                <InfoRow label="Dimensions" value={commande.dimensions} />
-                <InfoRow label="Budget" value={commande.budget} />
-                <InfoRow
-                  label="Date de création"
-                  value={formatDate(commande.created_at)}
-                />
-              </dl>
-            </div>
-
-            <div className="rounded-3xl border border-white/70 bg-paper-surface/90 p-5 shadow-[0_10px_30px_rgba(15,23,42,0.06)] md:p-6">
-              <h2 className="text-lg font-semibold text-neutral-900">
-                Message du client
-              </h2>
-
-              <div className="mt-4 rounded-2xl bg-[linear-gradient(to_bottom_right,#fffaf6,#fff3e8)] p-5">
-                <ExpandableMessage
-                  text={commande.message || ""}
-                  emptyText="Aucun message fourni."
-                  previewLines={5}
-                />
-              </div>
-            </div>
-
-            {commande.image_url ? (
-              <AdminCommandeImagePreview
-                imageUrl={commande.image_url}
-                alt={`Commande ${commande.id}`}
+            <div className={card}>
+              <h2 className="mb-2 text-sm font-semibold text-neutral-900">Message du client</h2>
+              <ExpandableMessage
+                text={commande.message || ""}
+                emptyText="Aucun message fourni."
+                previewLines={8}
               />
-            ) : null}
+            </div>
           </section>
 
-          <aside className="space-y-6 xl:sticky xl:top-24">
-            <div className="rounded-3xl border border-white/70 bg-paper-surface/90 p-6 shadow-[0_10px_30px_rgba(15,23,42,0.06)]">
-              <h2 className="text-lg font-semibold text-neutral-900">
-                Changer le statut
-              </h2>
-
-              <p className="mt-2 text-sm leading-6 text-neutral-600">
-                Mettez à jour l’avancement de cette commande en quelques clics.
-              </p>
-
-              <div className="mt-5">
-                <CommandeStatusSelect
-                  commandeId={commande.id}
-                  initialStatus={commande.status}
-                />
-              </div>
-            </div>
-
-            <div className="rounded-3xl border border-white/70 bg-paper-surface/90 p-6 shadow-[0_10px_30px_rgba(15,23,42,0.06)]">
-              <h2 className="text-lg font-semibold text-neutral-900">
-                Actions rapides
-              </h2>
-
-              <div className="mt-4 space-y-3">
-                <a
-                  href={`mailto:${commande.email}?subject=Suivi de votre commande #${commande.id}`}
-                  className="flex w-full items-center justify-center rounded-2xl border border-neutral-200 bg-paper-surface px-4 py-3 text-center text-sm font-medium text-neutral-700 transition hover:border-neutral-300 hover:bg-paper-base"
-                >
-                  Envoyer un email
-                </a>
-
-                {commande.file_url ? (
-                  <a
-                    href={commande.file_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex w-full items-center justify-center gap-2 rounded-2xl border border-neutral-200 bg-paper-surface px-4 py-3 text-center text-sm font-medium text-neutral-700 transition hover:border-orange-200 hover:bg-orange-50"
-                  >
-                    <Download className="h-4 w-4" />
-                    Ouvrir le fichier
-                  </a>
-                ) : null}
-
-                <Link
-                  href="/admin/commandes"
-                  className="flex w-full items-center justify-center rounded-2xl bg-gradient-to-r from-orange-500 to-amber-400 px-4 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:scale-[1.01] hover:shadow-md"
-                >
-                  Retour à la liste
-                </Link>
-              </div>
-            </div>
-          </aside>
+          {commande.image_url ? (
+            <AdminCommandeImagePreview
+              imageUrl={commande.image_url}
+              alt={`Commande ${commande.id}`}
+            />
+          ) : null}
         </div>
       </div>
     </main>

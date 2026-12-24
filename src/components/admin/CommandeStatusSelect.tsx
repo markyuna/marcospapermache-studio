@@ -14,12 +14,14 @@ type CommandeStatusSelectProps = {
   commandeId: number;
   initialStatus: CommandeStatus | null;
   onStatusChange?: (nextStatus: CommandeStatus) => void;
+  compact?: boolean;
 };
 
 export default function CommandeStatusSelect({
   commandeId,
   initialStatus,
   onStatusChange,
+  compact = false,
 }: CommandeStatusSelectProps) {
   const [status, setStatus] = useState<CommandeStatus>(
     initialStatus ?? "nouvelle",
@@ -100,7 +102,7 @@ export default function CommandeStatusSelect({
   }
 
   return (
-    <div className="space-y-3">
+    <div className={compact ? "space-y-1" : "space-y-3"}>
       <div className="relative">
         <select
           value={status}
@@ -110,7 +112,10 @@ export default function CommandeStatusSelect({
           disabled={isPending}
           aria-label="Changer le statut de la commande"
           className={[
-            "w-full appearance-none rounded-xl border bg-white px-4 py-3 pr-12 text-sm font-medium outline-none transition",
+            "w-full appearance-none border bg-white font-medium outline-none transition",
+            compact
+              ? "rounded-lg py-1.5 pl-2 pr-7 text-xs"
+              : "rounded-xl px-4 py-3 pr-12 text-sm",
             "shadow-sm",
             "focus:ring-4 focus:ring-orange-100",
             "disabled:cursor-not-allowed disabled:opacity-70",
@@ -124,15 +129,18 @@ export default function CommandeStatusSelect({
           ))}
         </select>
 
-        <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center gap-2">
+        <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center gap-2">
           {isPending ? (
             <Loader2 className="h-4 w-4 animate-spin text-neutral-500" />
           ) : null}
-          <ChevronDown className="h-4 w-4 text-neutral-500" />
+          {compact && isPending ? null : (
+            <ChevronDown className="h-4 w-4 text-neutral-500" />
+          )}
         </div>
       </div>
 
-      {feedback ? (
+      {/* In a list row the new colour is confirmation enough; only show errors. */}
+      {feedback && !(compact && feedback.type === "success") ? (
         <div
           className={[
             "flex items-start gap-2 rounded-xl px-3 py-2 text-sm",
