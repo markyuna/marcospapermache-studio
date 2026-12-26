@@ -114,13 +114,6 @@ export function CtaSection() {
                   >
                     {t("ctaPrimary")}
                   </Link>
-
-                  <Link
-                    href="/commande"
-                    className="inline-flex items-center justify-center rounded-[24px] border border-[#D4AF37] px-6 py-3.5 text-sm font-medium text-[#D4AF37] no-underline transition-all duration-300 hover:-translate-y-0.5 hover:border-[#e8c860] hover:bg-[#D4AF37]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/40 focus-visible:ring-offset-2"
-                  >
-                    {t("ctaSecondary")}
-                  </Link>
                 </div>
               </div>
 

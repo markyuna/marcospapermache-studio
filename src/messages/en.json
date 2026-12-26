@@ -57,9 +57,8 @@
   "CTA": {
     "badge": "PREMIUM EXPERIENCE",
     "title": "Shape an idea and transform it into a sculptural artwork.",
-    "description": "Start the AI experience or send a bespoke creation request designed for your space.",
+    "description": "Start the AI experience and imagine a creation designed for your space.",
     "ctaPrimary": "Create with AI",
-    "ctaSecondary": "Request a custom piece",
     "promptCta": "View the prompt",
     "promptHelper": "Example of an AI-generated visualization",
     "imageBadge": "AI VISUALIZATION",

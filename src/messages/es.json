@@ -57,9 +57,8 @@
   "CTA": {
     "badge": "EXPERIENCIA PREMIUM",
     "title": "Da forma a una idea y transfórmala en una obra escultórica.",
-    "description": "Inicia la experiencia con IA o envía una solicitud de creación a medida pensada para tu espacio.",
+    "description": "Inicia la experiencia con IA e imagina una creación pensada para tu espacio.",
     "ctaPrimary": "Crear con IA",
-    "ctaSecondary": "Solicitar una pieza a medida",
     "promptCta": "Ver el prompt",
     "promptHelper": "Ejemplo de visualización generada con IA",
     "imageBadge": "VISUALIZACIÓN IA",
