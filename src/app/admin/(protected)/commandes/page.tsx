@@ -66,26 +66,18 @@ async function CommandesData() {
 
 function CommandesSkeleton() {
   return (
-    <div className="rounded-3xl border border-white/70 bg-paper-surface/90 p-8 shadow-[0_10px_30px_rgba(15,23,42,0.06)]">
-      <div className="animate-pulse space-y-4">
-        {Array.from({ length: 4 }).map((_, index) => (
-          <div
-            key={index}
-            className="grid gap-4 rounded-2xl border border-neutral-100 p-4 md:grid-cols-[100px_1.2fr_0.8fr_0.6fr]"
-          >
-            <div className="h-20 w-20 rounded-2xl bg-neutral-200" />
-            <div className="space-y-3">
-              <div className="h-4 w-40 rounded-full bg-neutral-200" />
-              <div className="h-4 w-56 rounded-full bg-neutral-100" />
+    <div className="space-y-3 animate-pulse">
+      <div className="h-7 w-36 rounded-lg bg-neutral-200" />
+      <div className="h-8 w-full rounded-full bg-neutral-100" />
+      <div className="divide-y divide-neutral-200/70 rounded-2xl border border-black/5 bg-paper-surface">
+        {Array.from({ length: 8 }).map((_, index) => (
+          <div key={index} className="flex items-center gap-3 px-3 py-2">
+            <div className="h-12 w-12 rounded-lg bg-neutral-200" />
+            <div className="flex-1 space-y-2">
+              <div className="h-3 w-40 rounded-full bg-neutral-200" />
+              <div className="h-3 w-56 max-w-full rounded-full bg-neutral-100" />
             </div>
-            <div className="space-y-3">
-              <div className="h-4 w-32 rounded-full bg-neutral-200" />
-              <div className="h-4 w-24 rounded-full bg-neutral-100" />
-            </div>
-            <div className="space-y-3">
-              <div className="h-10 w-28 rounded-2xl bg-neutral-200" />
-              <div className="h-10 w-24 rounded-2xl bg-neutral-100" />
-            </div>
+            <div className="h-7 w-28 rounded-lg bg-neutral-100" />
           </div>
         ))}
       </div>
@@ -95,7 +87,7 @@ function CommandesSkeleton() {
 
 export default function AdminCommandesPage() {
   return (
-    <main className="min-h-screen bg-[linear-gradient(to_bottom,var(--paper-base),var(--paper-surface),var(--paper-base))] px-4 py-8 md:px-6 lg:px-10">
+    <main className="min-h-screen bg-[linear-gradient(to_bottom,var(--paper-base),var(--paper-surface),var(--paper-base))] px-3 py-4 md:px-6 md:py-6 lg:px-10">
       <div className="mx-auto max-w-7xl">
         <Suspense fallback={<CommandesSkeleton />}>
           <CommandesData />

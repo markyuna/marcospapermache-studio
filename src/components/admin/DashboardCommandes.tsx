@@ -5,22 +5,15 @@ import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
 import {
-  CheckCircle2,
-  CircleDashed,
-  Clock3,
+  ChevronDown,
   Download,
-  Eye,
-  Euro,
   ExternalLink,
-  Filter,
-  FolderKanban,
+  Eye,
+  ImageOff,
   Mail,
-  PauseCircle,
   Search,
-  Sparkles,
   Trash2,
   X,
-  XCircle,
 } from "lucide-react";
 
 import type { Commande } from "@/types/commande";
@@ -37,7 +30,7 @@ type ImagePreviewState = {
 } | null;
 
 const statusOptions = [
-  { value: "all", label: "Tous" },
+  { value: "all", label: "Toutes" },
   { value: "nouvelle", label: "Nouvelle" },
   { value: "en_cours", label: "En cours" },
   { value: "en_attente", label: "En attente" },
@@ -56,156 +49,6 @@ function formatDate(date: string) {
   } catch {
     return date;
   }
-}
-
-function getStatusLabel(status: string | null) {
-  switch (status) {
-    case "nouvelle":
-      return "Nouvelle";
-    case "en_cours":
-      return "En cours";
-    case "en_attente":
-      return "En attente";
-    case "terminee":
-      return "Terminée";
-    case "annulee":
-      return "Annulée";
-    case "spam":
-      return "Spam";
-    default:
-      return "Nouvelle";
-  }
-}
-
-function getStatusStyles(status: string | null) {
-  switch (status) {
-    case "nouvelle":
-      return "border-amber-200 bg-amber-100 text-amber-800";
-    case "en_cours":
-      return "border-blue-200 bg-blue-100 text-blue-800";
-    case "en_attente":
-      return "border-violet-200 bg-violet-100 text-violet-800";
-    case "terminee":
-      return "border-emerald-200 bg-emerald-100 text-emerald-800";
-    case "annulee":
-      return "border-rose-200 bg-rose-100 text-rose-800";
-    default:
-      return "border-neutral-200 bg-neutral-100 text-neutral-700";
-  }
-}
-
-function getStatusIcon(status: string | null) {
-  switch (status) {
-    case "nouvelle":
-      return <Sparkles className="h-3.5 w-3.5" />;
-    case "en_cours":
-      return <CircleDashed className="h-3.5 w-3.5" />;
-    case "en_attente":
-      return <PauseCircle className="h-3.5 w-3.5" />;
-    case "terminee":
-      return <CheckCircle2 className="h-3.5 w-3.5" />;
-    case "annulee":
-      return <XCircle className="h-3.5 w-3.5" />;
-    default:
-      return <Clock3 className="h-3.5 w-3.5" />;
-  }
-}
-
-function useIsDesktop(breakpoint = 1280) {
-  const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    const update = () => setIsDesktop(window.innerWidth >= breakpoint);
-
-    update();
-    window.addEventListener("resize", update);
-
-    return () => window.removeEventListener("resize", update);
-  }, [breakpoint]);
-
-  return isDesktop;
-}
-
-function StatCard({
-  title,
-  value,
-  subtitle,
-  icon,
-}: {
-  title: string;
-  value: number;
-  subtitle: string;
-  icon: React.ReactNode;
-}) {
-  return (
-    <div className="rounded-3xl border border-white/70 bg-paper-surface/85 p-5 shadow-[0_10px_30px_rgba(15,23,42,0.06)] backdrop-blur">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-sm text-neutral-500">{title}</p>
-          <p className="mt-2 text-3xl font-semibold tracking-tight text-neutral-900">
-            {value}
-          </p>
-          <p className="mt-2 text-xs text-neutral-500">{subtitle}</p>
-        </div>
-
-        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[linear-gradient(to_bottom_right,#fff1e6,#ffe2c7)] text-orange-700 shadow-sm">
-          {icon}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ExpandableText({
-  text,
-  previewChars = 110,
-  previewCharsMobile = 180,
-}: {
-  text: string | null | undefined;
-  previewChars?: number;
-  previewCharsMobile?: number;
-}) {
-  const [expanded, setExpanded] = useState(false);
-
-  const value = (text ?? "").trim();
-
-  if (!value) {
-    return <p className="text-sm leading-6 text-neutral-500">Aucun message</p>;
-  }
-
-  const shouldCollapse = value.length > previewChars || value.includes("\n");
-
-  const desktopText =
-    !expanded && shouldCollapse
-      ? `${value.slice(0, previewChars).trimEnd()}…`
-      : value;
-
-  const mobileText =
-    !expanded && value.length > previewCharsMobile
-      ? `${value.slice(0, previewCharsMobile).trimEnd()}…`
-      : value;
-
-  return (
-    <div>
-      <p className="hidden whitespace-pre-line text-sm leading-6 text-neutral-600 xl:block">
-        {desktopText}
-      </p>
-
-      <p className="whitespace-pre-line text-sm leading-6 text-neutral-700 xl:hidden">
-        {mobileText}
-      </p>
-
-      {shouldCollapse || value.length > previewCharsMobile ? (
-        <button
-          type="button"
-          onClick={() => setExpanded((prev) => !prev)}
-          className="mt-3 inline-flex rounded-full border border-orange-200 bg-paper-surface/80 px-3 py-1.5 text-xs font-medium text-orange-700 transition hover:bg-orange-50"
-        >
-          {expanded ? "Voir moins" : "Voir plus"}
-        </button>
-      ) : null}
-    </div>
-  );
 }
 
 function ImageLightbox({
@@ -288,412 +131,147 @@ function ImageLightbox({
   );
 }
 
-function MobileCommandeCard({
+const actionCls =
+  "inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-paper-surface px-3 py-1.5 text-xs font-medium text-neutral-700 transition hover:border-orange-200 hover:bg-orange-50";
+
+/** One compact line per order; tapping it unfolds the message and actions. */
+function CommandeRow({
   commande,
   currentStatus,
+  expanded,
   deletingId,
+  onToggle,
   onDelete,
   onPreview,
   onStatusChange,
 }: {
   commande: Commande;
   currentStatus: CommandeStatus;
+  expanded: boolean;
   deletingId: number | null;
+  onToggle: () => void;
   onDelete: (commandeId: number) => void;
   onPreview: (preview: { url: string; alt: string }) => void;
   onStatusChange: (commandeId: number, status: CommandeStatus) => void;
 }) {
+  const alt = commande.name || `Commande ${commande.id}`;
+  const summary = [commande.project_type, commande.budget, commande.dimensions]
+    .filter(Boolean)
+    .join(" · ");
+  const panelId = `commande-${commande.id}`;
+
   return (
-    <div className="overflow-hidden rounded-3xl border border-white/70 bg-paper-surface/90 shadow-[0_10px_30px_rgba(15,23,42,0.06)]">
-      <div className="flex flex-col gap-5 p-5 sm:flex-row">
-        <div className="relative h-52 w-full shrink-0 overflow-hidden rounded-2xl bg-paper-base sm:h-40 sm:w-44">
-          {commande.image_url ? (
-            <>
-              <Image
-                src={commande.image_url}
-                alt={commande.name || `Commande ${commande.id}`}
-                fill
-                className="object-cover"
-                sizes="(max-width: 640px) 100vw, 176px"
-              />
+    <li className={clsx(expanded && "bg-orange-50/30")}>
+      <div className="flex items-center gap-2.5 px-2.5 py-2 md:gap-4 md:px-4">
+        {commande.image_url ? (
+          <button
+            type="button"
+            onClick={() => onPreview({ url: commande.image_url!, alt })}
+            aria-label={`Agrandir l’image de ${alt}`}
+            className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-paper-base"
+          >
+            <Image src={commande.image_url} alt="" fill className="object-cover" sizes="48px" />
+          </button>
+        ) : (
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-paper-base text-neutral-300">
+            <ImageOff className="h-4 w-4" aria-hidden />
+          </div>
+        )}
 
-              <button
-                type="button"
-                onClick={() =>
-                  onPreview({
-                    url: commande.image_url!,
-                    alt: commande.name || `Commande ${commande.id}`,
-                  })
-                }
-                className="absolute inset-0 flex items-end justify-center bg-linear-to-t from-black/55 via-black/10 to-transparent p-4 text-white"
-              >
-                <span className="rounded-full border border-white/20 bg-white/15 px-4 py-2 text-xs font-medium backdrop-blur-sm">
-                  Voir en grand
-                </span>
-              </button>
-            </>
-          ) : (
-            <div className="flex h-full items-center justify-center text-sm text-neutral-400">
-              Pas d’image
-            </div>
-          )}
-        </div>
-
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div className="min-w-0">
-              <h2 className="truncate text-lg font-semibold text-neutral-900">
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={expanded}
+          aria-controls={panelId}
+          className="flex min-w-0 flex-1 items-center gap-2 text-left"
+        >
+          <span className="min-w-0 flex-1 md:grid md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:items-center md:gap-4">
+            <span className="block min-w-0">
+              <span className="block truncate text-sm font-semibold text-neutral-900">
                 {commande.name}
-              </h2>
-              <div className="mt-1 flex items-center gap-2 text-sm text-neutral-500">
-                <Mail className="h-4 w-4 shrink-0" />
-                <span className="truncate">{commande.email}</span>
-              </div>
-            </div>
-
-            <span
-              className={clsx(
-                "inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium",
-                getStatusStyles(currentStatus),
-              )}
-            >
-              {getStatusIcon(currentStatus)}
-              {getStatusLabel(currentStatus)}
+              </span>
+              <span className="hidden truncate text-xs text-neutral-500 md:block">
+                {commande.email}
+              </span>
             </span>
-          </div>
+            <span className="block min-w-0">
+              <span className="block truncate text-xs font-medium text-neutral-700">
+                {summary || "Projet non précisé"}
+              </span>
+              <span className="block truncate text-xs text-neutral-500">
+                {commande.message?.trim() || "Aucun message"}
+              </span>
+            </span>
+          </span>
+          {/* Wrapped: a global rule overrides `display` on svg elements. */}
+          <span className="hidden shrink-0 text-neutral-400 md:block" aria-hidden>
+            <ChevronDown className={clsx("h-4 w-4 transition", expanded && "rotate-180")} />
+          </span>
+        </button>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl bg-paper-base p-3">
-              <p className="text-xs uppercase tracking-wide text-neutral-400">
-                Projet
-              </p>
-              <p className="mt-1 text-sm font-medium text-neutral-800">
-                {commande.project_type || "Non précisé"}
-              </p>
-            </div>
+        <div className="w-28 shrink-0 md:w-36">
+          <CommandeStatusSelect
+            compact
+            commandeId={commande.id}
+            initialStatus={currentStatus}
+            onStatusChange={(nextStatus) => onStatusChange(commande.id, nextStatus)}
+          />
+          <p className="mt-0.5 text-right text-[11px] text-neutral-400">
+            {formatDate(commande.created_at)}
+          </p>
+        </div>
+      </div>
 
-            <div className="rounded-2xl bg-paper-base p-3">
-              <p className="text-xs uppercase tracking-wide text-neutral-400">
-                Budget
-              </p>
-              <p className="mt-1 text-sm font-medium text-neutral-800">
-                {commande.budget || "Non précisé"}
-              </p>
-            </div>
+      {expanded ? (
+        <div id={panelId} className="space-y-2 px-2.5 pb-3 md:px-4">
+          <p className="whitespace-pre-line rounded-lg bg-paper-base p-3 text-sm leading-6 text-neutral-700">
+            {commande.message?.trim() || "Aucun message"}
+          </p>
 
-            <div className="rounded-2xl bg-paper-base p-3">
-              <p className="text-xs uppercase tracking-wide text-neutral-400">
-                Dimensions
-              </p>
-              <p className="mt-1 text-sm font-medium text-neutral-800">
-                {commande.dimensions || "Non précisées"}
-              </p>
-            </div>
-
-            <div className="rounded-2xl bg-paper-base p-3">
-              <p className="text-xs uppercase tracking-wide text-neutral-400">
-                Date
-              </p>
-              <p className="mt-1 text-sm font-medium text-neutral-800">
-                {formatDate(commande.created_at)}
-              </p>
-            </div>
-          </div>
-
-          {commande.message ? (
-            <div className="mt-4 rounded-2xl bg-orange-50/70 p-4">
-              <p className="text-xs uppercase tracking-wide text-orange-500">
-                Message
-              </p>
-              <div className="mt-2">
-                <ExpandableText
-                  text={commande.message}
-                  previewChars={140}
-                  previewCharsMobile={220}
-                />
+          <dl className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+            {[
+              ["Email", commande.email],
+              ["Projet", commande.project_type],
+              ["Budget", commande.budget],
+              ["Dimensions", commande.dimensions],
+            ].map(([label, value]) => (
+              <div key={label} className="flex min-w-0 gap-1">
+                <dt className="text-neutral-400">{label} :</dt>
+                <dd className="min-w-0 break-all font-medium text-neutral-800">
+                  {value || "Non précisé"}
+                </dd>
               </div>
-            </div>
-          ) : null}
+            ))}
+          </dl>
 
-          <div className="mt-4 rounded-2xl border border-neutral-200 bg-paper-base p-4">
-            <p className="text-xs uppercase tracking-wide text-neutral-400">
-              Changer le statut
-            </p>
-            <div className="mt-3">
-              <CommandeStatusSelect
-                commandeId={commande.id}
-                initialStatus={currentStatus}
-                onStatusChange={(nextStatus) =>
-                  onStatusChange(commande.id, nextStatus)
-                }
-              />
-            </div>
-          </div>
-
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Link
-              href={`/admin/commandes/${commande.id}`}
-              className="inline-flex items-center gap-2 rounded-2xl border border-neutral-200 bg-paper-surface px-4 py-2 text-sm font-medium text-neutral-700 transition hover:border-orange-200 hover:bg-orange-50"
-            >
-              <Eye className="h-4 w-4" />
+          <div className="flex flex-wrap gap-1.5">
+            <Link href={`/admin/commandes/${commande.id}`} className={actionCls}>
+              <Eye className="h-3.5 w-3.5" />
               Détail
             </Link>
-
-            {commande.image_url ? (
-              <button
-                type="button"
-                onClick={() =>
-                  onPreview({
-                    url: commande.image_url!,
-                    alt: commande.name || `Commande ${commande.id}`,
-                  })
-                }
-                className="inline-flex items-center gap-2 rounded-2xl border border-neutral-200 bg-paper-surface px-4 py-2 text-sm font-medium text-neutral-700 transition hover:border-orange-200 hover:bg-orange-50"
-              >
-                <Eye className="h-4 w-4" />
-                Voir image
-              </button>
-            ) : null}
-
+            <a href={`mailto:${commande.email}?subject=Suivi de votre commande #${commande.id}`} className={actionCls}>
+              <Mail className="h-3.5 w-3.5" />
+              Email
+            </a>
             {commande.file_url ? (
-              <Link
-                href={commande.file_url}
-                target="_blank"
-                className="inline-flex items-center gap-2 rounded-2xl border border-neutral-200 bg-paper-surface px-4 py-2 text-sm font-medium text-neutral-700 transition hover:border-orange-200 hover:bg-orange-50"
-              >
-                <Download className="h-4 w-4" />
-                Voir fichier
-              </Link>
+              <a href={commande.file_url} target="_blank" rel="noreferrer" className={actionCls}>
+                <Download className="h-3.5 w-3.5" />
+                Fichier
+              </a>
             ) : null}
-
             <button
               type="button"
               disabled={deletingId === commande.id}
               onClick={() => onDelete(commande.id)}
-              className="inline-flex items-center gap-2 rounded-2xl border border-rose-200 bg-paper-surface px-4 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-60"
+              className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-paper-surface px-3 py-1.5 text-xs! font-medium text-rose-700 transition hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              <Trash2 className="h-4 w-4" />
+              <Trash2 className="h-3.5 w-3.5" />
               {deletingId === commande.id ? "Suppression..." : "Supprimer"}
             </button>
           </div>
         </div>
-      </div>
-    </div>
-  );
-}
-
-function DesktopCommandesTable({
-  commandes,
-  localStatuses,
-  deletingId,
-  onDelete,
-  onPreview,
-  onStatusChange,
-}: {
-  commandes: Commande[];
-  localStatuses: Record<number, CommandeStatus>;
-  deletingId: number | null;
-  onDelete: (commandeId: number) => void;
-  onPreview: (preview: { url: string; alt: string }) => void;
-  onStatusChange: (commandeId: number, status: CommandeStatus) => void;
-}) {
-  return (
-    <div className="overflow-hidden rounded-3xl border border-white/70 bg-paper-surface/90 shadow-[0_10px_30px_rgba(15,23,42,0.06)]">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-295 table-fixed text-left">
-          <thead className="bg-[linear-gradient(to_right,#fff4ea,#fffaf6)] text-sm text-neutral-600">
-            <tr>
-              <th className="w-32.5 px-4 py-4 font-medium">Image</th>
-              <th className="w-67.5 px-4 py-4 font-medium">Client</th>
-              <th className="w-45 px-4 py-4 font-medium">Projet</th>
-              <th className="w-32.5 px-4 py-4 font-medium">Budget</th>
-              <th className="w-25 px-4 py-4 font-medium">Date</th>
-              <th className="w-55 px-4 py-4 font-medium">Statut</th>
-              <th className="w-42.5 px-4 py-4 font-medium">Actions</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {commandes.map((commande) => {
-              const currentStatus = localStatuses[commande.id] ?? "nouvelle";
-
-              return (
-                <tr
-                  key={commande.id}
-                  className="border-t border-neutral-100 align-top transition hover:bg-orange-50/20"
-                >
-                  <td className="px-4 py-4">
-                    <div className="space-y-2">
-                      <div className="relative h-20 w-20 overflow-hidden rounded-2xl bg-paper-base">
-                        {commande.image_url ? (
-                          <Image
-                            src={commande.image_url}
-                            alt={commande.name || `Commande ${commande.id}`}
-                            fill
-                            className="object-cover"
-                            sizes="80px"
-                          />
-                        ) : (
-                          <div className="flex h-full items-center justify-center px-2 text-center text-[11px] text-neutral-400">
-                            Pas d’image
-                          </div>
-                        )}
-                      </div>
-
-                      {commande.image_url ? (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            onPreview({
-                              url: commande.image_url!,
-                              alt: commande.name || `Commande ${commande.id}`,
-                            })
-                          }
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 bg-paper-surface px-3 py-2 text-sm font-medium text-neutral-700 transition hover:border-orange-200 hover:bg-orange-50"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          Agrandir
-                        </button>
-                      ) : null}
-                    </div>
-                  </td>
-
-                  <td className="px-4 py-4">
-                    <div className="max-w-62.5">
-                      <p className="truncate text-[15px] font-semibold text-neutral-900">
-                        {commande.name}
-                      </p>
-                      <p className="mt-1 break-all text-sm text-neutral-500">
-                        {commande.email}
-                      </p>
-
-                      {commande.message ? (
-                        <div className="mt-3 rounded-2xl bg-paper-base p-3">
-                          <p className="mb-2 text-[10px] uppercase tracking-[0.22em] text-neutral-400">
-                            Message client
-                          </p>
-                          <ExpandableText
-                            text={commande.message}
-                            previewChars={95}
-                            previewCharsMobile={180}
-                          />
-                        </div>
-                      ) : null}
-                    </div>
-                  </td>
-
-                  <td className="px-4 py-4">
-                    <div className="max-w-42.5">
-                      <p className="text-sm font-medium text-neutral-800">
-                        {commande.project_type || "Non précisé"}
-                      </p>
-                      <p className="mt-1 text-sm text-neutral-500">
-                        {commande.dimensions || "Dimensions non précisées"}
-                      </p>
-                    </div>
-                  </td>
-
-                  <td className="px-4 py-4">
-                    <div className="inline-flex items-center gap-1.5 rounded-full bg-paper-base px-3 py-1.5 text-sm font-medium text-neutral-700">
-                      <Euro className="h-3.5 w-3.5" />
-                      {commande.budget || "Non précisé"}
-                    </div>
-                  </td>
-
-                  <td className="px-4 py-4 text-sm leading-6 text-neutral-600">
-                    {formatDate(commande.created_at)}
-                  </td>
-
-                  <td className="px-4 py-4">
-                    <div className="w-48.75 space-y-2.5">
-                      <span
-                        className={clsx(
-                          "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium",
-                          getStatusStyles(currentStatus),
-                        )}
-                      >
-                        {getStatusIcon(currentStatus)}
-                        {getStatusLabel(currentStatus)}
-                      </span>
-
-                      <CommandeStatusSelect
-                        commandeId={commande.id}
-                        initialStatus={currentStatus}
-                        onStatusChange={(nextStatus) =>
-                          onStatusChange(commande.id, nextStatus)
-                        }
-                      />
-                    </div>
-                  </td>
-
-                  <td className="px-4 py-4">
-                    <div className="flex max-w-40 flex-col gap-2">
-                      <Link
-                        href={`/admin/commandes/${commande.id}`}
-                        className="inline-flex items-center gap-2 rounded-xl border border-neutral-200 bg-paper-surface px-3 py-2 text-sm font-medium text-neutral-700 transition hover:border-orange-200 hover:bg-orange-50"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        Détail
-                      </Link>
-
-                      {commande.image_url ? (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            onPreview({
-                              url: commande.image_url!,
-                              alt: commande.name || `Commande ${commande.id}`,
-                            })
-                          }
-                          className="inline-flex items-center gap-2 rounded-xl border border-neutral-200 bg-paper-surface px-3 py-2 text-sm font-medium text-neutral-700 transition hover:border-orange-200 hover:bg-orange-50"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          Image
-                        </button>
-                      ) : null}
-
-                      {commande.file_url ? (
-                        <Link
-                          href={commande.file_url}
-                          target="_blank"
-                          className="inline-flex items-center gap-2 rounded-xl border border-neutral-200 bg-paper-surface px-3 py-2 text-sm font-medium text-neutral-700 transition hover:border-orange-200 hover:bg-orange-50"
-                        >
-                          <Download className="h-3.5 w-3.5" />
-                          Fichier
-                        </Link>
-                      ) : null}
-
-                      <button
-                        type="button"
-                        disabled={deletingId === commande.id}
-                        onClick={() => onDelete(commande.id)}
-                        className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-paper-surface px-3 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-60"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                        {deletingId === commande.id ? "Suppression..." : "Supprimer"}
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
-
-            {commandes.length === 0 && (
-              <tr>
-                <td colSpan={7} className="px-6 py-14 text-center">
-                  <p className="text-lg font-medium text-neutral-700">
-                    Aucune commande trouvée
-                  </p>
-                  <p className="mt-2 text-sm text-neutral-500">
-                    Essaie un autre mot-clé ou un autre filtre.
-                  </p>
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-    </div>
+      ) : null}
+    </li>
   );
 }
 
@@ -703,7 +281,7 @@ export default function DashboardCommandes({ commandes }: Props) {
   const [imagePreview, setImagePreview] = useState<ImagePreviewState>(null);
   const [deletedIds, setDeletedIds] = useState<number[]>([]);
   const [deletingId, setDeletingId] = useState<number | null>(null);
-  const isDesktop = useIsDesktop();
+  const [expandedId, setExpandedId] = useState<number | null>(null);
 
   const [localStatuses, setLocalStatuses] = useState<Record<number, CommandeStatus>>(
     () =>
@@ -746,23 +324,15 @@ export default function DashboardCommandes({ commandes }: Props) {
     });
   }, [visibleCommandes, normalizedQuery, statusFilter, localStatuses]);
 
-  const stats = useMemo(() => {
-    const source = visibleCommandes.filter(
-      (commande) => localStatuses[commande.id] !== "spam",
-    );
-
-    return {
-      total: source.length,
-      nouvelles: source.filter(
-        (commande) => (localStatuses[commande.id] ?? "nouvelle") === "nouvelle",
-      ).length,
-      enCours: source.filter(
-        (commande) => (localStatuses[commande.id] ?? "nouvelle") === "en_cours",
-      ).length,
-      terminees: source.filter(
-        (commande) => (localStatuses[commande.id] ?? "nouvelle") === "terminee",
-      ).length,
-    };
+  // Orders per filter chip; "Toutes" leaves spam out, like the list does.
+  const counts = useMemo(() => {
+    const result: Record<string, number> = { all: 0 };
+    for (const commande of visibleCommandes) {
+      const status = localStatuses[commande.id] ?? "nouvelle";
+      result[status] = (result[status] ?? 0) + 1;
+      if (status !== "spam") result.all += 1;
+    }
+    return result;
   }, [visibleCommandes, localStatuses]);
 
   function updateLocalStatus(commandeId: number, status: CommandeStatus) {
@@ -806,143 +376,70 @@ export default function DashboardCommandes({ commandes }: Props) {
 
   return (
     <>
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-xs uppercase tracking-[0.32em] text-orange-500">
-              Administration
-            </p>
-            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-neutral-950 md:text-3xl">
-              Commandes
-            </h1>
-          </div>
+      <div className="mx-auto max-w-7xl space-y-3">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <h1 className="text-xl font-semibold text-neutral-950">Commandes</h1>
 
-          <div className="rounded-2xl border border-orange-100 bg-paper-surface/80 px-4 py-3 text-sm text-neutral-600 shadow-sm">
-            <span className="font-medium text-neutral-900">
-              {filteredCommandes.length}
-            </span>{" "}
-            résultat{filteredCommandes.length > 1 ? "s" : ""}
+          <div className="relative w-full sm:w-80">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+            <input
+              type="search"
+              placeholder="Nom, email, projet, budget…"
+              aria-label="Rechercher une commande"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              className="w-full rounded-lg border border-neutral-200 bg-paper-surface py-2 pl-9 pr-3 text-base outline-none transition focus:border-orange-300 focus:ring-4 focus:ring-orange-100 sm:text-sm"
+            />
           </div>
         </div>
 
-        <div className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <StatCard
-            title="Total commandes"
-            value={stats.total}
-            subtitle="Toutes les demandes"
-            icon={<FolderKanban className="h-5 w-5" />}
-          />
-          <StatCard
-            title="Nouvelles"
-            value={stats.nouvelles}
-            subtitle="À traiter rapidement"
-            icon={<Sparkles className="h-5 w-5" />}
-          />
-          <StatCard
-            title="En cours"
-            value={stats.enCours}
-            subtitle="Projets actifs"
-            icon={<Clock3 className="h-5 w-5" />}
-          />
-          <StatCard
-            title="Terminées"
-            value={stats.terminees}
-            subtitle="Demandes finalisées"
-            icon={<CheckCircle2 className="h-5 w-5" />}
-          />
+        {/* Counters double as filters. */}
+        <div role="group" aria-label="Filtrer par statut" className="flex gap-1.5 overflow-x-auto pb-1">
+          {statusOptions.map((option) => {
+            const active = statusFilter === option.value;
+            return (
+              <button
+                key={option.value}
+                type="button"
+                onClick={() => setStatusFilter(option.value)}
+                aria-pressed={active}
+                className={clsx(
+                  "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition",
+                  active
+                    ? "border-neutral-900 bg-neutral-900 text-white"
+                    : "border-neutral-200 bg-paper-surface text-neutral-600 hover:border-neutral-400",
+                )}
+              >
+                {option.label}
+                <span className={clsx("font-semibold", active ? "text-white" : "text-neutral-900")}>
+                  {counts[option.value] ?? 0}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
-        <div className="mb-6 rounded-3xl border border-white/70 bg-paper-surface/85 p-4 shadow-[0_10px_30px_rgba(15,23,42,0.06)] backdrop-blur">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="relative w-full lg:max-w-xl">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
-              <input
-                type="text"
-                placeholder="Rechercher par nom, email, projet, budget..."
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                className="h-12 w-full rounded-2xl border border-neutral-200 bg-paper-surface pl-11 pr-4 text-sm outline-none transition focus:border-orange-300 focus:ring-4 focus:ring-orange-100"
-              />
-            </div>
-
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-2 rounded-2xl border border-neutral-200 bg-paper-surface px-3">
-                <Filter className="h-4 w-4 text-neutral-500" />
-                <select
-                  value={statusFilter}
-                  onChange={(e) => setStatusFilter(e.target.value)}
-                  className="h-12 bg-transparent text-sm text-neutral-700 outline-none"
-                >
-                  {statusOptions.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
+        {filteredCommandes.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-neutral-300 bg-paper-surface/70 p-8 text-center">
+            <p className="font-medium text-neutral-700">Aucune commande trouvée</p>
+            <p className="mt-1 text-sm text-neutral-500">Essaie un autre mot-clé ou un autre filtre.</p>
           </div>
-        </div>
-
-        {isDesktop === null ? (
-          <div className="rounded-3xl border border-white/70 bg-paper-surface/90 p-8 shadow-[0_10px_30px_rgba(15,23,42,0.06)]">
-            <div className="space-y-4 animate-pulse">
-              {Array.from({ length: 4 }).map((_, index) => (
-                <div
-                  key={index}
-                  className="grid gap-4 rounded-2xl border border-neutral-100 p-4 md:grid-cols-[100px_1.2fr_0.8fr_0.6fr]"
-                >
-                  <div className="h-20 w-20 rounded-2xl bg-neutral-200" />
-                  <div className="space-y-3">
-                    <div className="h-4 w-40 rounded-full bg-neutral-200" />
-                    <div className="h-4 w-56 rounded-full bg-neutral-100" />
-                  </div>
-                  <div className="space-y-3">
-                    <div className="h-4 w-32 rounded-full bg-neutral-200" />
-                    <div className="h-4 w-24 rounded-full bg-neutral-100" />
-                  </div>
-                  <div className="space-y-3">
-                    <div className="h-10 w-28 rounded-2xl bg-neutral-200" />
-                    <div className="h-10 w-24 rounded-2xl bg-neutral-100" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        ) : isDesktop ? (
-          <DesktopCommandesTable
-            commandes={filteredCommandes}
-            localStatuses={localStatuses}
-            deletingId={deletingId}
-            onDelete={handleDelete}
-            onPreview={(preview) => setImagePreview(preview)}
-            onStatusChange={updateLocalStatus}
-          />
         ) : (
-          <div className="grid gap-4">
+          <ul className="divide-y divide-neutral-200/70 overflow-hidden rounded-2xl border border-black/5 bg-paper-surface shadow-sm">
             {filteredCommandes.map((commande) => (
-              <MobileCommandeCard
+              <CommandeRow
                 key={commande.id}
                 commande={commande}
                 currentStatus={localStatuses[commande.id] ?? "nouvelle"}
+                expanded={expandedId === commande.id}
                 deletingId={deletingId}
+                onToggle={() => setExpandedId((id) => (id === commande.id ? null : commande.id))}
                 onDelete={handleDelete}
                 onPreview={(preview) => setImagePreview(preview)}
                 onStatusChange={updateLocalStatus}
               />
             ))}
-
-            {filteredCommandes.length === 0 && (
-              <div className="rounded-3xl border border-dashed border-neutral-300 bg-paper-surface/70 p-10 text-center">
-                <p className="text-lg font-medium text-neutral-700">
-                  Aucune commande trouvée
-                </p>
-                <p className="mt-2 text-sm text-neutral-500">
-                  Essaie un autre mot-clé ou un autre filtre.
-                </p>
-              </div>
-            )}
-          </div>
+          </ul>
         )}
       </div>
 

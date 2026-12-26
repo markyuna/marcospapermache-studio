@@ -21,8 +21,8 @@ export default function AdminLogoutButton() {
       className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-900"
     >
       <LogOut className="h-4 w-4" aria-hidden />
-      {/* Icon only on the narrowest phones; the label stays for screen readers. */}
-      <span className="max-[359px]:sr-only">Déconnexion</span>
+      {/* Icon only on phones; the label stays for screen readers. */}
+      <span className="max-sm:sr-only">Déconnexion</span>
     </button>
   );
 }

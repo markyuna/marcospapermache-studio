@@ -199,16 +199,16 @@ export default function OverviewPanel({
               aria-pressed={active}
               title={m.hint}
               className={clsx(
-                "relative bg-paper-surface px-4 py-4 text-left transition hover:bg-[#f6efe3] focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#257de0] md:px-5",
+                "relative bg-paper-surface px-3 py-2 text-left transition hover:bg-[#f6efe3] focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#257de0] md:px-5 md:py-3",
                 active && "bg-[#fbf7f0]"
               )}
             >
               {active && <span className="absolute inset-x-0 top-0 h-0.5 bg-[#257de0]" aria-hidden />}
               <p className="text-xs font-medium text-neutral-500">{m.label}</p>
-              <p className="mt-1.5 text-2xl font-semibold tracking-tight text-neutral-950">
+              <p className="text-xl font-semibold md:text-2xl tracking-tight text-neutral-950">
                 {m.format(summary[m.key])}
               </p>
-              <div className="mt-1 flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5">
                 <Delta current={summary[m.key]} previous={previousSummary[m.key]} higherIsBetter={m.higherIsBetter} />
                 <span className="hidden text-xs text-neutral-400 lg:inline">
                   vs {m.format(previousSummary[m.key])}
@@ -219,7 +219,7 @@ export default function OverviewPanel({
         })}
       </div>
 
-      <div className="p-4 md:p-6">
+      <div className="p-3 md:p-4">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold text-neutral-900">{metric.label}</h2>

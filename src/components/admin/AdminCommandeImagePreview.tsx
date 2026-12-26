@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { ExternalLink, X, ZoomIn } from "lucide-react";
+import { ExternalLink, X } from "lucide-react";
 
 type AdminCommandeImagePreviewProps = {
   imageUrl: string;
@@ -35,37 +35,18 @@ export default function AdminCommandeImagePreview({
 
   return (
     <>
-      <div className="rounded-3xl border border-white/70 bg-paper-surface/90 p-5 shadow-[0_10px_30px_rgba(15,23,42,0.06)] md:p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-lg font-semibold text-neutral-900">
-              Aperçu image
-            </h2>
-            <p className="text-sm text-neutral-500">
-              Visualisation rapide du visuel envoyé
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setIsOpen(true)}
-              className="inline-flex items-center gap-2 rounded-2xl border border-neutral-200 bg-paper-surface px-4 py-2 text-sm font-medium text-neutral-700 transition hover:border-orange-200 hover:bg-orange-50"
-            >
-              <ZoomIn className="h-4 w-4" />
-              Voir en grand
-            </button>
-
-            <a
-              href={imageUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-2xl border border-neutral-200 bg-paper-surface px-4 py-2 text-sm font-medium text-neutral-700 transition hover:border-orange-200 hover:bg-orange-50"
-            >
-              <ExternalLink className="h-4 w-4" />
-              Ouvrir l’image
-            </a>
-          </div>
+      <div className="rounded-2xl border border-black/5 bg-paper-surface p-3 shadow-sm md:p-4">
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold text-neutral-900">Image envoyée</h2>
+          <a
+            href={imageUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 transition hover:text-neutral-900"
+          >
+            <ExternalLink className="h-3.5 w-3.5" />
+            Ouvrir l’image
+          </a>
         </div>
 
         <button
@@ -73,7 +54,7 @@ export default function AdminCommandeImagePreview({
           onClick={() => setIsOpen(true)}
           className="group relative block w-full overflow-hidden rounded-2xl border border-neutral-200 bg-paper-base text-left transition hover:border-orange-200"
         >
-          <div className="relative h-[260px] w-full md:h-[360px] xl:h-[460px]">
+          <div className="relative h-[220px] w-full md:h-[360px]">
             <Image
               src={imageUrl}
               alt={alt}
