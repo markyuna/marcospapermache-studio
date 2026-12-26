@@ -100,24 +100,22 @@ export default function ArtworkGallery({ artworks }: { artworks: GalleryArtwork[
                         Aucune image
                       </div>
                     )}
-
-                    {artwork.isFeatured ? (
-                      <span
-                        title="Mise en avant"
-                        className="absolute left-1.5 top-1.5 rounded-full bg-amber-400 p-1 text-neutral-900 shadow"
-                      >
-                        <Star className="h-3 w-3 fill-current" />
-                        <span className="sr-only">Mise en avant</span>
-                      </span>
-                    ) : null}
                   </div>
 
-                  <div className="px-2 py-1.5">
+                  <div className="py-1.5 pl-2 pr-8">
                     <h2 className="truncate text-xs font-semibold text-neutral-900">
                       {artwork.title}
                     </h2>
-                    <p className="truncate text-[11px] text-neutral-500">
-                      {[artwork.year, artwork.price].filter(Boolean).join(" · ") || "—"}
+                    <p className="flex items-center gap-1 text-[11px] text-neutral-500">
+                      {artwork.isFeatured ? (
+                        <span title="Mise en avant" className="shrink-0 text-amber-500">
+                          <Star className="h-3 w-3 fill-current" />
+                          <span className="sr-only">Mise en avant</span>
+                        </span>
+                      ) : null}
+                      <span className="truncate">
+                        {[artwork.year, artwork.price].filter(Boolean).join(" · ") || "—"}
+                      </span>
                     </p>
                   </div>
                 </Link>
@@ -126,7 +124,7 @@ export default function ArtworkGallery({ artworks }: { artworks: GalleryArtwork[
                   href={`/fr/sculptures/${artwork.slug}`}
                   target="_blank"
                   aria-label={`Voir « ${artwork.title} » sur le site`}
-                  className="absolute right-1.5 top-1.5 rounded-full bg-white/90 p-1.5 text-neutral-700 shadow transition hover:bg-white"
+                  className="absolute bottom-1.5 right-1 rounded-md p-1.5 text-neutral-400 transition hover:bg-neutral-100 hover:text-neutral-900"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                 </Link>
