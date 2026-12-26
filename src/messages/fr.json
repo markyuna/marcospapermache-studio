@@ -263,18 +263,28 @@
     "steps": [
       {
         "title": "Vous partagez votre idée",
-        "description": "Une envie, un lieu, une image, une émotion : quelques mots suffisent pour commencer.",
-        "imageAlt": "Carnet de croquis et premières recherches de formes à l’atelier"
+        "description": "Une envie, un lieu, une image : quelques mots suffisent. Ici, un chat à accrocher au mur. J’en tire un premier croquis.",
+        "imageAlt": "Croquis au crayon d’un chat aux formes géométriques, annoté à la main"
       },
       {
-        "title": "Nous dessinons la pièce",
-        "description": "Formes, matières, dimensions, couleurs : nous définissons ensemble la direction artistique.",
-        "imageAlt": "Mise en forme d’une sculpture en papier mâché"
+        "title": "La structure prend forme",
+        "description": "Le dessin passe à l’échelle, puis le carton recyclé trace les contours et donne le volume.",
+        "imageAlt": "Structure du chat en carton et ruban de papier, montée sur le dessin"
       },
       {
-        "title": "L’œuvre prend vie",
-        "description": "Votre sculpture est façonnée à la main, couche après couche, jusqu’aux dernières finitions.",
-        "imageAlt": "Finitions dorées appliquées au pinceau sur une sculpture"
+        "title": "Le papier mâché sculpte le relief",
+        "description": "Couche après couche, la matière recouvre le carton. Une fois sèche, elle est poncée et ajourée.",
+        "imageAlt": "Chat ajouré en papier mâché blanc, avant peinture"
+      },
+      {
+        "title": "La couleur se cherche",
+        "description": "J’essaie, je recouvre, je recommence, jusqu’à trouver les teintes justes pour la pièce et pour vous.",
+        "imageAlt": "Chat peint en noir avec des bandes arc-en-ciel, à côté de la palette et des pinceaux"
+      },
+      {
+        "title": "L’œuvre rejoint votre mur",
+        "description": "Doré, orné de son nœud arc-en-ciel, encadré et signé : le chat est devenu un tableau mural.",
+        "imageAlt": "Le chat doré terminé, avec son nœud arc-en-ciel, dans son cadre signé"
       }
     ],
     "approach": {

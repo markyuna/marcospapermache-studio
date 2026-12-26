@@ -263,18 +263,28 @@
     "steps": [
       {
         "title": "You share your idea",
-        "description": "A wish, a place, a picture, a feeling: a few words are enough to get started.",
-        "imageAlt": "Sketchbook and early shape studies in the studio"
+        "description": "A wish, a place, a picture: a few words are enough. Here, a cat to hang on the wall. I turn it into a first sketch.",
+        "imageAlt": "Pencil sketch of a geometric cat with handwritten notes"
       },
       {
-        "title": "We design the piece",
-        "description": "Shapes, materials, dimensions, colours: we settle the artistic direction together.",
-        "imageAlt": "A papier-mâché sculpture being shaped"
+        "title": "The structure takes shape",
+        "description": "The drawing is scaled up, then recycled cardboard follows its lines and gives it volume.",
+        "imageAlt": "The cat’s cardboard and paper-tape structure, built over the drawing"
       },
       {
-        "title": "The work comes to life",
-        "description": "Your sculpture is shaped by hand, layer after layer, down to the finishing touches.",
-        "imageAlt": "Gold finishing touches brushed onto a sculpture"
+        "title": "Papier-mâché builds the relief",
+        "description": "Layer after layer, the material covers the cardboard. Once dry, it is sanded and cut through.",
+        "imageAlt": "Openwork cat in white papier-mâché, before painting"
+      },
+      {
+        "title": "The colour finds its way",
+        "description": "I try, paint over and start again, until the shades feel right for the piece and for you.",
+        "imageAlt": "The cat painted black with rainbow stripes, next to the palette and brushes"
+      },
+      {
+        "title": "The piece reaches your wall",
+        "description": "Gilded, tied with its rainbow bow, framed and signed: the cat has become a piece of wall art.",
+        "imageAlt": "The finished golden cat with its rainbow bow, in its signed frame"
       }
     ],
     "approach": {

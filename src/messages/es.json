@@ -263,18 +263,28 @@
     "steps": [
       {
         "title": "Compartes tu idea",
-        "description": "Un deseo, un lugar, una imagen, una emoción: bastan unas palabras para empezar.",
-        "imageAlt": "Cuaderno de bocetos y primeros estudios de formas en el taller"
+        "description": "Un deseo, un lugar, una imagen: bastan unas palabras. Aquí, un gato para colgar en la pared. De ahí sale un primer boceto.",
+        "imageAlt": "Boceto a lápiz de un gato de formas geométricas, con notas a mano"
       },
       {
-        "title": "Diseñamos la pieza",
-        "description": "Formas, materiales, dimensiones, colores: definimos juntos la dirección artística.",
-        "imageAlt": "Modelado de una escultura en papel maché"
+        "title": "La estructura toma forma",
+        "description": "El dibujo pasa a su tamaño real y el cartón reciclado sigue sus líneas y le da volumen.",
+        "imageAlt": "Estructura del gato en cartón y cinta de papel, montada sobre el dibujo"
       },
       {
-        "title": "La obra cobra vida",
-        "description": "Tu escultura se modela a mano, capa a capa, hasta los últimos acabados.",
-        "imageAlt": "Acabados dorados aplicados con pincel sobre una escultura"
+        "title": "El papel maché crea el relieve",
+        "description": "Capa a capa, la materia cubre el cartón. Una vez seca, se lija y se cala.",
+        "imageAlt": "Gato calado en papel maché blanco, antes de pintarlo"
+      },
+      {
+        "title": "El color se busca",
+        "description": "Pruebo, cubro y vuelvo a empezar, hasta dar con los tonos justos para la pieza y para ti.",
+        "imageAlt": "El gato pintado de negro con franjas arcoíris, junto a la paleta y los pinceles"
+      },
+      {
+        "title": "La obra llega a tu pared",
+        "description": "Dorado, con su lazo arcoíris, enmarcado y firmado: el gato se ha convertido en un cuadro mural.",
+        "imageAlt": "El gato dorado terminado, con su lazo arcoíris, en su marco firmado"
       }
     ],
     "approach": {
