@@ -21,7 +21,7 @@
     "title": "Votre idée devient une <accent>sculpture unique</accent>, modelée à la main en papier mâché.",
     "description": "Un univers où l’artisanat, la présence sculpturale et la création assistée par l’IA se rencontrent pour donner vie à des œuvres sensibles et contemporaines pensées sur mesure.",
     "ctaPrimary": "Créer votre sculpture avec l’IA",
-    "compareDescription": "Vous imaginez une idée, l’IA l’esquisse en concept, et je la sculpte moi-même à Paris\u00A0: une pièce légère, solide et 100\u00A0% unique.",
+    "compareDescription": "Vous imaginez une idée, l’IA l’esquisse en concept, et je la sculpte moi-même à Paris : une pièce légère, solide et 100 % unique.",
     "ctaExplore": "Explorer les sculptures",
     "compareHintDesktop": "← Glisser pour comparer →",
     "compareHintMobile": "Glisser pour comparer",
@@ -252,48 +252,49 @@
     "hero": {
       "eyebrow": "Création sur mesure",
       "title": "Une œuvre pensée spécialement pour vous",
-      "description": "Chaque création sur mesure naît d’un dialogue entre matière, intuition et intention. L’objectif est de concevoir une pièce singulière, en résonance avec votre intérieur, votre sensibilité et votre projet.",
-      "primaryCta": "Demander une création",
-      "secondaryCta": "Voir les œuvres"
-    },
-    "video": {
-      "badge": "Vidéo atelier",
-      "tag": "Plafonnier sur mesure",
-      "description": "Découvrez une pièce lumineuse façonnée à la main, pensée pour transformer la matière en présence sculpturale."
+      "description": "Une sculpture unique en papier mâché, imaginée avec vous et façonnée à la main pour votre intérieur.",
+      "primaryCta": "Décrire mon projet",
+      "secondaryCta": "Voir les œuvres",
+      "videoTitle": "Réalisation d’une création sur mesure en papier mâché"
     },
     "process": {
-      "eyebrow": "Processus",
-      "title": "Comment se déroule une commande"
+      "title": "De votre idée à l’œuvre"
     },
     "steps": [
       {
-        "title": "Partager votre idée",
-        "description": "Décrivez votre envie, votre espace, vos inspirations ou l’émotion que vous souhaitez faire naître."
+        "title": "Vous partagez votre idée",
+        "description": "Une envie, un lieu, une image, une émotion : quelques mots suffisent pour commencer.",
+        "imageAlt": "Carnet de croquis et premières recherches de formes à l’atelier"
       },
       {
-        "title": "Définir la direction artistique",
-        "description": "Nous échangeons sur les formes, les matières, les dimensions et l’intention esthétique de la pièce."
+        "title": "Nous dessinons la pièce",
+        "description": "Formes, matières, dimensions, couleurs : nous définissons ensemble la direction artistique.",
+        "imageAlt": "Mise en forme d’une sculpture en papier mâché"
       },
       {
-        "title": "Donner vie à l’œuvre",
-        "description": "La sculpture est réalisée à la main dans une approche artisanale, sensible et contemporaine."
+        "title": "L’œuvre prend vie",
+        "description": "Votre sculpture est façonnée à la main, couche après couche, jusqu’aux dernières finitions.",
+        "imageAlt": "Finitions dorées appliquées au pinceau sur une sculpture"
       }
     ],
     "approach": {
-      "eyebrow": "Approche",
-      "title": "Une démarche artisanale, poétique et contemporaine",
-      "description": "Chaque projet est abordé comme une recherche de forme, de présence et d’émotion. La matière recyclée devient langage, la main donne le rythme, et la pièce finale trouve sa place entre sculpture, objet et mémoire."
+      "title": "La matière recyclée devient langage, la main donne le rythme, et la pièce trouve sa place chez vous."
     },
     "values": [
-      "Pièce unique pensée pour votre univers",
-      "Fabrication artisanale à la main",
-      "Matériaux recyclés et approche responsable",
-      "Esthétique contemporaine et expressive"
+      "Pièce unique",
+      "Façonnée à la main",
+      "Matériaux recyclés",
+      "Esthétique contemporaine"
     ],
     "contact": {
-      "eyebrow": "Projet personnalisé",
       "title": "Parlons de votre future création",
-      "description": "Décrivez votre idée, votre espace ou simplement votre intention. Chaque projet est une collaboration."
+      "description": "Décrivez votre idée, votre espace ou simplement votre intention. Je vous réponds personnellement.",
+      "note": "Réponse rapide · Sans engagement"
+    },
+    "seo": {
+      "serviceName": "Création de sculpture sur mesure en papier mâché",
+      "serviceDescription": "Service de création artistique sur mesure : sculpture en papier mâché, œuvre murale, luminaire sculptural ou objet unique façonné à la main.",
+      "serviceType": "Création artistique sur mesure"
     }
   },
   "Gallery": {
@@ -306,41 +307,109 @@
   },
   "CommandeForm": {
     "success": {
-      "title": "Demande envoyée ✨",
+      "title": "Demande envoyée",
       "description": "Merci. Je vous répondrai rapidement pour discuter de votre projet."
     },
     "generatedConcept": {
       "badge": "Concept généré par IA",
-      "description": "Cette image générée sert de base visuelle pour votre demande. Vous pouvez la conserver comme référence pour votre création sur mesure.",
       "remove": "Supprimer",
-      "imageAlt": "Concept généré par IA",
-      "promptTitle": "Prompt IA (référence)"
+      "imageAlt": "Concept généré par IA"
+    },
+    "progress": "Étape {current} sur {total}",
+    "reference": "Inspiré de",
+    "optional": "facultatif",
+    "steps": {
+      "idea": {
+        "title": "Votre idée",
+        "hint": "Quelques mots suffisent, nous affinerons ensemble."
+      },
+      "details": {
+        "title": "Les détails",
+        "hint": "Tout est facultatif : laissez vide ce que vous ne savez pas encore."
+      },
+      "contact": {
+        "title": "Vos coordonnées",
+        "hint": "Pour vous répondre personnellement."
+      }
+    },
+    "projectTypes": {
+      "wall": "Œuvre murale",
+      "sculpture": "Sculpture",
+      "lighting": "Luminaire",
+      "object": "Objet décoratif",
+      "unsure": "Je ne sais pas encore"
     },
     "fields": {
       "name": "Nom",
-      "email": "Email",
-      "projectType": "Type de projet (murale, objet, etc.)",
+      "email": "E-mail",
+      "phone": "Téléphone (facultatif)",
+      "projectType": "Type de projet",
       "dimensions": "Dimensions souhaitées",
       "budget": "Budget estimé (€)",
-      "message": "Décrivez votre idée...",
+      "deadline": "Pour quand ?",
+      "location": "Ville et pays de livraison",
+      "message": "Décrivez votre idée",
       "referenceImage": "Image de référence",
       "imagePreviewAlt": "Aperçu de l’image",
-      "imageHint": "JPG, PNG ou WEBP — max 5 MB"
+      "imageHint": "JPG, PNG ou WEBP, 20 Mo maximum",
+      "imageProcessing": "Préparation de l’image…"
+    },
+    "placeholders": {
+      "name": "Votre nom",
+      "email": "vous@exemple.com",
+      "phone": "+33 6 12 34 56 78",
+      "dimensions": "Ex. 60 × 80 cm",
+      "budget": "Une fourchette suffit",
+      "deadline": "Ex. fin mars, un anniversaire…",
+      "location": "Ex. Lyon, France",
+      "message": "Le lieu, l’ambiance, les couleurs, ce que la pièce doit évoquer…"
     },
     "actions": {
+      "next": "Continuer",
+      "back": "Retour",
+      "addImage": "Ajouter une image",
       "remove": "Supprimer",
-      "sending": "Envoi...",
-      "submit": "Envoyer la demande"
+      "sending": "Envoi…",
+      "submit": "Envoyer la demande",
+      "another": "Envoyer une autre demande"
     },
+    "privacy": "Vos informations servent uniquement à répondre à votre demande. <link>Politique de confidentialité</link>",
     "errors": {
-      "invalidResponse": "Le serveur a retourné une réponse invalide.",
-      "generic": "Une erreur est survenue.",
-      "invalidEmail": "Adresse email invalide.",
+      "invalidResponse": "Le serveur a retourné une réponse invalide. Veuillez réessayer.",
+      "generic": "Une erreur est survenue. Veuillez réessayer.",
+      "network": "Connexion impossible. Vérifiez votre réseau et réessayez.",
+      "messageRequired": "Décrivez votre idée en quelques mots.",
+      "nameRequired": "Indiquez votre nom.",
+      "invalidEmail": "Indiquez une adresse e-mail valide.",
+      "missingFields": "Le nom, l’e-mail et la description sont obligatoires.",
+      "imageType": "Ce format n’est pas accepté. Utilisez une image JPG, PNG ou WEBP.",
+      "imageTooLarge": "Cette image est trop lourde. Essayez-en une plus petite.",
+      "imageUnreadable": "Cette image n’a pas pu être lue. Essayez-en une autre.",
+      "uploadFailed": "L’image n’a pas pu être envoyée. Réessayez ou retirez-la.",
       "tooLong": "Un des champs est trop long.",
-      "badFile": "Image invalide (JPG, PNG ou WEBP, 5 MB maximum).",
+      "badFile": "Image invalide (JPG, PNG ou WEBP, 5 Mo maximum).",
       "formExpired": "Le formulaire a expiré. Envoyez à nouveau votre demande.",
       "rateLimited": "Trop de demandes envoyées. Réessayez plus tard."
     }
+  },
+  "CommandeEmail": {
+    "subject": "Nous avons bien reçu votre demande | Marcos Papermache",
+    "preview": "Nous avons bien reçu votre demande, {name}",
+    "eyebrow": "DEMANDE REÇUE",
+    "heading": "Merci pour votre demande",
+    "intro": "Bonjour {name}, votre projet a bien été reçu. Je vais l’étudier avec attention et revenir vers vous dès que possible.",
+    "imageAlt": "Aperçu du projet",
+    "referencePiece": "Pièce de référence :",
+    "summary": "Récapitulatif de votre demande",
+    "projectType": "Type de projet :",
+    "dimensions": "Dimensions :",
+    "budget": "Budget :",
+    "deadline": "Délai souhaité :",
+    "location": "Livraison :",
+    "phone": "Téléphone :",
+    "message": "Votre message",
+    "visit": "Visiter le site",
+    "closing": "Chaque création est pensée comme une pièce unique, réalisée à la main avec soin et sensibilité artistique."
   },
   "CommandePage": {
     "badge": "Commande",
@@ -465,23 +534,23 @@
   "RoomPreview": {
     "button": "Voir chez moi",
     "buttonHint": "Placez cette sculpture sur une photo de votre intérieur",
-    "title": "«\u00A0{title}\u00A0» chez vous",
+    "title": "« {title} » chez vous",
     "subtitle": "Essayez la sculpture dans votre décoration",
-    "stageLabel": "Aperçu de «\u00A0{title}\u00A0» dans votre pièce. Glissez pour déplacer, flèches pour ajuster, + et − pour la taille.",
+    "stageLabel": "Aperçu de « {title} » dans votre pièce. Glissez pour déplacer, flèches pour ajuster, + et − pour la taille.",
     "intro": {
       "title": "Imaginez-la dans votre intérieur",
       "steps": {
-        "photo": "Prenez en photo l’endroit où vous l’imaginez\u00A0: un mur, une console, une étagère…",
+        "photo": "Prenez en photo l’endroit où vous l’imaginez : un mur, une console, une étagère…",
         "adjust": "Placez la sculpture, puis ajustez sa taille, son orientation et sa lumière.",
         "save": "Téléchargez ou partagez le résultat."
       },
       "choose": "Choisir une photo",
-      "tip": "Astuce\u00A0: photographiez de face, à hauteur du meuble, avec une lumière douce."
+      "tip": "Astuce : photographiez de face, à hauteur du meuble, avec une lumière douce."
     },
-    "privacy": "Votre photo reste sur votre appareil\u00A0: elle n’est jamais envoyée sur nos serveurs.",
+    "privacy": "Votre photo reste sur votre appareil : elle n’est jamais envoyée sur nos serveurs.",
     "gestureHint": "Glissez pour déplacer · molette ou pincement pour la taille · deux doigts pour tourner",
     "sizeValue": "≈ {cm} cm",
-    "shareText": "«\u00A0{title}\u00A0» de Marcos Paper Mâché, chez moi",
+    "shareText": "« {title} » de Marcos Paper Mâché, chez moi",
     "tools": {
       "size": "Taille",
       "rotation": "Rotation",
@@ -510,7 +579,7 @@
       "pointB": "Second point de la référence",
       "apply": "Appliquer",
       "cancel": "Annuler",
-      "applied": "Taille réelle appliquée\u00A0: {cm} cm de haut"
+      "applied": "Taille réelle appliquée : {cm} cm de haut"
     },
     "errors": {
       "load": "Impossible d’ouvrir cette photo. Essayez une image JPG ou PNG.",
@@ -1087,7 +1156,7 @@
         }
       },
       "ubicacion_luz": {
-        "title": "Où imagines-tu ta lumière\u00A0?",
+        "title": "Où imagines-tu ta lumière ?",
         "options": {
           "pie": "Posée au sol, comme une pièce sur pied",
           "mesa": "Sur une table ou un meuble",
@@ -1096,7 +1165,7 @@
         }
       },
       "difusion_luz": {
-        "title": "Comment veux-tu que la lumière se diffuse\u00A0?",
+        "title": "Comment veux-tu que la lumière se diffuse ?",
         "options": {
           "interior": "Douce et diffuse, depuis l’intérieur de la forme",
           "indirecta": "Indirecte, en rebondissant sur le mur ou le sol",
@@ -1127,7 +1196,7 @@
         }
       },
       "textura": {
-        "title": "Quelle texture t’attire le plus\u00A0?",
+        "title": "Quelle texture t’attire le plus ?",
         "options": {
           "piedra": "Mate et granuleuse, comme la pierre ou le sable",
           "lisa": "Lisse et douce",

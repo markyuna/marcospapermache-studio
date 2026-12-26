@@ -12,8 +12,31 @@ import {
   Text,
 } from "@react-email/components";
 
+/** Texts already translated in the customer's language (`CommandeEmail`). */
+export type ClientConfirmationEmailCopy = Record<
+  | "preview"
+  | "eyebrow"
+  | "heading"
+  | "intro"
+  | "imageAlt"
+  | "referencePiece"
+  | "summary"
+  | "projectType"
+  | "dimensions"
+  | "budget"
+  | "deadline"
+  | "location"
+  | "phone"
+  | "message"
+  | "visit"
+  | "closing",
+  string
+>;
+
 type ClientConfirmationEmailProps = {
-  name: string;
+  copy: ClientConfirmationEmailCopy;
+  locale: string;
+  siteUrl: string;
   imageUrl?: string | null;
   projectType?: string | null;
   dimensions?: string | null;
@@ -21,10 +44,15 @@ type ClientConfirmationEmailProps = {
   message?: string | null;
   fileUrl?: string | null;
   referencePiece?: string | null;
+  phone?: string | null;
+  deadline?: string | null;
+  location?: string | null;
 };
 
 export function ClientConfirmationEmail({
-  name,
+  copy,
+  locale,
+  siteUrl,
   imageUrl,
   projectType,
   dimensions,
@@ -32,13 +60,24 @@ export function ClientConfirmationEmail({
   message,
   fileUrl,
   referencePiece,
+  phone,
+  deadline,
+  location,
 }: ClientConfirmationEmailProps) {
   const previewImage = fileUrl || imageUrl;
+  const summary = [
+    [copy.projectType, projectType],
+    [copy.dimensions, dimensions],
+    [copy.budget, budget],
+    [copy.deadline, deadline],
+    [copy.location, location],
+    [copy.phone, phone],
+  ].filter(([, value]) => value);
 
   return (
-    <Html>
+    <Html lang={locale}>
       <Head />
-      <Preview>Nous avons bien reçu votre demande, {name}</Preview>
+      <Preview>{copy.preview}</Preview>
 
       <Body style={styles.body}>
         <Container style={styles.container}>
@@ -52,21 +91,16 @@ export function ClientConfirmationEmail({
           </Section>
 
           <Section style={styles.hero}>
-            <Text style={styles.eyebrow}>DEMANDE REÇUE</Text>
-            <Heading style={styles.heading}>
-              Merci pour votre demande ✨
-            </Heading>
-            <Text style={styles.text}>
-              Bonjour {name}, votre projet a bien été reçu. Je vais l’étudier
-              avec attention et revenir vers vous dès que possible.
-            </Text>
+            <Text style={styles.eyebrow}>{copy.eyebrow}</Text>
+            <Heading style={styles.heading}>{copy.heading}</Heading>
+            <Text style={styles.text}>{copy.intro}</Text>
           </Section>
 
           {previewImage && (
             <Section style={styles.imageSection}>
               <Img
                 src={previewImage}
-                alt="Aperçu du projet"
+                alt={copy.imageAlt}
                 style={styles.image}
               />
             </Section>
@@ -75,57 +109,42 @@ export function ClientConfirmationEmail({
           {referencePiece && (
             <Section style={styles.referenceBox}>
               <Text style={styles.referenceText}>
-                <strong>Pièce de référence :</strong> {referencePiece}
+                <strong>{copy.referencePiece}</strong> {referencePiece}
               </Text>
             </Section>
           )}
 
-          {(projectType || dimensions || budget) && (
+          {summary.length > 0 && (
             <Section style={styles.card}>
-              <Text style={styles.cardTitle}>Récapitulatif de votre demande</Text>
+              <Text style={styles.cardTitle}>{copy.summary}</Text>
 
-              {projectType && (
-                <Text style={styles.infoLine}>
-                  <strong>Type de projet :</strong> {projectType}
+              {summary.map(([label, value]) => (
+                <Text key={label} style={styles.infoLine}>
+                  <strong>{label}</strong> {value}
                 </Text>
-              )}
-
-              {dimensions && (
-                <Text style={styles.infoLine}>
-                  <strong>Dimensions :</strong> {dimensions}
-                </Text>
-              )}
-
-              {budget && (
-                <Text style={styles.infoLine}>
-                  <strong>Budget :</strong> {budget}
-                </Text>
-              )}
+              ))}
             </Section>
           )}
 
           {message && (
             <Section style={styles.messageBox}>
-              <Text style={styles.cardTitle}>Votre message</Text>
+              <Text style={styles.cardTitle}>{copy.message}</Text>
               <Text style={styles.messageText}>{message}</Text>
             </Section>
           )}
 
           <Section style={styles.ctaWrapper}>
             <Button
-              href="https://www.marcospapermache.com"
+              href={siteUrl}
               style={styles.button}
             >
-              Visiter le site
+              {copy.visit}
             </Button>
           </Section>
 
           <Hr style={styles.hr} />
 
-          <Text style={styles.text}>
-            Chaque création est pensée comme une pièce unique, réalisée à la
-            main avec soin et sensibilité artistique.
-          </Text>
+          <Text style={styles.text}>{copy.closing}</Text>
 
           <Text style={styles.signature}>— Marcos Papermache</Text>
         </Container>

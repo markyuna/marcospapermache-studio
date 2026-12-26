@@ -250,50 +250,51 @@
   },
   "CustomCreationPage": {
     "hero": {
-      "eyebrow": "Custom creation",
-      "title": "A work designed especially for you",
-      "description": "Each custom creation is born from a dialogue between material, intuition and intention. The goal is to design a singular piece in harmony with your interior, your sensitivity and your project.",
-      "primaryCta": "Request a creation",
-      "secondaryCta": "View the works"
-    },
-    "video": {
-      "badge": "Studio video",
-      "tag": "Custom ceiling light",
-      "description": "Discover a handcrafted lighting sculpture designed to transform material into sculptural presence."
+      "eyebrow": "Bespoke creation",
+      "title": "A piece made especially for you",
+      "description": "A one-of-a-kind papier-mâché sculpture, imagined with you and shaped by hand for your home.",
+      "primaryCta": "Describe my project",
+      "secondaryCta": "View the works",
+      "videoTitle": "A bespoke papier-mâché piece being made"
     },
     "process": {
-      "eyebrow": "Process",
-      "title": "How a commission unfolds"
+      "title": "From your idea to the finished piece"
     },
     "steps": [
       {
-        "title": "Share your idea",
-        "description": "Describe your desire, your space, your inspirations or the emotion you would like to bring to life."
+        "title": "You share your idea",
+        "description": "A wish, a place, a picture, a feeling: a few words are enough to get started.",
+        "imageAlt": "Sketchbook and early shape studies in the studio"
       },
       {
-        "title": "Define the artistic direction",
-        "description": "We discuss the forms, materials, dimensions and aesthetic intention of the piece."
+        "title": "We design the piece",
+        "description": "Shapes, materials, dimensions, colours: we settle the artistic direction together.",
+        "imageAlt": "A papier-mâché sculpture being shaped"
       },
       {
-        "title": "Bring the work to life",
-        "description": "The sculpture is handcrafted through a sensitive and contemporary artisanal approach."
+        "title": "The work comes to life",
+        "description": "Your sculpture is shaped by hand, layer after layer, down to the finishing touches.",
+        "imageAlt": "Gold finishing touches brushed onto a sculpture"
       }
     ],
     "approach": {
-      "eyebrow": "Approach",
-      "title": "A handcrafted, poetic and contemporary practice",
-      "description": "Each project is approached as a search for form, presence and emotion. Recycled material becomes language, the hand sets the rhythm, and the final piece finds its place between sculpture, object and memory."
+      "title": "Recycled material becomes a language, the hand sets the rhythm, and the piece finds its place in your home."
     },
     "values": [
-      "A unique piece designed for your world",
-      "Handcrafted production",
-      "Recycled materials and a responsible approach",
-      "Contemporary and expressive aesthetics"
+      "One of a kind",
+      "Shaped by hand",
+      "Recycled materials",
+      "Contemporary aesthetic"
     ],
     "contact": {
-      "eyebrow": "Personalized project",
-      "title": "Let’s talk about your future creation",
-      "description": "Describe your idea, your space or simply your intention. Every project is a collaboration."
+      "title": "Let’s talk about your future piece",
+      "description": "Describe your idea, your space or simply your intention. I reply to every request personally.",
+      "note": "Fast response · No commitment"
+    },
+    "seo": {
+      "serviceName": "Bespoke papier-mâché sculpture",
+      "serviceDescription": "Bespoke art service: papier-mâché sculptures, wall art, sculptural lighting and unique objects shaped by hand.",
+      "serviceType": "Bespoke art creation"
     }
   },
   "Gallery": {
@@ -306,41 +307,109 @@
   },
   "CommandeForm": {
     "success": {
-      "title": "Request sent ✨",
+      "title": "Request sent",
       "description": "Thank you. I will get back to you shortly to discuss your project."
     },
     "generatedConcept": {
       "badge": "AI-generated concept",
-      "description": "This generated image serves as a visual foundation for your request. You can keep it as a reference for your custom-made creation.",
       "remove": "Remove",
-      "imageAlt": "AI-generated sculpture concept",
-      "promptTitle": "AI prompt (reference)"
+      "imageAlt": "AI-generated sculpture concept"
+    },
+    "progress": "Step {current} of {total}",
+    "reference": "Inspired by",
+    "optional": "optional",
+    "steps": {
+      "idea": {
+        "title": "Your idea",
+        "hint": "A few words are enough, we’ll refine it together."
+      },
+      "details": {
+        "title": "The details",
+        "hint": "Everything here is optional: leave blank anything you don’t know yet."
+      },
+      "contact": {
+        "title": "Your contact details",
+        "hint": "So I can reply to you personally."
+      }
+    },
+    "projectTypes": {
+      "wall": "Wall art",
+      "sculpture": "Sculpture",
+      "lighting": "Lighting",
+      "object": "Decorative object",
+      "unsure": "I’m not sure yet"
     },
     "fields": {
       "name": "Name",
       "email": "Email",
-      "projectType": "Project type (wall piece, object, etc.)",
+      "phone": "Phone (optional)",
+      "projectType": "Project type",
       "dimensions": "Desired dimensions",
       "budget": "Estimated budget (€)",
-      "message": "Describe your idea...",
+      "deadline": "When do you need it?",
+      "location": "Delivery city and country",
+      "message": "Describe your idea",
       "referenceImage": "Reference image",
       "imagePreviewAlt": "Image preview",
-      "imageHint": "JPG, PNG or WEBP — max 5 MB"
+      "imageHint": "JPG, PNG or WEBP, up to 20 MB",
+      "imageProcessing": "Preparing the image…"
+    },
+    "placeholders": {
+      "name": "Your name",
+      "email": "you@example.com",
+      "phone": "+44 7700 900123",
+      "dimensions": "E.g. 60 × 80 cm",
+      "budget": "A range is fine",
+      "deadline": "E.g. late March, a birthday…",
+      "location": "E.g. London, United Kingdom",
+      "message": "The space, the mood, the colours, what the piece should evoke…"
     },
     "actions": {
+      "next": "Continue",
+      "back": "Back",
+      "addImage": "Add an image",
       "remove": "Remove",
-      "sending": "Sending...",
-      "submit": "Submit request"
+      "sending": "Sending…",
+      "submit": "Send my request",
+      "another": "Send another request"
     },
+    "privacy": "Your details are only used to reply to your request. <link>Privacy policy</link>",
     "errors": {
-      "invalidResponse": "The server returned an invalid response.",
-      "generic": "An error occurred.",
-      "invalidEmail": "Invalid email address.",
+      "invalidResponse": "The server returned an invalid response. Please try again.",
+      "generic": "Something went wrong. Please try again.",
+      "network": "Couldn’t connect. Check your network and try again.",
+      "messageRequired": "Describe your idea in a few words.",
+      "nameRequired": "Enter your name.",
+      "invalidEmail": "Enter a valid email address.",
+      "missingFields": "Name, email and description are required.",
+      "imageType": "This format isn’t supported. Use a JPG, PNG or WEBP image.",
+      "imageTooLarge": "This image is too large. Try a smaller one.",
+      "imageUnreadable": "This image couldn’t be read. Try another one.",
+      "uploadFailed": "The image couldn’t be uploaded. Try again or remove it.",
       "tooLong": "One of the fields is too long.",
       "badFile": "Invalid image (JPG, PNG or WEBP, 5 MB maximum).",
       "formExpired": "The form has expired. Please send your request again.",
       "rateLimited": "Too many requests sent. Please try again later."
     }
+  },
+  "CommandeEmail": {
+    "subject": "We’ve received your request | Marcos Papermache",
+    "preview": "We’ve received your request, {name}",
+    "eyebrow": "REQUEST RECEIVED",
+    "heading": "Thank you for your request",
+    "intro": "Hello {name}, your project has been received. I’ll look at it carefully and get back to you as soon as possible.",
+    "imageAlt": "Project preview",
+    "referencePiece": "Reference piece:",
+    "summary": "Summary of your request",
+    "projectType": "Project type:",
+    "dimensions": "Dimensions:",
+    "budget": "Budget:",
+    "deadline": "Needed for:",
+    "location": "Delivery:",
+    "phone": "Phone:",
+    "message": "Your message",
+    "visit": "Visit the website",
+    "closing": "Every creation is conceived as a unique piece, made by hand with care and artistic sensitivity."
   },
   "CommandePage": {
     "badge": "Order",

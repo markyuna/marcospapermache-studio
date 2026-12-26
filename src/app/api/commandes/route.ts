@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
+import { hasLocale } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { routing } from "@/i18n/routing";
 import { getAuthenticatedUser } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
+import { siteConfig } from "@/lib/seo";
 import { supabaseAdmin } from "@/lib/supabase";
 import { resend, getResendFromEmail, getResendToEmail } from "@/lib/resend";
 import { AdminNotificationEmail } from "@/emails/AdminNotificationEmail";
@@ -22,7 +26,7 @@ const getFormValue = (value: FormDataEntryValue | null) =>
   typeof value === "string" ? value.trim() : "";
 
 const getOptionalFormValue = (value: FormDataEntryValue | null) =>
-  typeof value === "string" ? value.trim() || null : null;
+  getFormValue(value) || null;
 
 const FILE_EXTENSIONS: Record<string, string> = {
   "image/jpeg": "jpg",
@@ -42,14 +46,22 @@ function isAllowedGeneratedImage(value: string) {
   return Boolean(storageUrl) && value.startsWith(`${storageUrl}/storage/`);
 }
 
-// `code` is translated by the form.
-const reject = (code: string, error: string, status: number) =>
-  NextResponse.json({ code, error }, { status });
+/** Translated by the form (`CommandeForm.errors.<code>`). */
+type ErrorCode =
+  | "missingFields"
+  | "invalidEmail"
+  | "tooLong"
+  | "badFile"
+  | "formExpired"
+  | "rateLimited"
+  | "uploadFailed"
+  | "generic";
 
-const createSafeFileName = (file: File) => {
-  const ext = FILE_EXTENSIONS[file.type];
-  return `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-};
+const reject = (code: ErrorCode, status: number) =>
+  NextResponse.json({ code }, { status });
+
+const createSafeFileName = (file: File) =>
+  `${Date.now()}-${Math.random().toString(36).slice(2)}.${FILE_EXTENSIONS[file.type]}`;
 
 async function uploadFileToSupabase(file: File) {
   const safeFileName = createSafeFileName(file);
@@ -113,6 +125,9 @@ export async function POST(request: Request) {
     const projectType = getOptionalFormValue(formData.get("projectType"));
     const dimensions = getOptionalFormValue(formData.get("dimensions"));
     const budget = getOptionalFormValue(formData.get("budget"));
+    const phone = getOptionalFormValue(formData.get("phone"));
+    const deadline = getOptionalFormValue(formData.get("deadline"));
+    const location = getOptionalFormValue(formData.get("location"));
     const message = getFormValue(formData.get("message"));
     const referencePiece = getOptionalFormValue(formData.get("reference_piece"));
 
@@ -125,6 +140,11 @@ export async function POST(request: Request) {
     const sourceAiImageId = getOptionalFormValue(formData.get("sourceAiImageId"));
     const prompt = getOptionalFormValue(formData.get("prompt"));
 
+    const requestedLocale = getFormValue(formData.get("locale"));
+    const locale = hasLocale(routing.locales, requestedLocale)
+      ? requestedLocale
+      : routing.defaultLocale;
+
     // Attach the logged-in customer, if any, so it shows up in their dashboard
     const user = await getAuthenticatedUser();
 
@@ -132,31 +152,36 @@ export async function POST(request: Request) {
      * Validation
      */
     if (!name || !email || !message) {
-      return NextResponse.json(
-        { error: "Les champs nom, email et message sont obligatoires." },
-        { status: 400 },
-      );
+      return reject("missingFields", 400);
     }
 
     if (!EMAIL_PATTERN.test(email) || email.length > 254) {
-      return reject("invalidEmail", "Adresse email invalide.", 400);
+      return reject("invalidEmail", 400);
     }
+
+    const shortFields = [
+      projectType,
+      dimensions,
+      budget,
+      phone,
+      deadline,
+      location,
+      referencePiece,
+    ];
 
     if (
       name.length > 120 ||
       message.length > 5000 ||
-      [projectType, dimensions, budget, referencePiece].some(
-        (value) => value && value.length > 300,
-      )
+      shortFields.some((value) => value && value.length > 300)
     ) {
-      return reject("tooLong", "Un des champs est trop long.", 400);
+      return reject("tooLong", 400);
     }
 
     const file = formData.get("image");
     const hasFile = file instanceof File && file.size > 0;
 
     if (hasFile && (!FILE_EXTENSIONS[file.type] || file.size > MAX_FILE_BYTES)) {
-      return reject("badFile", "Image invalide (JPG, PNG ou WEBP, max 5 MB).", 400);
+      return reject("badFile", 400);
     }
 
     /**
@@ -165,7 +190,7 @@ export async function POST(request: Request) {
     const tokenState = checkFormToken(getFormValue(formData.get(TOKEN_FIELD)));
 
     if (tokenState === "invalid") {
-      return reject("formExpired", "Le formulaire a expiré, veuillez réessayer.", 400);
+      return reject("formExpired", 400);
     }
 
     const ip =
@@ -173,7 +198,7 @@ export async function POST(request: Request) {
       request.headers.get("x-real-ip");
 
     if (isIpRateLimited(ip)) {
-      return reject("rateLimited", "Trop de demandes. Réessayez plus tard.", 429);
+      return reject("rateLimited", 429);
     }
 
     const { count: recentCount, error: countError } = await supabaseAdmin
@@ -186,18 +211,13 @@ export async function POST(request: Request) {
     if (countError) console.error("Rate limit count error:", countError);
 
     if ((recentCount ?? 0) >= MAX_PER_EMAIL_PER_DAY) {
-      return reject("rateLimited", "Trop de demandes. Réessayez plus tard.", 429);
+      return reject("rateLimited", 429);
     }
 
     const isSpam =
       getFormValue(formData.get(HONEYPOT_FIELD)) !== "" ||
       tokenState === "too_fast" ||
-      looksLikeSpam({
-        name,
-        email,
-        message,
-        extras: [projectType, dimensions, budget, referencePiece],
-      });
+      looksLikeSpam({ name, email, message, extras: shortFields });
 
     /**
      * File upload (optional)
@@ -211,16 +231,7 @@ export async function POST(request: Request) {
       } catch (uploadError) {
         console.error("Upload error:", uploadError);
 
-        return NextResponse.json(
-          {
-            error: "Erreur lors de l’envoi du fichier.",
-            details:
-              uploadError instanceof Error
-                ? uploadError.message
-                : "Unknown upload error",
-          },
-          { status: 500 },
-        );
+        return reject("uploadFailed", 500);
       }
     }
 
@@ -246,11 +257,20 @@ export async function POST(request: Request) {
      */
     const previewImage = fileUrl || imageUrl;
 
-    // Fold the reference piece into the stored message — the "commandes"
-    // table has no dedicated column for it (schema is managed in Supabase,
-    // not via Prisma migrations in this repo).
-    const storedMessage = referencePiece
-      ? `[Pièce de référence : ${referencePiece}]\n\n${message}`
+    // Fold the fields that have no dedicated column in the "commandes" table
+    // into the stored message (schema is managed in Supabase, not via Prisma
+    // migrations in this repo). Labels are in French, like the admin.
+    const extraDetails = [
+      referencePiece && `[Pièce de référence : ${referencePiece}]`,
+      phone && `[Téléphone : ${phone}]`,
+      deadline && `[Délai souhaité : ${deadline}]`,
+      location && `[Livraison : ${location}]`,
+      locale !== routing.defaultLocale &&
+        `[Langue du client : ${locale.toUpperCase()}]`,
+    ].filter(Boolean);
+
+    const storedMessage = extraDetails.length
+      ? `${extraDetails.join("\n")}\n\n${message}`
       : message;
 
     /**
@@ -272,9 +292,9 @@ export async function POST(request: Request) {
     };
 
     const insertCommande = (values: typeof row & { status?: string }) =>
-      supabaseAdmin.from("commandes").insert([values]).select().single();
+      supabaseAdmin.from("commandes").insert([values]);
 
-    let { data: insertedCommande, error: insertError } = await insertCommande(
+    let { error: insertError } = await insertCommande(
       isSpam ? { ...row, status: SPAM_STATUS } : row,
     );
 
@@ -282,10 +302,16 @@ export async function POST(request: Request) {
     // constraint), keep the request anyway, visibly flagged.
     if (isSpam && insertError) {
       console.error("Spam status refused:", insertError);
-      ({ data: insertedCommande, error: insertError } = await insertCommande({
+      ({ error: insertError } = await insertCommande({
         ...row,
         message: `[SPAM ?]\n\n${storedMessage}`,
       }));
+    }
+
+    if (insertError) {
+      console.error("Supabase insert error:", insertError);
+
+      return reject("generic", 500);
     }
 
     // Claim the anonymous AI image, if any, now that we know who ordered it
@@ -300,39 +326,24 @@ export async function POST(request: Request) {
       }
     }
 
-    if (insertError) {
-      console.error("Supabase insert error:", insertError);
-
-      return NextResponse.json(
-        {
-          error: "Erreur lors de l’enregistrement de la demande.",
-          details: insertError.message,
-        },
-        { status: 500 },
-      );
-    }
-
     // Quarantined: no email to the studio, and none to an address a bot may
     // have typed in. The answer looks like a success so bots learn nothing.
     if (isSpam) {
-      return NextResponse.json({ success: true, message: "Demande envoyée avec succès." });
+      return NextResponse.json({ success: true });
     }
 
     /**
      * Send emails
      */
-    const from = getResendFromEmail();
-    const adminTo = getResendToEmail();
-
-    let adminSent = false;
-    let clientSent = false;
-    let adminEmailError: string | null = null;
-    let clientEmailError: string | null = null;
-
+    // The request is saved at this point: an email problem is logged, never
+    // reported to the visitor as a failure (they would submit twice).
     try {
+      const from = getResendFromEmail();
+      const adminTo = getResendToEmail();
       const adminEmail = await resend.emails.send({
         from,
         to: adminTo,
+        replyTo: email,
         subject: `Nouvelle demande sur mesure | ${name}`,
         react: AdminNotificationEmail({
           name,
@@ -344,27 +355,28 @@ export async function POST(request: Request) {
           imageUrl: previewImage,
           fileUrl,
           referencePiece,
+          phone,
+          deadline,
+          location,
+          locale,
         }),
       });
 
-      adminSent = !adminEmail.error;
-
       if (adminEmail.error) {
-        adminEmailError = `${adminEmail.error.name}: ${adminEmail.error.message}`;
         console.error("Admin email error:", JSON.stringify(adminEmail.error));
       }
     } catch (err) {
-      adminEmailError = err instanceof Error ? err.message : "Unknown error";
       console.error("Admin email exception:", err);
     }
 
     try {
+      const t = await getTranslations({ locale, namespace: "CommandeEmail" });
+      const from = getResendFromEmail();
       const clientEmail = await resend.emails.send({
         from,
         to: email,
-        subject: "Nous avons bien reçu votre demande | Marcos Papermache",
+        subject: t("subject"),
         react: ClientConfirmationEmail({
-          name,
           message,
           projectType,
           dimensions,
@@ -372,43 +384,43 @@ export async function POST(request: Request) {
           imageUrl: previewImage,
           fileUrl,
           referencePiece,
+          phone,
+          deadline,
+          location,
+          siteUrl: `${siteConfig.domain}/${locale}`,
+          locale,
+          copy: {
+            preview: t("preview", { name }),
+            eyebrow: t("eyebrow"),
+            heading: t("heading"),
+            intro: t("intro", { name }),
+            imageAlt: t("imageAlt"),
+            referencePiece: t("referencePiece"),
+            summary: t("summary"),
+            projectType: t("projectType"),
+            dimensions: t("dimensions"),
+            budget: t("budget"),
+            deadline: t("deadline"),
+            location: t("location"),
+            phone: t("phone"),
+            message: t("message"),
+            visit: t("visit"),
+            closing: t("closing"),
+          },
         }),
       });
 
-      clientSent = !clientEmail.error;
-
       if (clientEmail.error) {
-        clientEmailError = `${clientEmail.error.name}: ${clientEmail.error.message}`;
         console.error("Client email error:", JSON.stringify(clientEmail.error));
       }
     } catch (err) {
-      clientEmailError = err instanceof Error ? err.message : "Unknown error";
       console.error("Client email exception:", err);
     }
 
-    /**
-     * Success response
-     */
-    return NextResponse.json({
-      success: true,
-      message: "Demande envoyée avec succès.",
-      commande: insertedCommande,
-      emails: {
-        adminSent,
-        clientSent,
-        ...(adminEmailError && { adminError: adminEmailError }),
-        ...(clientEmailError && { clientError: clientEmailError }),
-      },
-    });
+    return NextResponse.json({ success: true });
   } catch (error) {
     console.error("API route fatal error:", error);
 
-    return NextResponse.json(
-      {
-        error: "Une erreur inattendue est survenue.",
-        details: error instanceof Error ? error.message : "Unknown error",
-      },
-      { status: 500 },
-    );
+    return reject("generic", 500);
   }
 }

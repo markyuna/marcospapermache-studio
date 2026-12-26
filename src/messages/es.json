@@ -252,48 +252,49 @@
     "hero": {
       "eyebrow": "Creación a medida",
       "title": "Una obra pensada especialmente para ti",
-      "description": "Cada creación a medida nace de un diálogo entre materia, intuición e intención. El objetivo es concebir una pieza singular, en resonancia con tu interior, tu sensibilidad y tu proyecto.",
-      "primaryCta": "Solicitar una creación",
-      "secondaryCta": "Ver las obras"
-    },
-    "video": {
-      "badge": "Video del taller",
-      "tag": "Plafón a medida",
-      "description": "Descubre una pieza luminosa hecha a mano, diseñada para transformar la materia en una presencia escultórica."
+      "description": "Una escultura única en papel maché, imaginada contigo y modelada a mano para tu hogar.",
+      "primaryCta": "Describir mi proyecto",
+      "secondaryCta": "Ver las obras",
+      "videoTitle": "Realización de una creación a medida en papel maché"
     },
     "process": {
-      "eyebrow": "Proceso",
-      "title": "Cómo se desarrolla un encargo"
+      "title": "De tu idea a la obra"
     },
     "steps": [
       {
-        "title": "Compartir tu idea",
-        "description": "Describe tu deseo, tu espacio, tus inspiraciones o la emoción que quieres hacer nacer."
+        "title": "Compartes tu idea",
+        "description": "Un deseo, un lugar, una imagen, una emoción: bastan unas palabras para empezar.",
+        "imageAlt": "Cuaderno de bocetos y primeros estudios de formas en el taller"
       },
       {
-        "title": "Definir la dirección artística",
-        "description": "Intercambiamos sobre las formas, los materiales, las dimensiones y la intención estética de la pieza."
+        "title": "Diseñamos la pieza",
+        "description": "Formas, materiales, dimensiones, colores: definimos juntos la dirección artística.",
+        "imageAlt": "Modelado de una escultura en papel maché"
       },
       {
-        "title": "Dar vida a la obra",
-        "description": "La escultura se realiza a mano con un enfoque artesanal, sensible y contemporáneo."
+        "title": "La obra cobra vida",
+        "description": "Tu escultura se modela a mano, capa a capa, hasta los últimos acabados.",
+        "imageAlt": "Acabados dorados aplicados con pincel sobre una escultura"
       }
     ],
     "approach": {
-      "eyebrow": "Enfoque",
-      "title": "Una práctica artesanal, poética y contemporánea",
-      "description": "Cada proyecto se aborda como una búsqueda de forma, presencia y emoción. La materia reciclada se convierte en lenguaje, la mano marca el ritmo y la pieza final encuentra su lugar entre escultura, objeto y memoria."
+      "title": "La materia reciclada se convierte en lenguaje, la mano marca el ritmo y la pieza encuentra su lugar en tu casa."
     },
     "values": [
-      "Pieza única pensada para tu universo",
-      "Fabricación artesanal a mano",
-      "Materiales reciclados y enfoque responsable",
-      "Estética contemporánea y expresiva"
+      "Pieza única",
+      "Modelada a mano",
+      "Materiales reciclados",
+      "Estética contemporánea"
     ],
     "contact": {
-      "eyebrow": "Proyecto personalizado",
       "title": "Hablemos de tu futura creación",
-      "description": "Describe tu idea, tu espacio o simplemente tu intención. Cada proyecto es una colaboración."
+      "description": "Describe tu idea, tu espacio o simplemente tu intención. Respondo personalmente a cada solicitud.",
+      "note": "Respuesta rápida · Sin compromiso"
+    },
+    "seo": {
+      "serviceName": "Creación de esculturas a medida en papel maché",
+      "serviceDescription": "Servicio de creación artística a medida: escultura en papel maché, obra mural, lámpara escultórica u objeto único modelado a mano.",
+      "serviceType": "Creación artística a medida"
     }
   },
   "Gallery": {
@@ -306,41 +307,109 @@
   },
   "CommandeForm": {
     "success": {
-      "title": "Solicitud enviada ✨",
+      "title": "Solicitud enviada",
       "description": "Gracias. Te responderé rápidamente para hablar sobre tu proyecto."
     },
     "generatedConcept": {
       "badge": "Concepto generado por IA",
-      "description": "Esta imagen generada sirve como base visual para tu solicitud. Puedes conservarla como referencia para tu creación a medida.",
       "remove": "Eliminar",
-      "imageAlt": "Concepto de escultura generado por IA",
-      "promptTitle": "Prompt IA (referencia)"
+      "imageAlt": "Concepto de escultura generado por IA"
+    },
+    "progress": "Paso {current} de {total}",
+    "reference": "Inspirado en",
+    "optional": "opcional",
+    "steps": {
+      "idea": {
+        "title": "Tu idea",
+        "hint": "Bastan unas palabras, la afinaremos juntos."
+      },
+      "details": {
+        "title": "Los detalles",
+        "hint": "Todo es opcional: deja en blanco lo que aún no sepas."
+      },
+      "contact": {
+        "title": "Tus datos de contacto",
+        "hint": "Para responderte personalmente."
+      }
+    },
+    "projectTypes": {
+      "wall": "Obra mural",
+      "sculpture": "Escultura",
+      "lighting": "Lámpara",
+      "object": "Objeto decorativo",
+      "unsure": "Aún no lo sé"
     },
     "fields": {
       "name": "Nombre",
-      "email": "Email",
-      "projectType": "Tipo de proyecto (mural, objeto, etc.)",
+      "email": "Correo electrónico",
+      "phone": "Teléfono (opcional)",
+      "projectType": "Tipo de proyecto",
       "dimensions": "Dimensiones deseadas",
       "budget": "Presupuesto estimado (€)",
-      "message": "Describe tu idea...",
+      "deadline": "¿Para cuándo?",
+      "location": "Ciudad y país de entrega",
+      "message": "Describe tu idea",
       "referenceImage": "Imagen de referencia",
       "imagePreviewAlt": "Vista previa de la imagen",
-      "imageHint": "JPG, PNG o WEBP — máx. 5 MB"
+      "imageHint": "JPG, PNG o WEBP, máximo 20 MB",
+      "imageProcessing": "Preparando la imagen…"
+    },
+    "placeholders": {
+      "name": "Tu nombre",
+      "email": "tu@ejemplo.com",
+      "phone": "+34 612 34 56 78",
+      "dimensions": "Ej. 60 × 80 cm",
+      "budget": "Basta con un rango",
+      "deadline": "Ej. finales de marzo, un cumpleaños…",
+      "location": "Ej. Madrid, España",
+      "message": "El lugar, el ambiente, los colores, lo que la pieza debe evocar…"
     },
     "actions": {
+      "next": "Continuar",
+      "back": "Atrás",
+      "addImage": "Añadir una imagen",
       "remove": "Eliminar",
-      "sending": "Enviando...",
-      "submit": "Enviar solicitud"
+      "sending": "Enviando…",
+      "submit": "Enviar solicitud",
+      "another": "Enviar otra solicitud"
     },
+    "privacy": "Tus datos se usan únicamente para responder a tu solicitud. <link>Política de privacidad</link>",
     "errors": {
-      "invalidResponse": "El servidor devolvió una respuesta inválida.",
-      "generic": "Se ha producido un error.",
-      "invalidEmail": "Dirección de email no válida.",
+      "invalidResponse": "El servidor devolvió una respuesta no válida. Inténtalo de nuevo.",
+      "generic": "Se ha producido un error. Inténtalo de nuevo.",
+      "network": "No se pudo conectar. Comprueba tu red e inténtalo de nuevo.",
+      "messageRequired": "Describe tu idea en unas palabras.",
+      "nameRequired": "Indica tu nombre.",
+      "invalidEmail": "Indica un correo electrónico válido.",
+      "missingFields": "El nombre, el correo y la descripción son obligatorios.",
+      "imageType": "Este formato no se admite. Usa una imagen JPG, PNG o WEBP.",
+      "imageTooLarge": "La imagen pesa demasiado. Prueba con una más pequeña.",
+      "imageUnreadable": "No se pudo leer la imagen. Prueba con otra.",
+      "uploadFailed": "No se pudo subir la imagen. Inténtalo de nuevo o quítala.",
       "tooLong": "Uno de los campos es demasiado largo.",
       "badFile": "Imagen no válida (JPG, PNG o WEBP, máximo 5 MB).",
       "formExpired": "El formulario ha caducado. Vuelve a enviar tu solicitud.",
       "rateLimited": "Has enviado demasiadas solicitudes. Inténtalo más tarde."
     }
+  },
+  "CommandeEmail": {
+    "subject": "Hemos recibido tu solicitud | Marcos Papermache",
+    "preview": "Hemos recibido tu solicitud, {name}",
+    "eyebrow": "SOLICITUD RECIBIDA",
+    "heading": "Gracias por tu solicitud",
+    "intro": "Hola, {name}: he recibido tu proyecto. Lo estudiaré con atención y te responderé lo antes posible.",
+    "imageAlt": "Vista previa del proyecto",
+    "referencePiece": "Pieza de referencia:",
+    "summary": "Resumen de tu solicitud",
+    "projectType": "Tipo de proyecto:",
+    "dimensions": "Dimensiones:",
+    "budget": "Presupuesto:",
+    "deadline": "Fecha deseada:",
+    "location": "Entrega:",
+    "phone": "Teléfono:",
+    "message": "Tu mensaje",
+    "visit": "Visitar el sitio web",
+    "closing": "Cada creación se concibe como una pieza única, hecha a mano con cuidado y sensibilidad artística."
   },
   "CommandePage": {
     "badge": "Encargo",

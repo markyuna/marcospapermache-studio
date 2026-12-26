@@ -22,6 +22,10 @@ type AdminNotificationEmailProps = {
   budget?: string | null;
   fileUrl?: string | null;
   referencePiece?: string | null;
+  phone?: string | null;
+  deadline?: string | null;
+  location?: string | null;
+  locale?: string;
 };
 
 export function AdminNotificationEmail({
@@ -34,6 +38,10 @@ export function AdminNotificationEmail({
   budget,
   fileUrl,
   referencePiece,
+  phone,
+  deadline,
+  location,
+  locale = "fr",
 }: AdminNotificationEmailProps) {
   const previewImage = fileUrl || imageUrl;
 
@@ -104,6 +112,30 @@ export function AdminNotificationEmail({
             {budget && (
               <Text style={styles.infoLine}>
                 <strong>Budget :</strong> {budget}
+              </Text>
+            )}
+
+            {phone && (
+              <Text style={styles.infoLine}>
+                <strong>Téléphone :</strong> {phone}
+              </Text>
+            )}
+
+            {deadline && (
+              <Text style={styles.infoLine}>
+                <strong>Délai souhaité :</strong> {deadline}
+              </Text>
+            )}
+
+            {location && (
+              <Text style={styles.infoLine}>
+                <strong>Livraison :</strong> {location}
+              </Text>
+            )}
+
+            {locale !== "fr" && (
+              <Text style={styles.infoLine}>
+                <strong>Langue du client :</strong> {locale.toUpperCase()}
               </Text>
             )}
           </Section>

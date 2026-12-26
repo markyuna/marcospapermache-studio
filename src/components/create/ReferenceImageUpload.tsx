@@ -4,120 +4,11 @@ import { useEffect, useId, useRef, useState, type ChangeEvent } from "react";
 import { AlertCircle, ImagePlus, Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-const MAX_SIDE = 1024;
-const MAX_ORIGINAL_BYTES = 20 * 1024 * 1024;
-const JPEG_QUALITIES = [0.85, 0.75, 0.65];
-const MAX_OUTPUT_BYTES = 3.5 * 1024 * 1024;
-const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
-
-type ReferenceErrorKey = "badType" | "tooLarge" | "unreadable";
-
-class ReferenceError extends Error {
-  constructor(readonly key: ReferenceErrorKey) {
-    super(key);
-  }
-}
-
-type Decoded = {
-  source: CanvasImageSource;
-  width: number;
-  height: number;
-  release: () => void;
-};
-
-async function decodeImage(file: File): Promise<Decoded> {
-  if (typeof createImageBitmap === "function") {
-    try {
-      const bitmap = await createImageBitmap(file, {
-        imageOrientation: "from-image",
-      });
-      return {
-        source: bitmap,
-        width: bitmap.width,
-        height: bitmap.height,
-        release: () => bitmap.close(),
-      };
-    } catch {
-      // Fall through to the <img> decoder (e.g. Safari decoding a HEIC).
-    }
-  }
-
-  const objectUrl = URL.createObjectURL(file);
-
-  try {
-    const img = new Image();
-    await new Promise<void>((resolve, reject) => {
-      img.onload = () => resolve();
-      img.onerror = () => reject(new Error("decode"));
-      img.src = objectUrl;
-    });
-
-    return {
-      source: img,
-      width: img.naturalWidth,
-      height: img.naturalHeight,
-      release: () => URL.revokeObjectURL(objectUrl),
-    };
-  } catch {
-    URL.revokeObjectURL(objectUrl);
-    const typeAllowed = ALLOWED_TYPES.includes(file.type);
-    throw new ReferenceError(typeAllowed ? "unreadable" : "badType");
-  }
-}
-
-function canvasToJpeg(canvas: HTMLCanvasElement, quality: number) {
-  return new Promise<Blob | null>((resolve) => {
-    canvas.toBlob(resolve, "image/jpeg", quality);
-  });
-}
-
-async function normalizeReference(file: File): Promise<File> {
-  if (file.size > MAX_ORIGINAL_BYTES) {
-    throw new ReferenceError("tooLarge");
-  }
-
-  const decoded = await decodeImage(file);
-
-  try {
-    if (!decoded.width || !decoded.height) {
-      throw new ReferenceError("unreadable");
-    }
-
-    const scale = Math.min(1, MAX_SIDE / Math.max(decoded.width, decoded.height));
-    const width = Math.max(1, Math.round(decoded.width * scale));
-    const height = Math.max(1, Math.round(decoded.height * scale));
-
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
-
-    const context = canvas.getContext("2d");
-    if (!context) {
-      throw new ReferenceError("unreadable");
-    }
-
-    // White backdrop so transparent PNGs don't turn black in the JPEG.
-    context.fillStyle = "#ffffff";
-    context.fillRect(0, 0, width, height);
-    context.drawImage(decoded.source, 0, 0, width, height);
-
-    for (const quality of JPEG_QUALITIES) {
-      const blob = await canvasToJpeg(canvas, quality);
-
-      if (!blob) {
-        throw new ReferenceError("unreadable");
-      }
-
-      if (blob.size <= MAX_OUTPUT_BYTES) {
-        return new File([blob], "reference.jpg", { type: "image/jpeg" });
-      }
-    }
-
-    throw new ReferenceError("tooLarge");
-  } finally {
-    decoded.release();
-  }
-}
+import {
+  ImageNormalizeError,
+  normalizeImage,
+  type ImageErrorKey,
+} from "@/lib/images/normalize-image";
 
 type Props = {
   value: File | null;
@@ -142,7 +33,7 @@ export default function ReferenceImageUpload({
     null,
   );
   const [isProcessing, setIsProcessing] = useState(false);
-  const [errorKey, setErrorKey] = useState<ReferenceErrorKey | null>(null);
+  const [errorKey, setErrorKey] = useState<ImageErrorKey | null>(null);
   const previewUrlRef = useRef<string | null>(null);
 
   const previewUrl = value && preview?.file === value ? preview.url : null;
@@ -183,11 +74,11 @@ export default function ReferenceImageUpload({
     setIsProcessing(true);
 
     try {
-      const normalized = await normalizeReference(file);
+      const normalized = await normalizeImage(file);
       replacePreview({ file: normalized, url: URL.createObjectURL(normalized) });
       onChange(normalized);
     } catch (err) {
-      setErrorKey(err instanceof ReferenceError ? err.key : "unreadable");
+      setErrorKey(err instanceof ImageNormalizeError ? err.key : "unreadable");
     } finally {
       setIsProcessing(false);
     }

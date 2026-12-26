@@ -1,67 +1,156 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
-import { motion } from "framer-motion";
 import {
-  CheckCircle2,
-  Loader2,
-  Sparkles,
-  Trash2,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ChangeEvent,
+  type FormEvent,
+  type ReactNode,
+} from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import {
   AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  ImagePlus,
+  Loader2,
+  Trash2,
 } from "lucide-react";
+
+import { Link } from "@/i18n/navigation";
 import { track } from "@/lib/analytics/track";
+import { ImageNormalizeError, normalizeImage } from "@/lib/images/normalize-image";
+import { cn } from "@/lib/utils";
 
 type CommandeFormProps = {
   defaultPrompt?: string;
-  defaultImage?: string;
   sourceAiImageId?: string;
   defaultName?: string;
   defaultEmail?: string;
+  defaultPhone?: string;
+  defaultLocation?: string;
   dark?: boolean;
   referencePieceSlug?: string;
   referencePieceTitle?: string;
 };
 
-type ConfettiPiece = {
-  id: number;
-  left: string;
-  width: number;
-  height: number;
-  rotate: number;
-  duration: number;
-  delay: number;
-  opacity: number;
-};
+const STEPS = ["idea", "details", "contact"] as const;
+const PROJECT_TYPES = ["wall", "sculpture", "lighting", "object", "unsure"] as const;
+
+const EMAIL_PATTERN = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/;
+const EASE = [0.22, 1, 0.36, 1] as const;
+const AI_IMAGE_KEY = "generatedImage";
+
+// Room for an AI concept in the same request: the host caps bodies at 4.5 MB.
+const UPLOAD_OPTIONS = { maxSide: 1600, maxOutputBytes: 1.5 * 1024 * 1024 };
+
+/** Codes returned by POST /api/commandes, translated under `errors`. */
+const SERVER_ERRORS = [
+  "missingFields",
+  "invalidEmail",
+  "tooLong",
+  "badFile",
+  "formExpired",
+  "rateLimited",
+  "uploadFailed",
+] as const;
+
+const IMAGE_ERRORS = {
+  badType: "imageType",
+  tooLarge: "imageTooLarge",
+  unreadable: "imageUnreadable",
+} as const;
+
+type ProjectType = (typeof PROJECT_TYPES)[number];
+type TextField =
+  | "name"
+  | "email"
+  | "phone"
+  | "dimensions"
+  | "budget"
+  | "deadline"
+  | "location"
+  | "message";
+type FieldErrors = Partial<Record<TextField, string>>;
+
+// The AI concept is handed over by the generator page through sessionStorage.
+// Read as an external store so the server and first client render agree.
+const subscribeToNothing = () => () => {};
+function readStoredConcept() {
+  try {
+    return window.sessionStorage.getItem(AI_IMAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+function clearStoredConcept() {
+  try {
+    window.sessionStorage.removeItem(AI_IMAGE_KEY);
+  } catch {
+    // storage unavailable: nothing to clear
+  }
+}
 
 export default function CommandeForm({
   defaultPrompt = "",
-  defaultImage = "",
   sourceAiImageId = "",
   defaultName = "",
   defaultEmail = "",
+  defaultPhone = "",
+  defaultLocation = "",
   dark = false,
   referencePieceSlug = "",
   referencePieceTitle = "",
 }: CommandeFormProps) {
   const t = useTranslations("CommandeForm");
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const successCardRef = useRef<HTMLDivElement | null>(null);
+  const locale = useLocale();
+  const baseId = useId();
 
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
-  const [showSuccessToast, setShowSuccessToast] = useState(false);
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const [message, setMessage] = useState("");
-  const [generatedImage, setGeneratedImage] = useState<string | null>(() => {
-    if (typeof window === "undefined") return defaultImage || null;
-    return sessionStorage.getItem("generatedImage") || defaultImage || null;
-  });
-
+  const rootRef = useRef<HTMLDivElement>(null);
   // Anti-spam token, asked for as soon as the form is shown (see lib/anti-spam).
   const tokenRef = useRef("");
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const honeypotRef = useRef<HTMLInputElement>(null);
+  const justChangedStep = useRef(false);
+  const shouldFocusHeading = useRef(false);
+
+  const [step, setStep] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [projectType, setProjectType] = useState<ProjectType | null>(null);
+  const [values, setValues] = useState<Record<TextField, string>>({
+    name: defaultName,
+    email: defaultEmail,
+    phone: defaultPhone,
+    dimensions: "",
+    budget: "",
+    deadline: "",
+    location: defaultLocation,
+    message: "",
+  });
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [formError, setFormError] = useState("");
+  const [image, setImage] = useState<{ file: File; url: string } | null>(null);
+  const [imageError, setImageError] = useState("");
+  const [processingImage, setProcessingImage] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+
+  const storedConcept = useSyncExternalStore(
+    subscribeToNothing,
+    readStoredConcept,
+    () => null,
+  );
+  const [conceptRemoved, setConceptRemoved] = useState(false);
+  const generatedImage = conceptRemoved ? null : storedConcept;
+
+  const isLastStep = step === STEPS.length - 1;
+  const reference = referencePieceTitle || referencePieceSlug;
 
   async function loadFormToken() {
     try {
@@ -78,135 +167,106 @@ export default function CommandeForm({
   }, []);
 
   useEffect(() => {
-    return () => {
-      if (imagePreview) {
-        URL.revokeObjectURL(imagePreview);
-      }
-    };
-  }, [imagePreview]);
+    if (!image) return;
+    return () => URL.revokeObjectURL(image.url);
+  }, [image]);
 
-  useEffect(() => {
-    if (!showSuccessToast) return;
+  // Runs once the new panel is mounted (never on first load).
+  function handlePanelEntered() {
+    if (!shouldFocusHeading.current) return;
+    shouldFocusHeading.current = false;
+    headingRef.current?.focus({ preventScroll: true });
+  }
 
-    const timeout = window.setTimeout(() => {
-      setShowSuccessToast(false);
-    }, 5000);
-
-    return () => window.clearTimeout(timeout);
-  }, [showSuccessToast]);
-
-  useEffect(() => {
-    if (!success || !successCardRef.current || typeof window === "undefined") {
-      return;
-    }
-
-    const scrollToSuccessCard = () => {
-      const element = successCardRef.current;
-      if (!element) return;
-
-      element.scrollIntoView({ behavior: "smooth", block: "center" });
-      element.focus({ preventScroll: true });
-    };
-
-    const frame = window.requestAnimationFrame(scrollToSuccessCard);
-    const timeout = window.setTimeout(scrollToSuccessCard, 220);
-
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.clearTimeout(timeout);
-    };
-  }, [success]);
-
-  function playSuccessSound() {
-    try {
-      const AudioContextClass =
-        window.AudioContext ||
-        // @ts-expect-error Safari legacy support
-        window.webkitAudioContext;
-
-      if (!AudioContextClass) return;
-
-      const audioContext = new AudioContextClass();
-      const now = audioContext.currentTime;
-
-      const masterGain = audioContext.createGain();
-      masterGain.gain.setValueAtTime(0.0001, now);
-      masterGain.connect(audioContext.destination);
-
-      const osc1 = audioContext.createOscillator();
-      const osc2 = audioContext.createOscillator();
-      const osc3 = audioContext.createOscillator();
-
-      osc1.type = "sine";
-      osc2.type = "triangle";
-      osc3.type = "sine";
-
-      osc1.frequency.setValueAtTime(740, now);
-      osc2.frequency.setValueAtTime(1110, now + 0.06);
-      osc3.frequency.setValueAtTime(1480, now + 0.12);
-
-      masterGain.gain.exponentialRampToValueAtTime(0.035, now + 0.03);
-      masterGain.gain.exponentialRampToValueAtTime(0.02, now + 0.16);
-      masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
-
-      osc1.connect(masterGain);
-      osc2.connect(masterGain);
-      osc3.connect(masterGain);
-
-      osc1.start(now);
-      osc1.stop(now + 0.18);
-
-      osc2.start(now + 0.07);
-      osc2.stop(now + 0.28);
-
-      osc3.start(now + 0.14);
-      osc3.stop(now + 0.42);
-
-      window.setTimeout(() => {
-        void audioContext.close();
-      }, 900);
-    } catch {
-      // ignore audio failures silently
+  function bringIntoView() {
+    const root = rootRef.current;
+    if (root && root.getBoundingClientRect().top < 0) {
+      root.scrollIntoView({ block: "start" });
     }
   }
 
-  useEffect(() => {
-    if (!success || typeof window === "undefined") return;
+  function goTo(nextStep: number) {
+    justChangedStep.current = true;
+    window.setTimeout(() => {
+      justChangedStep.current = false;
+    }, 500);
+    shouldFocusHeading.current = true;
+    setDirection(nextStep > step ? 1 : -1);
+    setFormError("");
+    setStep(nextStep);
+    bringIntoView();
+  }
 
-    playSuccessSound();
-
-    if ("vibrate" in navigator) {
-      navigator.vibrate?.([80, 40, 120]);
+  function setValue(field: TextField, value: string) {
+    setValues((current) => ({ ...current, [field]: value }));
+    if (errors[field]) {
+      setErrors((current) => ({ ...current, [field]: undefined }));
     }
-  }, [success]);
+  }
 
-  const confettiPieces = useMemo<ConfettiPiece[]>(
-    () =>
-      Array.from({ length: 18 }, (_, index) => ({
-        id: index,
-        left: `${6 + index * 5.2}%`,
-        width: index % 3 === 0 ? 8 : 6,
-        height: index % 2 === 0 ? 18 : 14,
-        rotate: (index % 2 === 0 ? 1 : -1) * (12 + index * 7),
-        duration: 1.8 + (index % 5) * 0.18,
-        delay: index * 0.035,
-        opacity: 0.55 + (index % 4) * 0.08,
-      })),
-    [],
-  );
+  function validateStep(): FieldErrors {
+    const next: FieldErrors = {};
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+    if (STEPS[step] === "idea" && !values.message.trim()) {
+      next.message = t("errors.messageRequired");
+    }
+    if (STEPS[step] === "contact") {
+      if (!values.name.trim()) next.name = t("errors.nameRequired");
+      if (!EMAIL_PATTERN.test(values.email.trim())) {
+        next.email = t("errors.invalidEmail");
+      }
+    }
+
+    return next;
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    // A double click on "Continue" must not submit the step it lands on.
+    if (loading || processingImage || justChangedStep.current) {
+      return;
+    }
+
+    const stepErrors = validateStep();
+    setErrors(stepErrors);
+    const firstInvalid = Object.keys(stepErrors)[0];
+    if (firstInvalid) {
+      document.getElementById(`${baseId}-${firstInvalid}`)?.focus();
+      return;
+    }
+
+    if (!isLastStep) {
+      goTo(step + 1);
+      return;
+    }
+
+    await send();
+  }
+
+  async function send() {
     setLoading(true);
-    setSuccess(false);
-    setErrorMessage("");
-    setShowSuccessToast(false);
+    setFormError("");
 
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-
+    const formData = new FormData();
+    for (const [field, value] of Object.entries(values)) {
+      formData.set(field, value);
+    }
+    formData.set("locale", locale);
+    formData.set("website_url", honeypotRef.current?.value ?? "");
+    if (projectType) formData.set("projectType", t(`projectTypes.${projectType}`));
+    if (image) formData.set("image", image.file);
     if (generatedImage) {
       formData.set("generatedImage", generatedImage);
+      if (sourceAiImageId) formData.set("sourceAiImageId", sourceAiImageId);
+    }
+    if (defaultPrompt) formData.set("prompt", defaultPrompt);
+    if (referencePieceSlug) {
+      formData.set(
+        "reference_piece",
+        referencePieceTitle
+          ? `${referencePieceTitle} (${referencePieceSlug})`
+          : referencePieceSlug,
+      );
     }
 
     try {
@@ -222,456 +282,516 @@ export default function CommandeForm({
         body: formData,
       });
 
-      const contentType = response.headers.get("content-type") || "";
-
-      if (!contentType.includes("application/json")) {
-        const text = await response.text();
-        console.error("Non-JSON response:", text);
-        throw new Error(t("errors.invalidResponse"));
-      }
-
-      const result = await response.json();
-
       if (!response.ok) {
-        if (result.code === "formExpired") {
-          void loadFormToken();
-        }
-        throw new Error(
-          result.code && t.has(`errors.${result.code}`)
-            ? t(`errors.${result.code}`)
-            : result.error || t("errors.generic"),
-        );
+        const result = await response.json().catch(() => null);
+        const code = SERVER_ERRORS.find((known) => known === result?.code);
+
+        if (code === "formExpired") void loadFormToken();
+
+        if (code) setFormError(t(`errors.${code}`));
+        // The host rejects oversized bodies itself, with a non-JSON 413.
+        else if (response.status === 413) setFormError(t("errors.imageTooLarge"));
+        else setFormError(t(result ? "errors.generic" : "errors.invalidResponse"));
+        return;
       }
 
       track("commande_submitted", {
-        with_image: Boolean(imagePreview),
+        with_image: Boolean(image),
         with_ai_image: Boolean(generatedImage),
       });
 
-      form.reset();
-
-      if (imagePreview) {
-        URL.revokeObjectURL(imagePreview);
-      }
-
-      if (typeof window !== "undefined") {
-        sessionStorage.removeItem("generatedImage");
-      }
-
-      setImagePreview(null);
-      setGeneratedImage(null);
-      setMessage("");
+      clearStoredConcept();
+      setConceptRemoved(true);
+      setImage(null);
       setSuccess(true);
-      setShowSuccessToast(true);
-    } catch (error) {
-      setErrorMessage(
-        error instanceof Error ? error.message : t("errors.generic"),
-      );
+      bringIntoView();
+    } catch {
+      setFormError(t("errors.network"));
     } finally {
       setLoading(false);
     }
   }
 
-  function handleImageChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
+  function startAgain() {
+    setValues((current) => ({
+      ...current,
+      dimensions: "",
+      budget: "",
+      deadline: "",
+      message: "",
+    }));
+    setProjectType(null);
+    setStep(0);
+    setSuccess(false);
+  }
 
-    if (!file) {
-      if (imagePreview) {
-        URL.revokeObjectURL(imagePreview);
+  async function handleImageChange(event: ChangeEvent<HTMLInputElement>) {
+    const input = event.target;
+    const file = input.files?.[0];
+    // Reset so picking the same file again still fires a change event.
+    input.value = "";
+    if (!file) return;
+
+    setImageError("");
+    setProcessingImage(true);
+    try {
+      const normalized = await normalizeImage(file, UPLOAD_OPTIONS);
+      setImage({ file: normalized, url: URL.createObjectURL(normalized) });
+    } catch (error) {
+      const key = error instanceof ImageNormalizeError ? error.key : "unreadable";
+      setImageError(t(`errors.${IMAGE_ERRORS[key]}`));
+    } finally {
+      setProcessingImage(false);
+    }
+  }
+
+  const tone = dark
+    ? {
+        card: "border-white/10 bg-white/[0.03]",
+        title: "text-white",
+        muted: "text-white/60",
+        label: "text-white/75",
+        input:
+          "border-white/20 text-white placeholder:text-white/35 focus:border-[#e0a877]",
+        chip: "border-white/15 text-white/75 hover:border-white/40",
+        track: "bg-white/10",
+        soft: "border-white/15 hover:border-white/40",
+        error: "text-red-300",
+        ring: "focus-visible:ring-[#e0a877]",
       }
-      setImagePreview(null);
-      return;
-    }
+    : {
+        card: "border-[#e4d6c8] bg-white/70",
+        title: "text-[#181512]",
+        muted: "text-[#6b5f55]",
+        label: "text-[#4d4239]",
+        input:
+          "border-[#cdbba9] text-[#181512] placeholder:text-[#9a8a7d] focus:border-brand-gold",
+        chip: "border-[#d9c7b4] text-[#4d4239] hover:border-brand-gold",
+        track: "bg-[#e4d6c8]",
+        soft: "border-[#cdbba9] hover:border-brand-gold",
+        error: "text-red-700",
+        ring: "focus-visible:ring-brand-gold",
+      };
 
-    if (imagePreview) {
-      URL.revokeObjectURL(imagePreview);
-    }
+  // A render helper rather than a component, so inputs keep focus on re-render.
+  function renderField(
+    field: TextField,
+    options: {
+      type?: string;
+      autoComplete?: string;
+      required?: boolean;
+      multiline?: boolean;
+      maxLength?: number;
+    } = {},
+  ): ReactNode {
+    const id = `${baseId}-${field}`;
+    const error = errors[field];
+    const shared = {
+      id,
+      name: field,
+      value: values[field],
+      placeholder: t(`placeholders.${field}`),
+      autoComplete: options.autoComplete ?? "off",
+      maxLength: options.maxLength ?? 300,
+      "aria-required": options.required,
+      "aria-invalid": Boolean(error),
+      "aria-describedby": error ? `${id}-error` : undefined,
+      onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+        setValue(field, event.target.value),
+      className: cn(
+        "w-full rounded-none border-0 border-b bg-transparent px-0 py-3 text-base outline-none transition-colors duration-300",
+        tone.input,
+        error && (dark ? "border-red-300" : "border-red-600"),
+      ),
+    };
 
-    const previewUrl = URL.createObjectURL(file);
-    setImagePreview(previewUrl);
-  }
-
-  function handleRemoveImage() {
-    if (imagePreview) {
-      URL.revokeObjectURL(imagePreview);
-    }
-
-    setImagePreview(null);
-
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
-  }
-
-  function handleRemoveGeneratedImage() {
-    setGeneratedImage(null);
-
-    if (typeof window !== "undefined") {
-      sessionStorage.removeItem("generatedImage");
-    }
-  }
-
-  const inputClassName = dark
-    ? "w-full rounded-[1rem] border border-[#2d2420] bg-[#1c1713] px-4 py-3.5 text-sm text-white outline-none transition duration-200 placeholder:text-white/25 focus:border-[#c07040]/60 focus:ring-4 focus:ring-[#c07040]/10"
-    : "w-full rounded-[1rem] border border-[#e4d6c8] bg-paper-surface px-4 py-3.5 text-sm text-[#181512] outline-none transition duration-200 placeholder:text-[#9a8a7d] focus:border-[#cfa57f] focus:ring-4 focus:ring-[#cfa57f]/10";
-
-  const labelClassName = dark
-    ? "mb-2 block text-[10px] font-semibold uppercase tracking-[0.22em] text-white/40"
-    : "mb-2 block text-sm font-medium text-[#5f5348]";
-
-  if (success) {
     return (
-      <div className="flex min-h-[80vh] items-center justify-center py-12">
-      <motion.div
-        ref={successCardRef}
-        tabIndex={-1}
-        initial={{ opacity: 0, y: 30, scale: 0.965 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="relative w-full overflow-hidden rounded-[2rem] border border-[#e8d9ca] bg-[linear-gradient(180deg,#fffdfa_0%,#f8f1e8_100%)] p-10 text-center shadow-[0_20px_60px_rgba(24,21,18,0.06)] outline-none"
-      >
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.9 }}
-          className="pointer-events-none absolute inset-0 rounded-[2rem] bg-[radial-gradient(circle_at_center,rgba(207,165,127,0.16),transparent_58%)]"
-        />
-
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 overflow-hidden">
-          {confettiPieces.map((piece) => (
-            <motion.span
-              key={piece.id}
-              initial={{ y: -30, opacity: 0, rotate: 0 }}
-              animate={{
-                y: 180,
-                opacity: [0, piece.opacity, piece.opacity, 0],
-                rotate: piece.rotate,
-              }}
-              transition={{
-                duration: piece.duration,
-                delay: piece.delay,
-                ease: "easeOut",
-              }}
-              className="absolute top-0 rounded-full"
-              style={{
-                left: piece.left,
-                width: piece.width,
-                height: piece.height,
-                background:
-                  piece.id % 3 === 0
-                    ? "rgba(207,165,127,0.95)"
-                    : piece.id % 3 === 1
-                      ? "rgba(255,255,255,0.9)"
-                      : "rgba(232,217,202,0.95)",
-                boxShadow: "0 4px 12px rgba(24,21,18,0.08)",
-              }}
-            />
-          ))}
-        </div>
-
-        <motion.div
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{
-            scale: [0.86, 1.04, 1],
-            opacity: 1,
-          }}
-          transition={{ delay: 0.14, duration: 0.55 }}
-          className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#e7d5c5] bg-white text-[#181512] shadow-[0_10px_30px_rgba(24,21,18,0.05)]"
-        >
-          <motion.div
-            initial={{ opacity: 0.4, scale: 0.9 }}
-            animate={{ opacity: [0.35, 0.7, 0.35], scale: [1, 1.08, 1] }}
-            transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute inset-0 rounded-full border border-[#e6d4c3]"
+      <div>
+        <label htmlFor={id} className={cn("block text-sm font-medium", tone.label)}>
+          {t(`fields.${field}`)}
+        </label>
+        {options.multiline ? (
+          <textarea
+            {...shared}
+            rows={4}
+            className={cn(shared.className, "min-h-28 resize-y leading-7")}
           />
-          <CheckCircle2 className="relative z-10 h-8 w-8" />
-        </motion.div>
-
-        <motion.h3
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.22, duration: 0.45 }}
-          className="relative mt-6 text-3xl font-semibold tracking-[-0.03em] text-[#181512]"
-        >
-          {t("success.title")} ✨
-        </motion.h3>
-
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.32, duration: 0.45 }}
-          className="relative mx-auto mt-4 max-w-2xl text-base leading-8 text-[#6b5f55]"
-        >
-          {t("success.description")}
-        </motion.p>
-      </motion.div>
+        ) : (
+          <input {...shared} type={options.type ?? "text"} />
+        )}
+        {error ? (
+          <p id={`${id}-error`} className={cn("mt-2 text-sm", tone.error)}>
+            {error}
+          </p>
+        ) : null}
       </div>
     );
   }
 
+  const ghostButton = cn(
+    "inline-flex items-center gap-2 rounded-full text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 disabled:opacity-50",
+    tone.muted,
+    tone.ring,
+  );
+
   return (
-    <form
-      onSubmit={handleSubmit}
-      className={
-        dark
-          ? "rounded-[2rem] border border-[#2d2420] bg-[#161210]/90 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.35)] backdrop-blur-xl md:p-6"
-          : "rounded-[2rem] border border-[#e7dbcf] bg-white/80 p-5 shadow-[0_18px_50px_rgba(24,21,18,0.04)] backdrop-blur-sm md:p-6"
-      }
-    >
-      {showSuccessToast ? (
-        <div className={`mb-5 flex items-start gap-3 rounded-[1.2rem] border px-4 py-3 text-sm ${dark ? "border-emerald-800/40 bg-emerald-950/60 text-emerald-300" : "border-emerald-200 bg-emerald-50 text-emerald-800"} shadow-[0_10px_30px_rgba(16,185,129,0.08)]`}>
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
-          <div>
-            <p className="font-medium">{t("success.title")}</p>
-            <p className={`mt-1 ${dark ? "text-emerald-400/80" : "text-emerald-700/90"}`}>
+    <MotionConfig reducedMotion="user">
+      <div
+        ref={rootRef}
+        className={cn(
+          "scroll-mt-28 overflow-hidden rounded-[2rem] border p-6 md:p-10",
+          tone.card,
+        )}
+      >
+        {success ? (
+          <motion.div
+            role="status"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: EASE }}
+            className="flex min-h-96 flex-col items-center justify-center text-center"
+          >
+            <svg viewBox="0 0 64 64" className="h-20 w-20" fill="none" aria-hidden="true">
+              <motion.circle
+                cx="32"
+                cy="32"
+                r="30"
+                stroke="var(--brand-gold-soft)"
+                strokeWidth="1.5"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 0.9, ease: "easeInOut" }}
+              />
+              <motion.path
+                d="M21 33l8 8 15-17"
+                stroke="var(--brand-gold-soft)"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 0.45, delay: 0.75, ease: "easeOut" }}
+              />
+            </svg>
+            <h3 className={cn("mt-8 text-3xl font-semibold tracking-[-0.03em]", tone.title)}>
+              {t("success.title")}
+            </h3>
+            <p className={cn("mt-4 max-w-sm text-base leading-7", tone.muted)}>
               {t("success.description")}
             </p>
-          </div>
-        </div>
-      ) : null}
-
-      {sourceAiImageId ? (
-        <input type="hidden" name="sourceAiImageId" value={sourceAiImageId} />
-      ) : null}
-
-      {defaultPrompt ? (
-        <input type="hidden" name="prompt" value={defaultPrompt} />
-      ) : null}
-
-      {referencePieceSlug ? (
-        <input
-          type="hidden"
-          name="reference_piece"
-          value={
-            referencePieceTitle
-              ? `${referencePieceTitle} (${referencePieceSlug})`
-              : referencePieceSlug
-          }
-        />
-      ) : null}
-
-      {/* Honeypot: invisible to people, bots tend to fill it in. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor="commande-website-url">Website</label>
-        <input
-          id="commande-website-url"
-          name="website_url"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-        />
-      </div>
-
-      <div className={generatedImage ? "grid gap-6 lg:grid-cols-[2fr_3fr] lg:items-start" : ""}>
-        {generatedImage ? (
-          <div>
-            <div className="flex items-start justify-between gap-3">
-              <div className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.24em] ${dark ? "border-[#3a2e26] bg-[#231d18] text-[#a07860]" : "border-[#e6d8ca] bg-[#fcf8f3] text-[#8a7667]"}`}>
-                <Sparkles className="h-3.5 w-3.5" />
-                {t("generatedConcept.badge")}
-              </div>
-
-              <button
-                type="button"
-                onClick={handleRemoveGeneratedImage}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${dark ? "border-[#3a2e26] bg-[#231d18] text-white/60 hover:bg-[#2d2420] hover:text-white/80" : "border-[#e1d2c4] bg-white text-[#181512] hover:bg-[#f8f4ef]"}`}
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-                {t("generatedConcept.remove")}
-              </button>
-            </div>
-
-            <p className={`mt-3 text-xs leading-6 ${dark ? "text-white/45" : "text-[#5f5348]"}`}>
-              {t("generatedConcept.description")}
-            </p>
-
-            <div className={`mt-4 overflow-hidden rounded-[1.2rem] border ${dark ? "border-[#2d2420] bg-[#1c1713]" : "border-[#e5d8cb] bg-paper-surface"}`}>
-              <div className="relative mx-auto aspect-[4/5] w-full max-w-sm lg:mx-0">
-                <Image
-                  src={generatedImage}
-                  alt={t("generatedConcept.imageAlt")}
-                  fill
-                  unoptimized
-                  sizes="(max-width: 1024px) 100vw, 320px"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-
-            <input type="hidden" name="generatedImage" value={generatedImage} />
-          </div>
-        ) : null}
-
-        <div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label htmlFor="commande-name" className={labelClassName}>
-                {t("fields.name")}
-              </label>
+            <button
+              type="button"
+              onClick={startAgain}
+              className={cn(ghostButton, "mt-8 border px-5 py-2.5", tone.soft)}
+            >
+              {t("actions.another")}
+            </button>
+          </motion.div>
+        ) : (
+          <form onSubmit={handleSubmit} noValidate>
+            {/* Honeypot, hidden from people and assistive technology */}
+            <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
               <input
-                id="commande-name"
-                name="name"
-                defaultValue={defaultName}
-                placeholder={t("fields.name")}
-                aria-label={t("fields.name")}
-                required
-                className={inputClassName}
+                ref={honeypotRef}
+                type="text"
+                name="website_url"
+                tabIndex={-1}
+                autoComplete="off"
               />
             </div>
 
-            <div>
-              <label htmlFor="commande-email" className={labelClassName}>
-                {t("fields.email")}
-              </label>
-              <input
-                id="commande-email"
-                name="email"
-                type="email"
-                defaultValue={defaultEmail}
-                placeholder={t("fields.email")}
-                aria-label={t("fields.email")}
-                required
-                className={inputClassName}
-              />
-            </div>
-          </div>
-
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <div>
-              <label htmlFor="commande-project-type" className={labelClassName}>
-                {t("fields.projectType")}
-              </label>
-              <input
-                id="commande-project-type"
-                name="projectType"
-                placeholder={t("fields.projectType")}
-                aria-label={t("fields.projectType")}
-                className={inputClassName}
-              />
-            </div>
-
-            <div>
-              <label htmlFor="commande-dimensions" className={labelClassName}>
-                {t("fields.dimensions")}
-              </label>
-              <input
-                id="commande-dimensions"
-                name="dimensions"
-                placeholder={t("fields.dimensions")}
-                aria-label={t("fields.dimensions")}
-                className={inputClassName}
-              />
-            </div>
-          </div>
-
-          <div className="mt-4">
-            <label htmlFor="commande-budget" className={labelClassName}>
-              {t("fields.budget")}
-            </label>
-            <input
-              id="commande-budget"
-              name="budget"
-              placeholder={t("fields.budget")}
-              aria-label={t("fields.budget")}
-              className={inputClassName}
-            />
-          </div>
-
-          {defaultPrompt ? (
-            <div className={`mt-4 rounded-[1rem] border p-3 ${dark ? "border-[#3a2e26] bg-[#1c1713]" : "border-[#e6d8ca] bg-[#fcf8f3]"}`}>
-              <p className={`text-[10px] font-medium uppercase tracking-[0.22em] ${dark ? "text-[#c07040]" : "text-[#b98f63]"}`}>
-                {t("generatedConcept.promptTitle")}
-              </p>
-              <p className={`mt-1.5 max-h-20 overflow-y-auto text-xs leading-5 ${dark ? "text-white/50" : "text-[#7c6d5f]"}`}>
-                {defaultPrompt}
-              </p>
-            </div>
-          ) : null}
-
-          <div className="mt-4">
-            <label htmlFor="commande-message" className={labelClassName}>
-              {t("fields.message")}
-            </label>
-            <textarea
-              id="commande-message"
-              name="message"
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder={t("fields.message")}
-              aria-label={t("fields.message")}
-              rows={4}
-              required
-              className={`${inputClassName} min-h-[110px] resize-y leading-6`}
-            />
-          </div>
-
-          <div className="mt-4">
-            <label htmlFor="commande-image" className={labelClassName}>
-              {t("fields.referenceImage")}
-            </label>
-
-            <input
-              id="commande-image"
-              ref={fileInputRef}
-              name="image"
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              onChange={handleImageChange}
-              className={`block w-full rounded-[1rem] border px-4 py-2.5 text-sm transition ${dark ? "border-[#2d2420] bg-[#1c1713] text-white/50 file:mr-4 file:rounded-full file:border-0 file:bg-[linear-gradient(135deg,#e07030,#c85100)] file:px-4 file:py-2 file:text-sm file:font-medium file:text-white" : "border-[#e4d6c8] bg-paper-surface text-[#5f5348] file:mr-4 file:rounded-full file:border-0 file:bg-[#181512] file:px-4 file:py-2 file:text-sm file:font-medium file:text-white"}`}
-            />
-
-            <p className={`mt-2 text-xs ${dark ? "text-white/30" : "text-[#8a7667]"}`}>{t("fields.imageHint")}</p>
-
-            {imagePreview ? (
-              <div className="relative mt-3 overflow-hidden rounded-[1.25rem] border border-[#e5d8cb] bg-paper-surface">
-                <div className="relative h-56 w-full">
-                  <Image
-                    src={imagePreview}
-                    alt={t("fields.imagePreviewAlt")}
-                    fill
-                    unoptimized
-                    sizes="100vw"
-                    className="object-cover"
+            <div className="flex items-center gap-2" aria-hidden="true">
+              {STEPS.map((key, index) => (
+                <div
+                  key={key}
+                  className={cn("h-0.5 flex-1 overflow-hidden rounded-full", tone.track)}
+                >
+                  <motion.div
+                    className="h-full origin-left bg-brand-gold-soft"
+                    initial={false}
+                    animate={{ scaleX: index <= step ? 1 : 0 }}
+                    transition={{ duration: 0.6, ease: EASE }}
                   />
                 </div>
+              ))}
+            </div>
+            <p className={cn("mt-4 text-sm", tone.muted)}>
+              {t("progress", { current: step + 1, total: STEPS.length })}
+            </p>
 
+            <AnimatePresence mode="wait" initial={false} custom={direction}>
+              <motion.div
+                key={STEPS[step]}
+                custom={direction}
+                variants={{
+                  enter: (dir: number) => ({ opacity: 0, x: dir * 36 }),
+                  center: { opacity: 1, x: 0 },
+                  exit: (dir: number) => ({ opacity: 0, x: dir * -36 }),
+                }}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.35, ease: EASE }}
+                onAnimationStart={(definition) => {
+                  if (definition === "center") handlePanelEntered();
+                }}
+                className="mt-6"
+              >
+                <h3
+                  ref={headingRef}
+                  tabIndex={-1}
+                  className={cn(
+                    "text-2xl font-semibold tracking-[-0.03em] outline-none md:text-3xl",
+                    tone.title,
+                  )}
+                >
+                  {t(`steps.${STEPS[step]}.title`)}
+                </h3>
+                <p className={cn("mt-2 text-base leading-7", tone.muted)}>
+                  {t(`steps.${STEPS[step]}.hint`)}
+                </p>
+
+                {STEPS[step] === "idea" ? (
+                  <div className="mt-8 space-y-8">
+                    {reference ? (
+                      <p className={cn("text-sm", tone.muted)}>
+                        {t("reference")}{" "}
+                        <span className={cn("font-medium", tone.title)}>{reference}</span>
+                      </p>
+                    ) : null}
+
+                    {generatedImage ? (
+                      <div className="flex items-start gap-4">
+                        <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-xl">
+                          <Image
+                            src={generatedImage}
+                            alt={t("generatedConcept.imageAlt")}
+                            fill
+                            unoptimized
+                            sizes="96px"
+                            className="object-cover"
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          <p className={cn("text-sm font-medium", tone.title)}>
+                            {t("generatedConcept.badge")}
+                          </p>
+                          {defaultPrompt ? (
+                            <p className={cn("mt-1 line-clamp-3 text-sm leading-6", tone.muted)}>
+                              {defaultPrompt}
+                            </p>
+                          ) : null}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              clearStoredConcept();
+                              setConceptRemoved(true);
+                            }}
+                            className={cn(ghostButton, "mt-2 underline underline-offset-4")}
+                          >
+                            {t("generatedConcept.remove")}
+                          </button>
+                        </div>
+                      </div>
+                    ) : null}
+
+                    <fieldset>
+                      <legend className={cn("text-sm font-medium", tone.label)}>
+                        {t("fields.projectType")}{" "}
+                        <span className={cn("font-normal", tone.muted)}>
+                          ({t("optional")})
+                        </span>
+                      </legend>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {PROJECT_TYPES.map((type) => (
+                          <label key={type} className="cursor-pointer">
+                            <input
+                              type="radio"
+                              name="projectType"
+                              value={type}
+                              checked={projectType === type}
+                              onChange={() => setProjectType(type)}
+                              className="peer sr-only"
+                            />
+                            <span
+                              className={cn(
+                                "block rounded-full border px-4 py-2.5 text-sm transition duration-300 peer-checked:border-brand-gold peer-checked:bg-brand-gold peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand-gold-soft peer-focus-visible:ring-offset-2",
+                                tone.chip,
+                              )}
+                            >
+                              {t(`projectTypes.${type}`)}
+                            </span>
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
+
+                    {renderField("message", {
+                      required: true,
+                      multiline: true,
+                      maxLength: 5000,
+                    })}
+
+                    <div>
+                      <p id={`${baseId}-image-label`} className={cn("text-sm font-medium", tone.label)}>
+                        {t("fields.referenceImage")}{" "}
+                        <span className={cn("font-normal", tone.muted)}>
+                          ({t("optional")})
+                        </span>
+                      </p>
+                      <input
+                        ref={fileInputRef}
+                        type="file"
+                        hidden
+                        accept="image/png,image/jpeg,image/webp"
+                        onChange={handleImageChange}
+                      />
+                      {image ? (
+                        <div className="mt-3 flex items-center gap-4">
+                          <div className="relative h-20 w-20 overflow-hidden rounded-xl">
+                            <Image
+                              src={image.url}
+                              alt={t("fields.imagePreviewAlt")}
+                              fill
+                              unoptimized
+                              sizes="80px"
+                              className="object-cover"
+                            />
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setImage(null)}
+                            className={cn(ghostButton, "border px-4 py-2", tone.soft)}
+                          >
+                            <Trash2 className="h-4 w-4" aria-hidden="true" />
+                            {t("actions.remove")}
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => fileInputRef.current?.click()}
+                          disabled={processingImage}
+                          aria-describedby={`${baseId}-image-hint`}
+                          className={cn(
+                            ghostButton,
+                            "mt-3 w-full justify-center border border-dashed px-5 py-4",
+                            tone.soft,
+                          )}
+                        >
+                          {processingImage ? (
+                            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                          ) : (
+                            <ImagePlus className="h-4 w-4" aria-hidden="true" />
+                          )}
+                          {processingImage ? t("fields.imageProcessing") : t("actions.addImage")}
+                        </button>
+                      )}
+                      <p id={`${baseId}-image-hint`} className={cn("mt-2 text-sm", tone.muted)}>
+                        {t("fields.imageHint")}
+                      </p>
+                      {imageError ? (
+                        <p role="alert" className={cn("mt-2 text-sm", tone.error)}>
+                          {imageError}
+                        </p>
+                      ) : null}
+                    </div>
+                  </div>
+                ) : null}
+
+                {STEPS[step] === "details" ? (
+                  <div className="mt-8 grid gap-8 sm:grid-cols-2">
+                    {renderField("dimensions")}
+                    {renderField("budget")}
+                    {renderField("deadline")}
+                    {renderField("location")}
+                  </div>
+                ) : null}
+
+                {STEPS[step] === "contact" ? (
+                  <div className="mt-8 space-y-8">
+                    {renderField("name", {
+                      required: true,
+                      autoComplete: "name",
+                      maxLength: 120,
+                    })}
+                    <div className="grid gap-8 sm:grid-cols-2">
+                      {renderField("email", {
+                        required: true,
+                        type: "email",
+                        autoComplete: "email",
+                        maxLength: 254,
+                      })}
+                      {renderField("phone", { type: "tel", autoComplete: "tel" })}
+                    </div>
+                    <p className={cn("text-sm leading-6", tone.muted)}>
+                      {t.rich("privacy", {
+                        link: (chunks) => (
+                          <Link
+                            href="/politique-de-confidentialite"
+                            target="_blank"
+                            className="underline underline-offset-4"
+                          >
+                            {chunks}
+                          </Link>
+                        ),
+                      })}
+                    </p>
+                  </div>
+                ) : null}
+              </motion.div>
+            </AnimatePresence>
+
+            {formError ? (
+              <p
+                role="alert"
+                className={cn("mt-8 flex items-start gap-2 text-sm leading-6", tone.error)}
+              >
+                <AlertCircle className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
+                {formError}
+              </p>
+            ) : null}
+
+            <div className="mt-10 flex items-center justify-between gap-4">
+              {step > 0 ? (
                 <button
                   type="button"
-                  onClick={handleRemoveImage}
-                  className="absolute right-3 top-3 inline-flex items-center gap-2 rounded-full bg-black/70 px-3 py-1.5 text-xs text-white backdrop-blur-md transition hover:bg-black/80"
+                  onClick={() => goTo(step - 1)}
+                  disabled={loading}
+                  className={cn(ghostButton, "py-3 pr-3")}
                 >
-                  <Trash2 className="h-3.5 w-3.5" />
-                  {t("actions.remove")}
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  {t("actions.back")}
                 </button>
-              </div>
-            ) : null}
-          </div>
-        </div>
-      </div>
+              ) : (
+                <span />
+              )}
 
-      {errorMessage ? (
-        <div className={`mt-5 flex items-start gap-3 rounded-[1rem] border px-4 py-3 text-sm ${dark ? "border-red-900/40 bg-red-950/50 text-red-400" : "border-red-200 bg-red-50 text-red-700"}`}>
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
-          <span>{errorMessage}</span>
-        </div>
-      ) : null}
-
-      <div className="mt-6">
-        <button
-          type="submit"
-          disabled={loading}
-          className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition duration-300 disabled:cursor-not-allowed disabled:opacity-50 ${dark ? "btn-gold-shimmer hover:-translate-y-0.5" : "bg-[#181512] text-white hover:bg-[#2a241f]"}`}
-        >
-          {loading ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" />
-              {t("actions.sending")}
-            </>
-          ) : (
-            t("actions.submit")
-          )}
-        </button>
+              <button
+                type="submit"
+                disabled={loading || processingImage}
+                className={cn(
+                  "btn-gold-shimmer group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60",
+                  tone.ring,
+                )}
+              >
+                {loading ? (
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                ) : null}
+                {loading
+                  ? t("actions.sending")
+                  : t(isLastStep ? "actions.submit" : "actions.next")}
+                {!loading && !isLastStep ? (
+                  <ArrowRight
+                    className="h-4 w-4 transition duration-300 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                ) : null}
+              </button>
+            </div>
+          </form>
+        )}
       </div>
-    </form>
+    </MotionConfig>
   );
 }
