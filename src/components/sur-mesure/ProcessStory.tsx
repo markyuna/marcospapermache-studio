@@ -12,10 +12,14 @@ export type ProcessStep = {
   imageAlt: string;
 };
 
+// One real piece followed from sketch to wall. Same order as the
+// `CustomCreationPage.steps` messages.
 const IMAGES = [
-  "/process/inspiration.webp",
-  "/process/sculpting.webp",
-  "/process/finishing.webp",
+  { src: "/process/cat-sketch.webp", position: "object-top" },
+  { src: "/process/cat-structure.webp", position: "object-top" },
+  { src: "/process/cat-relief.webp", position: "object-top" },
+  { src: "/process/cat-colour.webp", position: "object-center" },
+  { src: "/process/cat-framed.webp", position: "object-top" },
 ];
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -51,11 +55,11 @@ export default function ProcessStory({ steps }: { steps: ProcessStep[] }) {
                 transition={{ duration: 1, ease: EASE }}
               >
                 <Image
-                  src={IMAGES[index]}
+                  src={IMAGES[index].src}
                   alt={step.imageAlt}
                   fill
                   sizes="(min-width: 1024px) 50vw, 1px"
-                  className="object-cover"
+                  className={cn("object-cover", IMAGES[index].position)}
                 />
               </motion.div>
             ))}
@@ -84,7 +88,7 @@ export default function ProcessStory({ steps }: { steps: ProcessStep[] }) {
               >
                 {/* No clip-path reveal here: a fully clipped element never
                     counts as "in view", so it would stay hidden. */}
-                <div className="relative mb-8 aspect-[4/3] overflow-hidden rounded-3xl bg-espresso lg:hidden">
+                <div className="relative mb-8 aspect-[3/4] overflow-hidden rounded-3xl bg-espresso lg:hidden">
                   <motion.div
                     className="absolute inset-0"
                     initial={{ opacity: 0, scale: 1.15 }}
@@ -93,11 +97,11 @@ export default function ProcessStory({ steps }: { steps: ProcessStep[] }) {
                     transition={{ duration: 1.1, ease: EASE }}
                   >
                     <Image
-                      src={IMAGES[index]}
+                      src={IMAGES[index].src}
                       alt={step.imageAlt}
                       fill
                       sizes="(min-width: 1024px) 1px, 100vw"
-                      className="object-cover"
+                      className={cn("object-cover", IMAGES[index].position)}
                     />
                   </motion.div>
                 </div>

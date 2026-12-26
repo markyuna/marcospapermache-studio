@@ -43,7 +43,7 @@ export default function HeroBackdrop({ videoTitle }: { videoTitle: string }) {
         style={reduceMotion ? undefined : { scale, y }}
       >
         <Image
-          src="/process/textures.webp"
+          src="/process/cat-ribbon.webp"
           alt=""
           fill
           loading="eager"
