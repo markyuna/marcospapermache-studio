@@ -6,10 +6,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import CommandeForm from "@/components/forms/CommandeForm";
 import { Container } from "@/components/layout/container";
 import JsonLd from "@/components/seo/JsonLd";
-import { getAuthenticatedUser } from "@/lib/admin-auth";
+import { getCommandeDefaults } from "@/lib/commande-defaults";
 import { routing } from "@/i18n/routing";
 import { createMetadata, getAbsoluteUrl, siteConfig } from "@/lib/seo";
-import { supabaseAdmin } from "@/lib/supabase";
 
 type CommandePageProps = {
   params: Promise<{
@@ -58,25 +57,12 @@ export default async function CommandePage({
     namespace: "CommandePage",
   });
 
-  const user = await getAuthenticatedUser();
+  const tService = await getTranslations({
+    locale,
+    namespace: "CustomCreationPage.seo",
+  });
 
-  let defaultName = "";
-  let defaultEmail = user?.email ?? "";
-
-  if (user) {
-    const { data: previousCommande } = await supabaseAdmin
-      .from("commandes")
-      .select("name, email")
-      .eq("supabase_user_id", user.id)
-      .order("created_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-
-    if (previousCommande) {
-      defaultName = previousCommande.name ?? "";
-      defaultEmail = previousCommande.email ?? defaultEmail;
-    }
-  }
+  const defaults = await getCommandeDefaults();
 
   const pageUrl = `${siteConfig.domain}/${locale}/commande`;
 
@@ -101,10 +87,9 @@ export default async function CommandePage({
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${pageUrl}#custom-sculpture-service`,
-    name: "Création de sculpture personnalisée en papier mâché",
-    description:
-      "Service de création sur mesure pour commander une sculpture artisanale en papier mâché, une œuvre murale, un objet sculptural ou une pièce lumineuse personnalisée.",
-    serviceType: "Création artistique sur mesure",
+    name: tService("serviceName"),
+    description: tService("serviceDescription"),
+    serviceType: tService("serviceType"),
     provider: {
       "@type": "Person",
       "@id": `${siteConfig.domain}/${locale}#artist`,
@@ -180,12 +165,11 @@ export default async function CommandePage({
             </div>
           </div>
 
-          <div className="mx-auto mt-8 max-w-5xl">
+          <div className="mx-auto mt-8 max-w-4xl">
             <CommandeForm
               defaultPrompt={prompt}
               sourceAiImageId={sourceAiImageId}
-              defaultName={defaultName}
-              defaultEmail={defaultEmail}
+              {...defaults}
             />
           </div>
         </Container>
