@@ -936,10 +936,33 @@
   },
   "Legal": {
     "footerLinks": {
+      "politiqueRetour": "Devoluciones y reparaciones",
       "mentionsLegales": "Aviso legal",
       "confidentialite": "Política de privacidad"
     },
     "lastUpdated": "Última actualización: {date}",
+    "politiqueRetour": {
+      "metadata": {
+        "title": "Política de devoluciones y reparaciones",
+        "description": "Esculturas hechas a medida: sin devoluciones, reparaciones según el caso."
+      },
+      "title": "Política de devoluciones y reparaciones",
+      "sections": [
+        {
+          "heading": "Sin devoluciones ni cambios",
+          "text": "Todas las esculturas se realizan a medida, según los deseos de cada cliente. Por eso no se admiten devoluciones ni cambios. Según el artículo L221-28, 3° del Código de Consumo francés, el derecho de desistimiento no se aplica a los bienes confeccionados según las especificaciones del consumidor o claramente personalizados."
+        },
+        {
+          "heading": "Reparaciones",
+          "text": "Si tu escultura se daña, puede que sea posible repararla según la situación. Envíanos una descripción del problema y fotos: estudiamos cada solicitud y, si la reparación es posible, te indicamos las condiciones, los plazos y los posibles gastos antes de intervenir."
+        },
+        {
+          "heading": "Escultura que llega dañada o defectuosa",
+          "text": "Si la escultura llega dañada, contáctanos lo antes posible con fotos de la pieza y del embalaje. La ausencia de devoluciones no limita tus derechos en virtud de la garantía legal de conformidad (artículos L217-3 y siguientes del Código de Consumo francés) y de la garantía por vicios ocultos (artículos 1641 y siguientes del Código Civil francés)."
+        }
+      ],
+      "contact": "Contactar"
+    },
     "mentionsLegales": {
       "metadata": {
         "title": "Aviso legal",

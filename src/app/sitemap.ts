@@ -21,6 +21,7 @@ const staticRoutes: RouteConfig[] = [
   { path: "/quiz",                 changeFrequency: "monthly", priority: 0.5  },
   { path: "/expositions",         changeFrequency: "monthly", priority: 0.4  },
   { path: "/mentions-legales",              changeFrequency: "yearly",  priority: 0.2  },
+  { path: "/politique-de-retour",           changeFrequency: "yearly",  priority: 0.2  },
   { path: "/politique-de-confidentialite",  changeFrequency: "yearly",  priority: 0.2  },
 ];
 
