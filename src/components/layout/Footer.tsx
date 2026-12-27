@@ -262,6 +262,15 @@ export default function Footer() {
                 ·
               </span>
               <Link
+                href="/politique-de-retour"
+                className="underline-offset-2 transition hover:text-neutral-700 hover:underline"
+              >
+                {tLegal("footerLinks.politiqueRetour")}
+              </Link>
+              <span aria-hidden="true" className="text-neutral-400">
+                ·
+              </span>
+              <Link
                 href="/politique-de-confidentialite"
                 className="underline-offset-2 transition hover:text-neutral-700 hover:underline"
               >

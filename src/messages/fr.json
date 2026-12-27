@@ -945,10 +945,33 @@
   },
   "Legal": {
     "footerLinks": {
+      "politiqueRetour": "Retours et réparations",
       "mentionsLegales": "Mentions légales",
       "confidentialite": "Politique de confidentialité"
     },
     "lastUpdated": "Dernière mise à jour : {date}",
+    "politiqueRetour": {
+      "metadata": {
+        "title": "Politique de retour et de réparation",
+        "description": "Sculptures réalisées sur mesure : pas de retour, réparations étudiées au cas par cas."
+      },
+      "title": "Politique de retour et de réparation",
+      "sections": [
+        {
+          "heading": "Pas de retour ni d’échange",
+          "text": "Toutes les sculptures sont réalisées sur mesure, selon les souhaits de chaque client. Elles ne sont donc ni reprises ni échangées. Conformément à l’article L221-28, 3° du Code de la consommation, le droit de rétractation ne s’applique pas aux biens confectionnés selon les spécifications du consommateur ou nettement personnalisés."
+        },
+        {
+          "heading": "Réparations",
+          "text": "Si votre sculpture est abîmée, une réparation peut être possible selon la situation. Envoyez-nous une description du problème et des photos : nous étudions chaque demande et, si une réparation est possible, nous vous indiquons les conditions, les délais et les éventuels frais avant toute intervention."
+        },
+        {
+          "heading": "Sculpture arrivée endommagée ou défectueuse",
+          "text": "Si la sculpture arrive endommagée, contactez-nous dès que possible avec des photos de la pièce et de l’emballage. L’absence de droit de retour ne limite pas vos droits au titre de la garantie légale de conformité (articles L217-3 et suivants du Code de la consommation) et de la garantie des vices cachés (articles 1641 et suivants du Code civil)."
+        }
+      ],
+      "contact": "Nous contacter"
+    },
     "mentionsLegales": {
       "metadata": {
         "title": "Mentions légales",

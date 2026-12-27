@@ -945,10 +945,33 @@
   },
   "Legal": {
     "footerLinks": {
+      "politiqueRetour": "Returns and repairs",
       "mentionsLegales": "Legal notice",
       "confidentialite": "Privacy policy"
     },
     "lastUpdated": "Last updated: {date}",
+    "politiqueRetour": {
+      "metadata": {
+        "title": "Returns and repairs policy",
+        "description": "Made-to-order sculptures: no returns, repairs considered case by case."
+      },
+      "title": "Returns and repairs policy",
+      "sections": [
+        {
+          "heading": "No returns or exchanges",
+          "text": "Every sculpture is made to order, according to each client’s wishes. Sculptures therefore cannot be returned or exchanged. Under article L221-28, 3° of the French Consumer Code, the right of withdrawal does not apply to goods made to the consumer’s specifications or clearly personalised."
+        },
+        {
+          "heading": "Repairs",
+          "text": "If your sculpture is damaged, a repair may be possible depending on the situation. Send us a description of the problem and some photos: we review each request and, if a repair is possible, we tell you the terms, timing and any cost before doing any work."
+        },
+        {
+          "heading": "Sculpture arriving damaged or defective",
+          "text": "If your sculpture arrives damaged, contact us as soon as possible with photos of the piece and its packaging. The absence of a right of return does not limit your rights under the legal guarantee of conformity (articles L217-3 et seq. of the French Consumer Code) and the guarantee against hidden defects (articles 1641 et seq. of the French Civil Code)."
+        }
+      ],
+      "contact": "Contact us"
+    },
     "mentionsLegales": {
       "metadata": {
         "title": "Legal notice",
