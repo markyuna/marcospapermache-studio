@@ -1369,5 +1369,78 @@
       "deleteConfirm": "Yes, delete",
       "cancel": "Cancel"
     }
+  },
+  "Assistant": {
+    "name": "The studio helper",
+    "subtitle": "Automated assistant · prepared answers",
+    "open": "Open the studio helper",
+    "close": "Close the studio helper",
+    "dismiss": "Stop showing these messages",
+    "conversation": "Conversation",
+    "loading": "One moment…",
+    "unavailable": "I can’t look up the sculptures right now. You can try again a little later or write to Marcos directly.",
+    "pieceNotFound": "I can’t find this sculpture. You can see the others in the gallery.",
+    "noSuggestions": "I don’t have a piece like that to show you right now, but Marcos can design one for you.",
+    "teasers": {
+      "welcome": "Hello! Curious how these sculptures come to life?",
+      "gallery": "Looking for a lamp, a gift or a wall piece? I can point you to one.",
+      "piece": "Curious how this piece was made?",
+      "customPage": "Got an idea? I can explain how a custom piece comes together.",
+      "about": "I can tell you how Marcos works with papier-mâché."
+    },
+    "choices": {
+      "making": "How was it made?",
+      "technique": "Marcos’s technique",
+      "availability": "Is it available?",
+      "similar": "See similar pieces",
+      "lamps": "A lamp",
+      "walls": "A wall piece",
+      "gift": "A gift",
+      "custom": "A custom piece",
+      "contact": "Ask Marcos a question",
+      "looking": "I’m looking for something else"
+    },
+    "messages": {
+      "welcome": "Hello and welcome! Every sculpture here is a one-of-a-kind papier-mâché piece, shaped by hand by Marcos in Paris from recycled materials.\n\nI’ll keep you company during your visit. What brings you here?",
+      "gallery": "This is the gallery. Open a sculpture and I’ll tell you what it’s made of and how it came about.\n\nAre you looking for something in particular?",
+      "piece": "You’re looking at “{title}”.",
+      "pieceMaterials": "Materials: {materials}.",
+      "pieceQuestion": "What would you like to know?",
+      "makingNoStory": "“{title}” doesn’t have its own studio story yet, but here is how Marcos makes his sculptures.",
+      "technique": "It all starts with a cardboard structure. Marcos then prepares his papier-mâché pulp from egg cartons, white carpenter’s glue and liquid glycerine, which keeps it flexible.\n\nThe piece is modelled by hand. Once dry, it gets a coat of liquid gesso and is sanded before painting.",
+      "availableAt": "Yes, “{title}” is available for €{price}.",
+      "available": "Yes, “{title}” is available.",
+      "sold": "“{title}” has already found its home. Marcos can create a piece in the same spirit for you.",
+      "unknown": "I don’t have that information for “{title}”. The easiest way is to ask Marcos.",
+      "similar": "Here are pieces from the same family:",
+      "lamps": "Here are lamps and lights from the studio:",
+      "walls": "Here are pieces to hang on the wall:",
+      "gift": "Here are pieces available right now, starting with the most affordable:",
+      "custom": "You share an idea, a place or an image. Marcos turns it into a sketch, builds the structure, sculpts the papier-mâché, then works out the colours with you.\n\nYou can describe your project, or sketch your idea with AI first.",
+      "customPage": "This is where a custom piece begins. A few words about your idea or your space are enough, and Marcos replies personally, with no commitment.",
+      "create": "Here you describe an idea and the AI suggests an image. It’s a starting point: the sculpture itself is always made by hand by Marcos.",
+      "quiz": "This quiz helps you find the style of sculpture that suits you. I’m here if you have a question.",
+      "about": "This page introduces Marcos and his approach. Would you like to know how he works with the material?",
+      "exhibitions": "You’re on the exhibitions page. I can also show you some pieces or tell you about the technique.",
+      "order": "You’re on the order form. Describe your idea as simply as you like: Marcos reads every request and replies.",
+      "contactPage": "You can write to Marcos here. Meanwhile, I can tell you about his technique or show you some pieces.",
+      "contact": "Marcos replies personally. You can write to him from the contact page.",
+      "looking": "Tell me what you have in mind. If you’re not sure, the quiz can also give you a lead."
+    },
+    "status": {
+      "availableAt": "Available · €{price}",
+      "available": "Available",
+      "sold": "Sold",
+      "unknown": "See the piece"
+    },
+    "links": {
+      "gallery": "See the gallery",
+      "custom": "Describe my project",
+      "create": "Sketch with AI",
+      "quiz": "Take the quiz",
+      "contact": "Write to Marcos",
+      "video": "Watch the video",
+      "etsy": "See on Etsy"
+    }
   }
 }

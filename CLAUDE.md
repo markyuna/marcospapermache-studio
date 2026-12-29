@@ -46,6 +46,7 @@ Public:
 - `POST /api/generate-image` — OpenAI image generation (DALL-E 3)
 - `GET /api/health` — health check
 - `POST /api/analytics/collect` — first-party analytics beacon (page views, engagement, events)
+- `GET /api/assistant/artworks?locale=` — localized sculpture facts for the site assistant
 
 Admin (all require `requireAdmin()` from `src/lib/admin-auth.ts`):
 - `/api/admin/artworks` — artwork CRUD
@@ -89,6 +90,14 @@ On a sculpture page, visitors place the piece on a photo of their own room (`src
 
 - Needs a transparent cut-out per artwork (`artworks.cutout_url`, columns added by `supabase/room_preview.sql`), uploaded from the admin artwork page. The API trims empty margins, so the image is the sculpture's bounding box. No cut-out → no button.
 - "Taille réelle": the visitor marks an object of known length; the real height comes from the free-text `dimensions` field, disambiguated by the cut-out's aspect ratio (`src/lib/room-preview/dimensions.ts`).
+
+### Site assistant ("L'aide de l'atelier")
+
+Scripted guide mounted in the locale layout (`src/components/assistant/`): no AI, no free text.
+
+- `src/lib/assistant/flow.ts` maps pages to messages and messages to the choices offered next; texts are under `Assistant` in `src/messages`.
+- `src/lib/assistant/store.ts` keeps the conversation in sessionStorage; closing a teaser mutes it for the visit.
+- Sculpture facts (materials, `story_content`, availability) come from the `artworks` table; without a story it tells the shared technique. All pieces: cardboard structure, pulp of egg cartons + white glue + glycerine, liquid gesso, sanding, paint. Never clay.
 
 ### i18n
 

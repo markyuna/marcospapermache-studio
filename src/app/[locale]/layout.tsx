@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 
 import AccountSessionGuard from "@/components/account/AccountSessionGuard";
 import AnalyticsTracker from "@/components/analytics/AnalyticsTracker";
+import AssistantWidget from "@/components/assistant/AssistantWidget";
 import Footer from "@/components/layout/Footer";
 import HtmlLangSync from "@/components/layout/HtmlLangSync";
 import Navbar from "@/components/layout/Navbar";
@@ -154,6 +155,8 @@ export default async function LocaleLayout({ children, params }: Props) {
         <main className="flex-1">{children}</main>
         <Footer />
       </div>
+
+      <AssistantWidget />
     </NextIntlClientProvider>
   );
 }

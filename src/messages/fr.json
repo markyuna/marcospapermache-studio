@@ -1369,5 +1369,78 @@
       "deleteConfirm": "Oui, supprimer",
       "cancel": "Annuler"
     }
+  },
+  "Assistant": {
+    "name": "L’aide de l’atelier",
+    "subtitle": "Assistant automatique · réponses préparées",
+    "open": "Ouvrir l’aide de l’atelier",
+    "close": "Fermer l’aide de l’atelier",
+    "dismiss": "Ne plus afficher ces messages",
+    "conversation": "Conversation",
+    "loading": "Un instant…",
+    "unavailable": "Je n’arrive pas à consulter les sculptures pour le moment. Vous pouvez réessayer un peu plus tard ou écrire directement à Marcos.",
+    "pieceNotFound": "Je ne retrouve pas cette sculpture. Vous pouvez voir les autres dans la galerie.",
+    "noSuggestions": "Je n’ai pas de pièce à vous proposer dans ce registre pour l’instant, mais Marcos peut en imaginer une pour vous.",
+    "teasers": {
+      "welcome": "Bonjour ! Envie de découvrir comment naissent ces sculptures ?",
+      "gallery": "Vous cherchez une lampe, un cadeau, une pièce murale ? Je peux vous guider.",
+      "piece": "Envie de savoir comment cette pièce a été fabriquée ?",
+      "customPage": "Une idée en tête ? Je vous explique comment se passe une création sur mesure.",
+      "about": "Je peux vous raconter comment Marcos travaille le papier mâché."
+    },
+    "choices": {
+      "making": "Comment a-t-elle été faite ?",
+      "technique": "La technique de Marcos",
+      "availability": "Est-elle disponible ?",
+      "similar": "Voir des pièces proches",
+      "lamps": "Une lampe",
+      "walls": "Une pièce murale",
+      "gift": "Un cadeau",
+      "custom": "Une pièce sur mesure",
+      "contact": "Poser une question à Marcos",
+      "looking": "Je cherche autre chose"
+    },
+    "messages": {
+      "welcome": "Bonjour et bienvenue ! Ici, chaque sculpture est une pièce unique en papier mâché, façonnée à la main par Marcos à Paris, à partir de matériaux recyclés.\n\nJe vous accompagne pendant votre visite. Qu’est-ce qui vous amène ?",
+      "gallery": "Voici la galerie. Ouvrez une sculpture et je vous dirai de quoi elle est faite et comment elle est née.\n\nVous cherchez quelque chose de précis ?",
+      "piece": "Vous regardez « {title} ».",
+      "pieceMaterials": "Matériaux : {materials}.",
+      "pieceQuestion": "Que souhaitez-vous savoir ?",
+      "makingNoStory": "« {title} » n’a pas encore son propre récit d’atelier, mais voici comment Marcos fabrique ses sculptures.",
+      "technique": "Tout commence par une structure en carton. Marcos prépare ensuite sa pâte à papier mâché : du carton de boîtes à œufs, de la colle blanche de menuisier et de la glycérine liquide, qui la rend souple.\n\nLa pièce est modelée à la main. Une fois sèche, elle reçoit une couche de gesso liquide, puis elle est poncée avant la peinture.",
+      "availableAt": "Oui, « {title} » est disponible au prix de {price} €.",
+      "available": "Oui, « {title} » est disponible.",
+      "sold": "« {title} » a déjà trouvé sa place chez quelqu’un. Marcos peut créer pour vous une pièce dans le même esprit.",
+      "unknown": "Je n’ai pas l’information pour « {title} ». Le plus simple est de demander à Marcos.",
+      "similar": "Voici des pièces de la même famille :",
+      "lamps": "Voici des lampes et luminaires de l’atelier :",
+      "walls": "Voici des pièces à accrocher au mur :",
+      "gift": "Voici des pièces disponibles dès maintenant, en commençant par les plus accessibles :",
+      "custom": "Vous partagez une idée, un lieu ou une image. Marcos en tire un croquis, construit la structure, sculpte le papier mâché, puis cherche les couleurs avec vous.\n\nVous pouvez décrire votre projet, ou esquisser d’abord votre idée avec l’IA.",
+      "customPage": "C’est ici que commence une création sur mesure. Quelques mots sur votre idée ou votre intérieur suffisent, et Marcos vous répond personnellement, sans engagement.",
+      "create": "Ici, vous décrivez une idée et l’IA en propose une image. Elle sert de point de départ : la sculpture, elle, est toujours faite à la main par Marcos.",
+      "quiz": "Ce quiz vous aide à trouver l’univers de sculpture qui vous ressemble. Je reste là si vous avez une question.",
+      "about": "Vous découvrez ici Marcos et sa démarche. Voulez-vous savoir comment il travaille la matière ?",
+      "exhibitions": "Vous êtes sur la page des expositions. Je peux aussi vous montrer des pièces ou vous parler de la technique.",
+      "order": "Vous êtes sur le formulaire de commande. Décrivez votre idée le plus simplement possible : Marcos lit chaque demande et vous répond.",
+      "contactPage": "Vous pouvez écrire à Marcos ici. En attendant, je peux vous parler de sa technique ou vous montrer des pièces.",
+      "contact": "Marcos répond personnellement. Écrivez-lui depuis la page de contact.",
+      "looking": "Dites-moi ce qui vous ferait plaisir. Si vous hésitez, le quiz peut aussi vous donner une piste."
+    },
+    "status": {
+      "availableAt": "Disponible · {price} €",
+      "available": "Disponible",
+      "sold": "Vendue",
+      "unknown": "Voir la pièce"
+    },
+    "links": {
+      "gallery": "Voir la galerie",
+      "custom": "Décrire mon projet",
+      "create": "Esquisser avec l’IA",
+      "quiz": "Faire le quiz",
+      "contact": "Écrire à Marcos",
+      "video": "Voir la vidéo",
+      "etsy": "Voir sur Etsy"
+    }
   }
 }

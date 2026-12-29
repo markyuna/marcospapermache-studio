@@ -40,6 +40,9 @@ export const EVENT_CATALOG = {
   room_preview_photo: { label: "Voir chez moi : photo ajoutée", conversion: false },
   room_preview_real_size: { label: "Voir chez moi : taille réelle calibrée", conversion: false },
   room_preview_saved: { label: "Voir chez moi : image téléchargée / partagée", conversion: false },
+  assistant_opened: { label: "Assistant : ouvert", conversion: false },
+  assistant_choice: { label: "Assistant : question choisie", conversion: false },
+  assistant_dismissed: { label: "Assistant : message fermé", conversion: false },
 } as const satisfies Record<string, { label: string; conversion: boolean }>;
 
 export type KnownEventName = keyof typeof EVENT_CATALOG;
