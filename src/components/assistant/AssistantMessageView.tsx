@@ -42,7 +42,7 @@ function isSuggestion(node: AssistantNode): node is SuggestionNode {
 }
 
 const LINK_CLASS =
-  "inline-flex min-h-10 items-center rounded-full bg-espresso px-4 py-1.5 text-[13px] font-medium text-paper-glow transition-colors hover:bg-[#8b5a2b]";
+  "inline-flex min-h-9 items-center rounded-full bg-espresso px-3.5 py-1 text-[13px] font-medium text-paper-glow transition-colors hover:bg-[#8b5a2b]";
 
 function Paragraphs({ text }: { text: string }) {
   return text
@@ -59,7 +59,7 @@ export default function AssistantMessageView({ message, artworks, onNavigate }: 
   if (message.from === "user") {
     return (
       <div data-message="user" className="flex justify-end">
-        <p className="max-w-[85%] rounded-2xl rounded-br-md bg-paper-warm px-4 py-2.5 text-sm leading-6">
+        <p className="max-w-[85%] rounded-2xl rounded-br-md bg-paper-warm/90 px-3.5 py-2 text-[13px] leading-5">
           {t(`choices.${node as "making"}`)}
         </p>
       </div>
@@ -76,7 +76,7 @@ export default function AssistantMessageView({ message, artworks, onNavigate }: 
   let links = LINKS[node] ?? [];
 
   if (needsCatalog && artworks === "loading") {
-    body = <p className="text-neutral-500">{t("loading")}</p>;
+    body = <p className="text-neutral-700">{t("loading")}</p>;
     links = [];
   } else if (needsCatalog && artworks === "error") {
     body = <p>{t("unavailable")}</p>;
@@ -92,20 +92,20 @@ export default function AssistantMessageView({ message, artworks, onNavigate }: 
               <Link
                 href={`/sculptures/${artwork.slug}`}
                 onClick={onNavigate}
-                className="flex items-center gap-3 rounded-xl border border-black/[0.07] bg-paper-glow p-2 transition-colors hover:border-brand-gold"
+                className="flex items-center gap-3 rounded-xl border border-black/[0.07] bg-white/60 p-1.5 transition-colors hover:border-brand-gold"
               >
                 {artwork.imageUrl ? (
                   <Image
                     src={artwork.imageUrl}
                     alt=""
-                    width={56}
-                    height={56}
-                    className="h-14 w-14 shrink-0 rounded-lg object-cover"
+                    width={48}
+                    height={48}
+                    className="h-12 w-12 shrink-0 rounded-lg object-cover"
                   />
                 ) : null}
                 <span className="min-w-0">
                   <span className="block font-medium">{artwork.title}</span>
-                  <span className="block text-[13px] text-neutral-600">
+                  <span className="block text-xs text-neutral-700">
                     {artwork.status === "available" && artwork.price
                       ? t("status.availableAt", { price: artwork.price })
                       : t(`status.${artwork.status}`)}
@@ -182,7 +182,7 @@ export default function AssistantMessageView({ message, artworks, onNavigate }: 
 
   return (
     <div data-message="bot" className="flex justify-start">
-      <div className="w-fit max-w-[92%] space-y-2.5 break-words rounded-2xl rounded-bl-md border border-black/[0.05] bg-white px-4 py-3 text-sm leading-6">
+      <div className="w-fit max-w-[92%] space-y-2 break-words rounded-2xl rounded-bl-md bg-white/85 px-3.5 py-2.5 text-[13px] leading-5">
         {body}
         {otherPages.length > 0 ? (
           <div className="flex flex-wrap gap-2">

@@ -74,12 +74,21 @@ export default function AssistantWidget() {
   const launcherRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
+  // Set when the visitor opens or closes the panel, not on a page reload.
+  const moveFocusRef = useRef(false);
 
   const open = state?.open ?? false;
   const messages = state?.messages ?? [];
   const last = messages.at(-1);
   const lastId = last?.id;
   const artworks = useCatalog(open, locale);
+
+  // Keyboard focus goes into the panel, then back to the button.
+  useEffect(() => {
+    if (!moveFocusRef.current) return;
+    moveFocusRef.current = false;
+    (open ? closeRef : launcherRef).current?.focus({ preventScroll: true });
+  }, [open]);
 
   // Follow the visitor from page to page while the panel is open.
   useEffect(() => {
@@ -118,7 +127,7 @@ export default function AssistantWidget() {
     const newest = bubbles[bubbles.length - 1];
     const question = bubbles[bubbles.length - 2];
     const target = question?.dataset.message === "user" ? question : newest;
-    if (target) log.scrollTop = target.offsetTop - 16;
+    if (target) log.scrollTop = target.offsetTop - 12;
   }, [open, lastId]);
 
   if (!state) return null;
@@ -126,13 +135,13 @@ export default function AssistantWidget() {
   const handleOpen = (source: "button" | "teaser") => {
     track("assistant_opened", { source, page: page?.node ?? "other" });
     setVisibleTeaser(null);
+    moveFocusRef.current = true;
     openAssistant(page);
-    window.requestAnimationFrame(() => closeRef.current?.focus());
   };
 
   const handleClose = () => {
+    moveFocusRef.current = true;
     closeAssistant();
-    window.requestAnimationFrame(() => launcherRef.current?.focus());
   };
 
   const handleChoice = (choice: ChoiceNode, slug?: string) => {
@@ -162,7 +171,7 @@ export default function AssistantWidget() {
     return (
       <div className="pointer-events-none fixed bottom-4 right-4 z-40 flex max-w-[calc(100vw-2rem)] flex-col items-end gap-3 print:hidden sm:bottom-6 sm:right-6">
         {visibleTeaser && visibleTeaser === key && teaser ? (
-          <div className="rise-in pointer-events-auto flex max-w-[280px] items-start rounded-2xl rounded-br-md border border-black/[0.06] bg-white text-espresso shadow-[0_16px_40px_rgba(43,38,32,0.16)]">
+          <div className="rise-in pointer-events-auto flex max-w-[280px] items-start rounded-2xl rounded-br-md border border-white/60 bg-white/85 text-espresso shadow-[0_12px_30px_rgba(43,38,32,0.14)] backdrop-blur-[2px]">
             <button
               type="button"
               onClick={() => handleOpen("teaser")}
@@ -179,7 +188,7 @@ export default function AssistantWidget() {
                 muteAssistant();
               }}
               aria-label={t("dismiss")}
-              className="flex h-11 w-11 shrink-0 items-center justify-center text-neutral-500 hover:text-espresso"
+              className="flex h-11 w-11 shrink-0 items-center justify-center text-neutral-700 hover:text-espresso"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -191,7 +200,7 @@ export default function AssistantWidget() {
           type="button"
           onClick={() => handleOpen("button")}
           aria-label={t("open")}
-          className="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full bg-espresso text-paper-glow shadow-[0_14px_34px_rgba(43,38,32,0.3)] transition-colors hover:bg-[#8b5a2b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+          className="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-espresso/85 text-paper-glow shadow-[0_14px_34px_rgba(43,38,32,0.3)] transition-colors hover:bg-[#8b5a2b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
         >
           <MessageCircle className="h-6 w-6" aria-hidden="true" />
         </button>
@@ -206,12 +215,12 @@ export default function AssistantWidget() {
       onKeyDown={(event) => {
         if (event.key === "Escape") handleClose();
       }}
-      className="fixed bottom-4 right-4 z-40 flex h-[min(580px,calc(100dvh-6.5rem))] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-black/[0.08] bg-paper-glow text-espresso shadow-[0_24px_70px_rgba(43,38,32,0.25)] print:hidden sm:bottom-6 sm:right-6"
+      className="fixed bottom-4 right-4 z-40 flex max-h-[min(420px,52dvh)] w-[min(320px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-white/50 bg-paper-glow/35 text-espresso shadow-[0_16px_44px_rgba(43,38,32,0.2)] backdrop-blur-[2px] [@media(prefers-reduced-transparency:reduce)]:bg-paper-glow print:hidden sm:bottom-6 sm:right-6"
     >
-      <header className="flex items-center justify-between gap-3 bg-espresso py-2.5 pl-5 pr-2 text-paper-glow">
+      <header className="flex items-center justify-between gap-3 bg-espresso/85 py-0.5 pl-4 pr-1 text-paper-glow">
         <div className="min-w-0">
-          <p className="text-[15px] font-semibold">{t("name")}</p>
-          <p className="text-xs text-paper-warm">{t("subtitle")}</p>
+          <p className="text-sm font-semibold leading-5">{t("name")}</p>
+          <p className="text-[11px] leading-4 text-paper-warm">{t("subtitle")}</p>
         </div>
         <button
           ref={closeRef}
@@ -229,7 +238,7 @@ export default function AssistantWidget() {
         role="log"
         tabIndex={-1}
         aria-label={t("conversation")}
-        className="relative flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4 outline-none"
+        className="relative flex-1 min-h-0 space-y-2.5 overflow-y-auto overscroll-contain p-3 outline-none"
       >
         {messages.map((message) => (
           <AssistantMessageView
@@ -239,16 +248,15 @@ export default function AssistantWidget() {
             onNavigate={handleNavigate}
           />
         ))}
-      </div>
 
-      {last ? (
-        <div className="flex flex-wrap gap-2 border-t border-black/[0.06] bg-white/70 px-4 py-3">
+        {/* Part of the scrolling conversation, so the panel can stay small. */}
+        <div className="flex flex-wrap gap-1.5">
           {choices.map((choice) => (
             <button
               key={choice}
               type="button"
-              onClick={() => handleChoice(choice, last.slug)}
-              className="min-h-10 rounded-full border border-brand-gold/40 bg-white px-3.5 py-1.5 text-left text-[#7a451c] transition-colors hover:border-brand-gold hover:bg-paper-surface focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-gold"
+              onClick={() => handleChoice(choice, last?.slug)}
+              className="min-h-9 rounded-full border border-brand-gold/50 bg-white/85 px-3 py-1 text-left text-[#7a451c] transition-colors hover:border-brand-gold hover:bg-paper-surface focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-gold"
             >
               <span className="block text-[13px] font-medium leading-5">
                 {t(`choices.${choice}`)}
@@ -256,7 +264,7 @@ export default function AssistantWidget() {
             </button>
           ))}
         </div>
-      ) : null}
+      </div>
     </section>
   );
 }
