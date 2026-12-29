@@ -1369,5 +1369,78 @@
       "deleteConfirm": "Sí, eliminar",
       "cancel": "Cancelar"
     }
+  },
+  "Assistant": {
+    "name": "El ayudante del taller",
+    "subtitle": "Asistente automático · respuestas preparadas",
+    "open": "Abrir el ayudante del taller",
+    "close": "Cerrar el ayudante del taller",
+    "dismiss": "No mostrar más estos mensajes",
+    "conversation": "Conversación",
+    "loading": "Un momento…",
+    "unavailable": "Ahora mismo no puedo consultar las esculturas. Puedes intentarlo un poco más tarde o escribir directamente a Marcos.",
+    "pieceNotFound": "No encuentro esta escultura. Puedes ver las demás en la galería.",
+    "noSuggestions": "Ahora mismo no tengo una pieza así para mostrarte, pero Marcos puede imaginar una para ti.",
+    "teasers": {
+      "welcome": "¡Hola! ¿Quieres descubrir cómo nacen estas esculturas?",
+      "gallery": "¿Buscas una lámpara, un regalo o una pieza mural? Puedo orientarte.",
+      "piece": "¿Quieres saber cómo se hizo esta pieza?",
+      "customPage": "¿Tienes una idea? Te explico cómo se hace una pieza a medida.",
+      "about": "Puedo contarte cómo trabaja Marcos el papel maché."
+    },
+    "choices": {
+      "making": "¿Cómo se hizo?",
+      "technique": "La técnica de Marcos",
+      "availability": "¿Está disponible?",
+      "similar": "Ver piezas parecidas",
+      "lamps": "Una lámpara",
+      "walls": "Una pieza mural",
+      "gift": "Un regalo",
+      "custom": "Una pieza a medida",
+      "contact": "Hacer una pregunta a Marcos",
+      "looking": "Busco otra cosa"
+    },
+    "messages": {
+      "welcome": "¡Hola, te doy la bienvenida! Aquí cada escultura es una pieza única de papel maché, hecha a mano por Marcos en París con materiales reciclados.\n\nTe acompaño durante tu visita. ¿Qué te trae por aquí?",
+      "gallery": "Esta es la galería. Abre una escultura y te contaré de qué está hecha y cómo nació.\n\n¿Buscas algo en particular?",
+      "piece": "Estás viendo «{title}».",
+      "pieceMaterials": "Materiales: {materials}.",
+      "pieceQuestion": "¿Qué te gustaría saber?",
+      "makingNoStory": "«{title}» todavía no tiene su propia historia de taller, pero así fabrica Marcos sus esculturas.",
+      "technique": "Todo empieza con una estructura de cartón. Marcos prepara después su masa de papel maché con cartón de huevo, cola blanca de carpintero y glicerina líquida, que la hace flexible.\n\nLa pieza se modela a mano. Una vez seca, recibe una capa de yeso líquido (gesso) y se lija antes de la pintura.",
+      "availableAt": "Sí, «{title}» está disponible por {price} €.",
+      "available": "Sí, «{title}» está disponible.",
+      "sold": "«{title}» ya encontró su lugar en casa de alguien. Marcos puede crear para ti una pieza con el mismo espíritu.",
+      "unknown": "No tengo esa información sobre «{title}». Lo más sencillo es preguntarle a Marcos.",
+      "similar": "Estas piezas son de la misma familia:",
+      "lamps": "Estas son lámparas y luminarias del taller:",
+      "walls": "Estas piezas son para colgar en la pared:",
+      "gift": "Estas piezas están disponibles ahora, empezando por las más asequibles:",
+      "custom": "Tú compartes una idea, un lugar o una imagen. Marcos hace un boceto, construye la estructura, esculpe el papel maché y busca los colores contigo.\n\nPuedes describir tu proyecto o esbozar antes tu idea con la IA.",
+      "customPage": "Aquí empieza una pieza a medida. Bastan unas palabras sobre tu idea o tu espacio, y Marcos te responde personalmente, sin compromiso.",
+      "create": "Aquí describes una idea y la IA propone una imagen. Es un punto de partida: la escultura siempre la hace Marcos a mano.",
+      "quiz": "Este quiz te ayuda a encontrar el estilo de escultura que va contigo. Aquí estoy si tienes alguna pregunta.",
+      "about": "Esta página presenta a Marcos y su forma de crear. ¿Quieres saber cómo trabaja la materia?",
+      "exhibitions": "Estás en la página de exposiciones. También puedo mostrarte piezas o hablarte de la técnica.",
+      "order": "Estás en el formulario de pedido. Describe tu idea con sencillez: Marcos lee cada solicitud y te responde.",
+      "contactPage": "Aquí puedes escribir a Marcos. Mientras tanto, puedo hablarte de su técnica o mostrarte piezas.",
+      "contact": "Marcos responde personalmente. Puedes escribirle desde la página de contacto.",
+      "looking": "Dime qué te gustaría encontrar. Si tienes dudas, el quiz también puede darte una pista."
+    },
+    "status": {
+      "availableAt": "Disponible · {price} €",
+      "available": "Disponible",
+      "sold": "Vendida",
+      "unknown": "Ver la pieza"
+    },
+    "links": {
+      "gallery": "Ver la galería",
+      "custom": "Describir mi proyecto",
+      "create": "Esbozar con la IA",
+      "quiz": "Hacer el quiz",
+      "contact": "Escribir a Marcos",
+      "video": "Ver el video",
+      "etsy": "Ver en Etsy"
+    }
   }
 }
