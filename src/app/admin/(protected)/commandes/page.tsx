@@ -1,15 +1,13 @@
 // src/app/admin/(protected)/commandes/page.tsx
 
 import { Suspense } from "react";
-import { unstable_cache } from "next/cache";
 import { pool } from "@/lib/prisma";
 import DashboardCommandes from "@/components/admin/DashboardCommandes";
 import type { Commande } from "@/types/commande";
 
 export const dynamic = "force-dynamic";
 
-const getCachedCommandes = unstable_cache(
-  async (): Promise<Commande[]> => {
+async function getCommandes(): Promise<Commande[]> {
     const result = await pool.query<{
       id: number;
       name: string;
@@ -43,15 +41,12 @@ const getCachedCommandes = unstable_cache(
       ...r,
       created_at: r.created_at.toISOString(),
     })) as Commande[];
-  },
-  ["admin-commandes"],
-  { revalidate: 60, tags: ["commandes"] }
-);
+}
 
 async function CommandesData() {
   let rows: Commande[];
   try {
-    rows = await getCachedCommandes();
+    rows = await getCommandes();
   } catch (err) {
     console.error("[commandes] DB query error:", err);
     return (
