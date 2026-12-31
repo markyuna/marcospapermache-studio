@@ -538,9 +538,7 @@
       "imageAlt": "Workshop – step {index}",
       "pause": "Pause scrolling",
       "play": "Resume scrolling",
-      "videoTitle": "Workshop video",
-      "pauseVideo": "Pause video",
-      "playVideo": "Play video"
+      "videoTitle": "Workshop video"
     }
   },
   "RoomPreview": {

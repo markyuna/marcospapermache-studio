@@ -538,9 +538,7 @@
       "imageAlt": "Taller – etapa {index}",
       "pause": "Pausar el desplazamiento",
       "play": "Reanudar el desplazamiento",
-      "videoTitle": "Video del taller",
-      "pauseVideo": "Pausar el video",
-      "playVideo": "Reproducir el video"
+      "videoTitle": "Video del taller"
     }
   },
   "RoomPreview": {

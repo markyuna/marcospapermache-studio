@@ -354,7 +354,7 @@ export default function AtelierCarousel({ images }: Props) {
         tabIndex={isClone ? -1 : 0}
         onClick={() => openImage(index)}
         aria-label={t("openImage", { index: index + 1, total: images.length })}
-        className="group relative aspect-[4/5] w-[72vw] shrink-0 cursor-zoom-in overflow-hidden rounded-[28px] bg-[#efe8dc] shadow-[0_18px_40px_rgba(40,28,15,0.10)] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#181512]/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[#f6f1ea] sm:w-[44vw] md:w-[320px] md:hover:-translate-y-1.5 md:hover:shadow-[0_28px_60px_rgba(40,28,15,0.18)] lg:w-[380px]"
+        className="group relative aspect-[4/5] w-[56vw] shrink-0 cursor-zoom-in overflow-hidden rounded-[28px] bg-[#efe8dc] shadow-[0_18px_40px_rgba(40,28,15,0.10)] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#181512]/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[#f6f1ea] sm:w-[34vw] md:w-[250px] md:hover:-translate-y-1.5 md:hover:shadow-[0_28px_60px_rgba(40,28,15,0.18)] lg:w-[290px]"
       >
         <Image
           src={image.image_url}
@@ -362,7 +362,7 @@ export default function AtelierCarousel({ images }: Props) {
           fill
           unoptimized
           draggable={false}
-          sizes="(max-width: 640px) 72vw, (max-width: 768px) 44vw, 380px"
+          sizes="(max-width: 640px) 56vw, (max-width: 768px) 34vw, 290px"
           className="pointer-events-none select-none object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
         />
 

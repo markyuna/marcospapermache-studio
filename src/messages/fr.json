@@ -538,9 +538,7 @@
       "imageAlt": "Atelier – étape {index}",
       "pause": "Mettre le défilement en pause",
       "play": "Reprendre le défilement",
-      "videoTitle": "Vidéo atelier",
-      "pauseVideo": "Mettre la vidéo en pause",
-      "playVideo": "Lire la vidéo"
+      "videoTitle": "Vidéo atelier"
     }
   },
   "RoomPreview": {
