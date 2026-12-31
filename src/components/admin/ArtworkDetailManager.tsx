@@ -13,6 +13,7 @@ import {
   Upload,
 } from "lucide-react";
 
+import { uploadImagesOneByOne } from "@/lib/upload-images";
 import ArtworkCutoutManager from "@/components/admin/ArtworkCutoutManager";
 
 type ArtworkImage = {
@@ -490,23 +491,18 @@ export default function ArtworkDetailManager({ artwork }: Props) {
     try {
       setIsUploading(true);
 
-      const formData = new FormData();
-
-      selectedFiles.forEach((file) => {
-        formData.append("images", file);
-      });
-
-      const response = await fetch(`/api/admin/artworks/${artwork.id}/images`, {
-        method: "POST",
-        body: formData,
-      });
-
-      await parseApiResponse(response, "Impossible d’ajouter les images.");
+      await uploadImagesOneByOne(
+        `/api/admin/artworks/${artwork.id}/images`,
+        selectedFiles,
+        (response) => parseApiResponse(response, "Impossible d’ajouter les images."),
+        (sent) => setSelectedFiles((files) => files.filter((file) => file !== sent))
+      );
 
       clearSelectedFiles();
       setFeedback("Images ajoutées avec succès.");
       refreshPage();
     } catch (error) {
+      refreshPage();
       setErrorMessage(
         getErrorMessage(error, "Une erreur est survenue pendant l’upload.")
       );
@@ -621,22 +617,18 @@ export default function ArtworkDetailManager({ artwork }: Props) {
     try {
       setIsUploadingStory(true);
 
-      const formData = new FormData();
-      selectedStoryFiles.forEach((file) => {
-        formData.append("images", file);
-      });
-
-      const response = await fetch(`/api/admin/artworks/${artwork.id}/story-images`, {
-        method: "POST",
-        body: formData,
-      });
-
-      await parseApiResponse(response, "Impossible d'ajouter les images d'atelier.");
+      await uploadImagesOneByOne(
+        `/api/admin/artworks/${artwork.id}/story-images`,
+        selectedStoryFiles,
+        (response) => parseApiResponse(response, "Impossible d'ajouter les images d'atelier."),
+        (sent) => setSelectedStoryFiles((files) => files.filter((file) => file !== sent))
+      );
 
       clearSelectedStoryFiles();
       setFeedback("Images d'atelier ajoutées avec succès.");
       refreshPage();
     } catch (error) {
+      refreshPage();
       setErrorMessage(getErrorMessage(error, "Une erreur est survenue pendant l'upload."));
     } finally {
       setIsUploadingStory(false);
