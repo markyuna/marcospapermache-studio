@@ -1,6 +1,7 @@
 // src/components/sculptures/AtelierStorySection.tsx
 
 import AtelierCarousel from "@/components/sculptures/AtelierCarousel";
+import AtelierShortBanner from "@/components/sculptures/AtelierShortBanner";
 import type { ArtworkStoryImage } from "@/types/artwork";
 
 type Props = {
@@ -45,6 +46,11 @@ function getEmbedUrl(url: string): { url: string; isYoutube: boolean } | null {
   return null;
 }
 
+/** Shorts are vertical, so they get their own banner layout. */
+function getShortId(url: string): string | null {
+  return url.match(/youtube\.com\/shorts\/([\w-]+)/)?.[1] ?? null;
+}
+
 export default function AtelierStorySection({
   storyTitle,
   storyContent,
@@ -57,7 +63,10 @@ export default function AtelierStorySection({
 
   if (!hasContent) return null;
 
+  const shortId = storyVideoUrl ? getShortId(storyVideoUrl) : null;
   const embedUrl = storyVideoUrl ? getEmbedUrl(storyVideoUrl) : null;
+  // The banner shows the story title itself.
+  const headingTitle = shortId ? "" : storyTitle;
 
   return (
     <section className="mt-20 md:mt-28">
@@ -70,12 +79,16 @@ export default function AtelierStorySection({
           </span>
           <div className="h-px flex-1 bg-black/[0.07]" />
         </div>
+      </div>
 
-        {(storyTitle || storyContent) && (
+      {shortId && <AtelierShortBanner videoId={shortId} title={storyTitle} />}
+
+      <div className="mx-auto max-w-[1200px] px-4 md:px-6">
+        {(headingTitle || storyContent) && (
           <div className="mb-10 max-w-2xl">
-            {storyTitle && (
+            {headingTitle && (
               <h2 className="text-2xl font-medium tracking-[-0.04em] text-[#181512] md:text-3xl">
-                {storyTitle}
+                {headingTitle}
               </h2>
             )}
             {storyContent && (

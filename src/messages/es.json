@@ -537,7 +537,8 @@
       "openImage": "Ampliar la imagen {index} de {total}",
       "imageAlt": "Taller – etapa {index}",
       "pause": "Pausar el desplazamiento",
-      "play": "Reanudar el desplazamiento"
+      "play": "Reanudar el desplazamiento",
+      "videoTitle": "Video del taller"
     }
   },
   "RoomPreview": {
