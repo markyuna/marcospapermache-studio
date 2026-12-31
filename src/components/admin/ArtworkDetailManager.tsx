@@ -271,6 +271,7 @@ export default function ArtworkDetailManager({ artwork }: Props) {
   const [isSavingArtwork, setIsSavingArtwork] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [isUploadingStory, setIsUploadingStory] = useState(false);
+  const [isOptimizing, setIsOptimizing] = useState(false);
   const [processingImageId, setProcessingImageId] = useState<string | null>(null);
   const [processingStoryImageId, setProcessingStoryImageId] = useState<string | null>(null);
   const [isDeletingArtwork, setIsDeletingArtwork] = useState(false);
@@ -301,11 +302,16 @@ export default function ArtworkDetailManager({ artwork }: Props) {
   }, [artwork.artwork_images]);
 
   const imageCount = artwork.artwork_images.length;
+  const oldFormatCount = [
+    ...artwork.artwork_images,
+    ...artwork.artwork_story_images,
+  ].filter((image) => !/\.webp(\?|$)/i.test(image.image_url)).length;
 
   const isBusy =
     isSavingArtwork ||
     isUploading ||
     isUploadingStory ||
+    isOptimizing ||
     isDeletingArtwork ||
     Boolean(processingImageId) ||
     Boolean(processingStoryImageId) ||
@@ -602,6 +608,32 @@ export default function ArtworkDetailManager({ artwork }: Props) {
       setErrorMessage(getErrorMessage(error, "Une erreur est survenue."));
     } finally {
       setIsDeletingArtwork(false);
+    }
+  }
+
+  async function handleOptimizeImages() {
+    resetMessages();
+
+    try {
+      setIsOptimizing(true);
+
+      const response = await fetch(
+        `/api/admin/artworks/${artwork.id}/optimize-images`,
+        { method: "POST" }
+      );
+      const result = await parseApiResponse<{ converted: number }>(
+        response,
+        "Impossible de convertir les images."
+      );
+
+      setFeedback(`${result.converted} image(s) convertie(s) en WebP.`);
+    } catch (error) {
+      setErrorMessage(
+        getErrorMessage(error, "Une erreur est survenue pendant la conversion.")
+      );
+    } finally {
+      refreshPage();
+      setIsOptimizing(false);
     }
   }
 
@@ -1095,6 +1127,18 @@ export default function ArtworkDetailManager({ artwork }: Props) {
                   Ajouter les images
                 </button>
               </form>
+
+              {oldFormatCount > 0 ? (
+                <button
+                  type="button"
+                  onClick={handleOptimizeImages}
+                  disabled={isBusy}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-neutral-300 py-2.5 text-sm font-medium text-neutral-800 transition hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {isOptimizing ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                  Convertir en WebP ({oldFormatCount})
+                </button>
+              ) : null}
             </div>
 
             {/* "Voir chez moi" cut-out */}
