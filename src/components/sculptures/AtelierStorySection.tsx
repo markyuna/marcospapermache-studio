@@ -13,7 +13,7 @@ type Props = {
 
 function getEmbedUrl(url: string): { url: string; isYoutube: boolean } | null {
   const youtubeMatch = url.match(
-    /(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\s?]+)/
+    /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([^&\s?\/]+)/
   );
   if (youtubeMatch) {
     const videoId = youtubeMatch[1];
