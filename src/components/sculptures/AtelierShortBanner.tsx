@@ -13,9 +13,10 @@ type Props = {
 };
 
 /**
- * Banner for a vertical video (YouTube Short), looping without controls. On
- * mobile the video is cropped to 4:5 with the title over it; on wider screens
- * they sit side by side.
+ * Small card for a vertical video (YouTube Short), looping without controls.
+ * YouTube offers no way to remove the channel name and buttons it draws along
+ * the edges of the player, so the player is much taller than the card: the
+ * video stays centred in it and those edges are clipped away.
  */
 export default function AtelierShortBanner({ videoId, title }: Props) {
   const t = useTranslations("SculptureDetailPage.atelier");
@@ -95,34 +96,29 @@ export default function AtelierShortBanner({ videoId, title }: Props) {
   const isLocked = autoplay && hasStarted;
 
   return (
-    <div className="mb-10 w-full bg-espresso-deep">
-      <div className="relative mx-auto max-w-[1200px] md:grid md:grid-cols-[minmax(0,280px)_minmax(0,1fr)] md:items-center md:gap-14 md:px-6 md:py-14">
-        <div
-          ref={frameRef}
-          className="relative aspect-[4/5] max-h-[60svh] w-full overflow-hidden md:aspect-[9/16] md:max-h-none md:rounded-[24px]"
-        >
-          {src ? (
-            <iframe
-              ref={playerRef}
-              src={src}
-              title={title || t("videoTitle")}
-              allow="autoplay; encrypted-media; picture-in-picture"
-              tabIndex={isLocked ? -1 : 0}
-              onLoad={listenToPlayer}
-              // Kept at 9:16 and centred, so a shorter box crops instead of
-              // adding black bars.
-              className={`absolute left-0 top-1/2 aspect-[9/16] w-full -translate-y-1/2 border-0 ${
-                isLocked ? "pointer-events-none" : ""
-              }`}
-            />
-          ) : null}
+    <div className="mx-auto mb-10 flex max-w-[1200px] flex-col items-center px-4 md:px-6">
+      {title ? (
+        <h2 className="mb-6 text-center text-2xl font-medium tracking-[-0.04em] text-[#181512] md:text-3xl">
+          {title}
+        </h2>
+      ) : null}
 
-        </div>
-
-        {title ? (
-          <h2 className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pb-8 pt-16 text-2xl font-medium tracking-[-0.04em] text-white md:static md:bg-none md:p-0 md:text-5xl">
-            {title}
-          </h2>
+      <div
+        ref={frameRef}
+        className="relative aspect-[3/4] w-[220px] overflow-hidden rounded-[20px] bg-espresso-deep shadow-[0_12px_32px_rgba(0,0,0,0.12)] md:w-[280px]"
+      >
+        {src ? (
+          <iframe
+            ref={playerRef}
+            src={src}
+            title={title || t("videoTitle")}
+            allow="autoplay; encrypted-media; picture-in-picture"
+            tabIndex={isLocked ? -1 : 0}
+            onLoad={listenToPlayer}
+            className={`absolute left-0 top-[-300px] h-[calc(100%+600px)] w-full border-0 ${
+              isLocked ? "pointer-events-none" : ""
+            }`}
+          />
         ) : null}
       </div>
     </div>
