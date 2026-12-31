@@ -24,7 +24,9 @@ import {
 
 import { Link } from "@/i18n/navigation";
 import { track } from "@/lib/analytics/track";
+import type { CommandeDefaults } from "@/lib/commande-defaults";
 import { ImageNormalizeError, normalizeImage } from "@/lib/images/normalize-image";
+import { supabase } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
 type CommandeFormProps = {
@@ -34,6 +36,8 @@ type CommandeFormProps = {
   defaultEmail?: string;
   defaultPhone?: string;
   defaultLocation?: string;
+  /** Asks for the signed-in customer's details instead of taking them as props. */
+  prefillFromAccount?: boolean;
   dark?: boolean;
   referencePieceSlug?: string;
   referencePieceTitle?: string;
@@ -103,6 +107,7 @@ export default function CommandeForm({
   defaultEmail = "",
   defaultPhone = "",
   defaultLocation = "",
+  prefillFromAccount = false,
   dark = false,
   referencePieceSlug = "",
   referencePieceTitle = "",
@@ -165,6 +170,42 @@ export default function CommandeForm({
   useEffect(() => {
     void loadFormToken();
   }, []);
+
+  useEffect(() => {
+    if (!prefillFromAccount) return;
+    let cancelled = false;
+
+    async function prefill() {
+      // Read from the browser: visitors without a session send no request.
+      const { data } = await supabase.auth.getSession();
+      if (!data.session || cancelled) return;
+
+      const response = await fetch("/api/user/commande-defaults", {
+        cache: "no-store",
+      });
+      if (!response.ok) return;
+
+      const defaults = (await response.json()) as CommandeDefaults;
+      if (cancelled) return;
+
+      // Never overwrite what the customer has already typed.
+      setValues((current) => ({
+        ...current,
+        name: current.name || defaults.defaultName,
+        email: current.email || defaults.defaultEmail,
+        phone: current.phone || defaults.defaultPhone,
+        location: current.location || defaults.defaultLocation,
+      }));
+    }
+
+    prefill().catch(() => {
+      // The form still works, just without the details filled in.
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [prefillFromAccount]);
 
   useEffect(() => {
     if (!image) return;

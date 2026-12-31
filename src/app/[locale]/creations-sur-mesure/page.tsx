@@ -1,11 +1,13 @@
 // src/app/[locale]/creations-sur-mesure/page.tsx
 
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import CommandeForm from "@/components/forms/CommandeForm";
+import CustomCreationForm from "@/components/forms/CustomCreationForm";
 import { Container } from "@/components/layout/container";
 import { SectionDivider } from "@/components/layout/SectionDivider";
 import JsonLd from "@/components/seo/JsonLd";
@@ -18,16 +20,11 @@ import FadeIn from "@/components/ui/FadeIn";
 import { GradientTitle } from "@/components/ui/GradientTitle";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { getCommandeDefaults } from "@/lib/commande-defaults";
 import { createMetadata, getAbsoluteUrl, siteConfig } from "@/lib/seo";
 
 type Props = {
   params: Promise<{
     locale: string;
-  }>;
-  searchParams: Promise<{
-    piece?: string;
-    pieceTitle?: string;
   }>;
 };
 
@@ -52,9 +49,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-export default async function CustomCreationPage({ params, searchParams }: Props) {
+export default async function CustomCreationPage({ params }: Props) {
   const { locale } = await params;
-  const { piece, pieceTitle } = await searchParams;
 
   if (!routing.locales.includes(locale as "fr" | "en" | "es")) {
     notFound();
@@ -66,7 +62,6 @@ export default async function CustomCreationPage({ params, searchParams }: Props
   const steps = t.raw("steps") as ProcessStep[];
   const values = t.raw("values") as string[];
   const titleWords = t("hero.title").split(" ");
-  const defaults = await getCommandeDefaults();
 
   const pageUrl = `${siteConfig.domain}/${locale}/creations-sur-mesure`;
 
@@ -242,12 +237,10 @@ export default async function CustomCreationPage({ params, searchParams }: Props
                 </FadeIn>
               </div>
 
-              <CommandeForm
-                dark
-                {...defaults}
-                referencePieceSlug={piece}
-                referencePieceTitle={pieceTitle}
-              />
+              {/* The fallback is the same form, so the static HTML includes it. */}
+              <Suspense fallback={<CommandeForm dark />}>
+                <CustomCreationForm />
+              </Suspense>
             </div>
           </Container>
         </section>
