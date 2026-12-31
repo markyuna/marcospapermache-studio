@@ -5,6 +5,7 @@ import { NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { supabaseAdmin } from "@/lib/supabase";
 import { requireAdmin } from "@/lib/admin-auth";
+import { optimizeImage } from "@/lib/optimize-image";
 
 type RouteContext = {
   params: Promise<{
@@ -34,15 +35,6 @@ type ArtworkImageInsert = {
 function getErrorMessage(error: unknown): string {
   if (error instanceof Error) return error.message;
   return "Erreur inconnue";
-}
-
-function sanitizeFileName(fileName: string): string {
-  const cleaned = fileName
-    .trim()
-    .replace(/\s+/g, "-")
-    .replace(/[^\w.-]/g, "");
-
-  return cleaned || `image-${Date.now()}`;
 }
 
 export async function POST(request: Request, context: RouteContext) {
@@ -122,19 +114,16 @@ export async function POST(request: Request, context: RouteContext) {
 
     try {
       for (const [index, file] of files.entries()) {
-        const safeFileName = sanitizeFileName(file.name);
+        const { buffer, fileName, contentType } = await optimizeImage(file);
         const position = startPosition + index;
-        const filePath = `${artwork.slug}/${uploadBatchTimestamp}-${position}-${safeFileName}`;
-
-        const arrayBuffer = await file.arrayBuffer();
-        const fileBuffer = Buffer.from(arrayBuffer);
+        const filePath = `${artwork.slug}/${uploadBatchTimestamp}-${position}-${fileName}`;
 
         const { error: uploadError } = await supabaseAdmin.storage
           .from("artworks")
-          .upload(filePath, fileBuffer, {
+          .upload(filePath, buffer, {
             cacheControl: "3600",
             upsert: false,
-            contentType: file.type || undefined,
+            contentType,
           });
 
         if (uploadError) {
