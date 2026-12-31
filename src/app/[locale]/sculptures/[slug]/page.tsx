@@ -3,7 +3,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Container } from "@/components/layout/container";
 import AtelierStorySection from "@/components/sculptures/AtelierStorySection";
@@ -21,6 +21,14 @@ type SculptureDetailPageProps = {
     slug: string;
   }>;
 };
+
+// Rendered on the first visit, then served from the cache for 5 minutes, like
+// the gallery. Saving an artwork refreshes it through the "artworks" tag.
+export const revalidate = 300;
+
+export function generateStaticParams() {
+  return [];
+}
 
 function isArtworkAvailableOnEtsy({
   etsyUrl,
@@ -182,6 +190,9 @@ export default async function SculptureDetailPage({
   params,
 }: SculptureDetailPageProps) {
   const { locale, slug } = await params;
+
+  setRequestLocale(locale);
+
   const artwork = await getArtworkBySlug(slug);
 
   const t = await getTranslations({
