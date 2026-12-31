@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import AdminLogoutButton from "@/components/admin/AdminLogoutButton";
 
@@ -14,13 +13,6 @@ const links = [
 
 export default function AdminNav() {
   const pathname = usePathname();
-  const router = useRouter();
-
-  useEffect(() => {
-    for (const link of links) {
-      router.prefetch(link.href);
-    }
-  }, [router]);
 
   return (
     <div className="sticky top-0 z-40 border-b border-neutral-200 bg-paper-base/95 backdrop-blur">
@@ -29,6 +21,7 @@ export default function AdminNav() {
         {/* Brand (hidden on phones to keep everything on one row) */}
         <Link
           href="/admin/artworks"
+          prefetch={false}
           className="hidden shrink-0 text-sm font-semibold text-neutral-900 transition hover:text-neutral-600 sm:block"
         >
           Marcos Papermache
@@ -39,6 +32,7 @@ export default function AdminNav() {
           aria-label="Navigation administration"
           className="flex min-w-0 flex-1 items-center gap-1 sm:justify-center"
         >
+          {/* No prefetch: it ran every section's queries on each page load. */}
           {links.map((link) => {
             const isActive =
               pathname === link.href || pathname.startsWith(`${link.href}/`);
@@ -47,7 +41,7 @@ export default function AdminNav() {
               <Link
                 key={link.href}
                 href={link.href}
-                prefetch
+                prefetch={false}
                 aria-current={isActive ? "page" : undefined}
                 className={clsx(
                   "inline-flex flex-1 items-center justify-center rounded-lg px-2 py-1.5 text-sm font-medium transition sm:flex-none sm:px-3",
