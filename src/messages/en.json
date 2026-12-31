@@ -537,7 +537,10 @@
       "openImage": "Enlarge image {index} of {total}",
       "imageAlt": "Workshop – step {index}",
       "pause": "Pause scrolling",
-      "play": "Resume scrolling"
+      "play": "Resume scrolling",
+      "videoTitle": "Workshop video",
+      "pauseVideo": "Pause video",
+      "playVideo": "Play video"
     }
   },
   "RoomPreview": {
