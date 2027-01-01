@@ -14,13 +14,13 @@ import type { User } from "@supabase/supabase-js";
 import {
   AlertCircle,
   ArrowRight,
+  ChevronDown,
   Check,
   CreditCard,
   Lamp,
   Loader2,
   Palette,
   RefreshCcw,
-  Ruler,
   Sparkles,
   Wand2,
 } from "lucide-react";
@@ -134,12 +134,41 @@ function ColorSwatch({ colorId }: { colorId: ColorOption }) {
     <span
       aria-hidden="true"
       className={[
-        "inline-block h-3.5 w-3.5 shrink-0 rounded-full",
-        colorId === "white" ? "border border-gray-300" : "",
+        "block h-5 w-5 shrink-0 rounded-full",
+        colorId === "black" ? "border border-white/40" : "",
       ].join(" ")}
       style={{ background: COLOR_SWATCH_BACKGROUNDS[colorId] }}
     />
   );
+}
+
+const GROUP_LABEL_CLASS = "text-[13px] font-medium text-neutral-200";
+const ACTIVE_CLASS =
+  "border-[#d9b08c] bg-[#d9b08c]/14 text-white shadow-[0_0_0_1px_rgba(217,176,140,0.22)]";
+const INACTIVE_CLASS =
+  "border-white/10 bg-white/[0.05] text-neutral-300 hover:border-white/20 hover:bg-white/[0.09] hover:text-white";
+
+const CREATION_TYPE_ICONS = { wall: Sparkles, object: Palette, light: Lamp };
+
+// Room taken by the site header at the top of the window.
+const HEADER_OFFSET = 90;
+
+// Puts an element in the middle of the window, below the header. On wide screens
+// the result panel is as tall as the form, so its top edge is far from what it
+// shows: aim at the content itself, never at the panel.
+function scrollToCenter(element: HTMLElement | null) {
+  if (!element) return;
+
+  const { top, height } = element.getBoundingClientRect();
+  const freeSpace = window.innerHeight - HEADER_OFFSET - height;
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  window.scrollTo({
+    top: top + window.scrollY - HEADER_OFFSET - Math.max(freeSpace / 2, 0),
+    behavior: reducedMotion ? "instant" : "smooth",
+  });
 }
 
 export default function AIExperienceSection() {
@@ -219,6 +248,12 @@ export default function AIExperienceSection() {
     { id: "cutouts", label: t("lightDiffusion.cutouts") },
   ] as const, [t]);
 
+  const creationTypes: readonly SelectOption<CreationType>[] = useMemo(() => [
+    { id: "wall", label: t("creationTypes.wall") },
+    { id: "object", label: t("creationTypes.object") },
+    { id: "light", label: t("creationTypes.light") },
+  ] as const, [t]);
+
   const textures: readonly SelectOption<Texture>[] = useMemo(() => [
     { id: "stone", label: t("texture.stone") },
     { id: "smooth", label: t("texture.smooth") },
@@ -290,7 +325,7 @@ export default function AIExperienceSection() {
   const [isRedirectingToCheckout, setIsRedirectingToCheckout] = useState(false);
   const [paymentSuccessMessage, setPaymentSuccessMessage] = useState("");
 
-  const resultRef = useRef<HTMLDivElement | null>(null);
+  const loadingRef = useRef<HTMLDivElement | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
 
   // Prompt coming from a link (?prompt=, e.g. the quiz): fill the field and
@@ -415,6 +450,11 @@ export default function AIExperienceSection() {
     };
   }, [isLoading]);
 
+  // The finished image does the same once it has loaded (see onLoad below).
+  useEffect(() => {
+    if (isLoading) scrollToCenter(loadingRef.current);
+  }, [isLoading]);
+
   // Visible generation counter: signup pitch → free allowance → paid credits.
   const creditsLabel = !currentUser
     ? t("credits.signupPitch")
@@ -521,49 +561,6 @@ export default function AIExperienceSection() {
     ],
   );
 
-  function renderToggle(
-    title: string,
-    description: string,
-    active: boolean,
-    onToggle: () => void,
-  ) {
-    return (
-      <button
-        type="button"
-        disabled={isLoading}
-        aria-pressed={active}
-        onClick={onToggle}
-        className={[
-          "mt-4 flex w-full items-start gap-3 rounded-[1.35rem] border px-4 py-4 text-left transition duration-300 disabled:cursor-not-allowed disabled:opacity-60",
-          active
-            ? "border-[#d9b08c] bg-[#d9b08c]/14 text-white shadow-[0_0_0_1px_rgba(217,176,140,0.22)]"
-            : "border-white/10 bg-white/[0.05] text-neutral-300 hover:border-white/20 hover:bg-white/[0.09] hover:text-white",
-        ].join(" ")}
-      >
-        <span
-          className={[
-            "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition duration-300",
-            active
-              ? "border-[#e3bf9d] bg-[#e3bf9d] text-black"
-              : "border-white/20 bg-transparent text-transparent",
-          ].join(" ")}
-        >
-          <Check className="h-3.5 w-3.5" />
-        </span>
-
-        <span className="flex-1">
-          <span className="flex items-center gap-2 text-sm font-medium">
-            <Sparkles className="h-4 w-4 text-[#e3bf9d]" />
-            {title}
-          </span>
-          <span className="mt-1 block text-sm leading-6 text-neutral-400">
-            {description}
-          </span>
-        </span>
-      </button>
-    );
-  }
-
   function toggleColor(colorId: ColorOption) {
     setSelectedColors((current) => {
       const next = current.includes(colorId)
@@ -575,18 +572,6 @@ export default function AIExperienceSection() {
       return nonGradientCount >= 2
         ? next
         : next.filter((item) => item !== "gradient");
-    });
-  }
-
-  function scrollToResult(offset = 100) {
-    if (!resultRef.current || typeof window === "undefined") return;
-
-    const top =
-      resultRef.current.getBoundingClientRect().top + window.scrollY - offset;
-
-    window.scrollTo({
-      top,
-      behavior: "smooth",
     });
   }
 
@@ -625,10 +610,6 @@ export default function AIExperienceSection() {
       setIsLoading(true);
       setError("");
       setGeneratedImage(null);
-
-      requestAnimationFrame(() => {
-        scrollToResult(90);
-      });
 
       const frameFlag = creationType === "wall" ? withFrame : false;
       let requestInit: RequestInit;
@@ -708,9 +689,6 @@ export default function AIExperienceSection() {
         }
       }
 
-      setTimeout(() => {
-        scrollToResult(90);
-      }, 250);
     } catch (err) {
       const message =
         err instanceof Error ? err.message : t("errors.unknown");
@@ -810,52 +788,74 @@ export default function AIExperienceSection() {
     handlePayForCredits();
   }
 
-  function renderPillButton(
+  // Every choice of the form looks the same: a label, then small pills on as few
+  // rows as possible. Short groups share a row when they fit.
+  function renderGroup<T extends string>(
     label: string,
-    isActive: boolean,
-    onClick: () => void,
-    disabled = false,
-    icon?: ReactNode,
+    options: readonly { id: T; label: string }[],
+    selected: T | null,
+    onSelect: (id: T) => void,
+    icon?: (id: T) => ReactNode,
   ) {
     return (
-      <button
-        type="button"
-        disabled={disabled}
-        onClick={onClick}
-        className={[
-          "inline-flex items-center justify-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm transition duration-300 disabled:cursor-not-allowed disabled:opacity-60",
-          isActive
-            ? "border-[#d9b08c] bg-[#d9b08c]/14 text-white shadow-[0_0_0_1px_rgba(217,176,140,0.22)]"
-            : "border-white/10 bg-white/[0.05] text-neutral-300 hover:border-white/20 hover:bg-white/[0.09] hover:text-white",
-        ].join(" ")}
-      >
-        {icon}
-        {label}
-      </button>
+      <div role="group" aria-label={label} className="max-w-full">
+        <p className={GROUP_LABEL_CLASS}>{label}</p>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {options.map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              disabled={isLoading}
+              aria-pressed={selected === option.id}
+              onClick={() => onSelect(option.id)}
+              className={[
+                "inline-flex min-h-8 items-center justify-center gap-1.5 rounded-full border px-3 py-1 transition duration-300 disabled:cursor-not-allowed disabled:opacity-60",
+                selected === option.id ? ACTIVE_CLASS : INACTIVE_CLASS,
+              ].join(" ")}
+            >
+              {icon?.(option.id)}
+              <span className="text-[13px] leading-5">{option.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
     );
   }
 
-  function renderCardButton(
-    label: string,
-    isActive: boolean,
-    onClick: () => void,
-    disabled = false,
-    icon?: ReactNode,
+  function renderToggle(
+    title: string,
+    description: string,
+    active: boolean,
+    onToggle: () => void,
   ) {
     return (
       <button
         type="button"
-        disabled={disabled}
-        onClick={onClick}
+        disabled={isLoading}
+        aria-pressed={active}
+        onClick={onToggle}
         className={[
-          "flex items-center justify-center gap-2 rounded-[1.2rem] border px-3 py-2 text-sm transition duration-300 disabled:cursor-not-allowed disabled:opacity-60",
-          isActive
-            ? "border-[#d9b08c] bg-[#d9b08c]/14 text-white shadow-[0_0_0_1px_rgba(217,176,140,0.22)]"
-            : "border-white/10 bg-white/[0.05] text-neutral-300 hover:border-white/20 hover:bg-white/[0.09] hover:text-white",
+          "flex w-full items-center gap-3 rounded-2xl border px-3 py-2 text-left transition duration-300 disabled:cursor-not-allowed disabled:opacity-60",
+          active ? ACTIVE_CLASS : INACTIVE_CLASS,
         ].join(" ")}
       >
-        {icon}
-        {label}
+        <span
+          className={[
+            "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition duration-300",
+            active
+              ? "border-[#e3bf9d] bg-[#e3bf9d] text-black"
+              : "border-white/20 bg-transparent text-transparent",
+          ].join(" ")}
+        >
+          <Check className="h-3.5 w-3.5" />
+        </span>
+
+        <span className="min-w-0 flex-1">
+          <span className="block text-[13px] font-medium leading-5">{title}</span>
+          <span className="block text-xs leading-4 text-neutral-400">
+            {description}
+          </span>
+        </span>
       </button>
     );
   }
@@ -877,368 +877,193 @@ export default function AIExperienceSection() {
             {t("badge")}
           </p>
 
-          <h1 className="mt-5 max-w-3xl bg-gradient-to-br from-white via-[#ffe7d1] to-[#d07a2d] bg-clip-text text-3xl font-semibold tracking-[-0.05em] text-transparent drop-shadow-[0_0_18px_rgba(208,122,45,0.16)] md:text-5xl">
+          <h1 className="mt-4 max-w-3xl bg-gradient-to-br from-white via-[#ffe7d1] to-[#d07a2d] bg-clip-text text-3xl font-semibold tracking-[-0.05em] text-transparent drop-shadow-[0_0_18px_rgba(208,122,45,0.16)] md:text-[2.6rem] md:leading-[1.05]">
             {t("title")}
           </h1>
 
-          <p className="mt-4 max-w-2xl text-base leading-7 text-neutral-300">
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-neutral-300">
             {t("description")}
           </p>
 
-          <div className="mt-7 rounded-[2rem] border border-white/10 bg-white/[0.04] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] md:p-5">
-            <div>
-              <p className="text-sm font-medium text-neutral-200">
-                {t("form.creationTypeLabel")}
-              </p>
+          <div className="mt-5 rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+            <div className="flex flex-wrap gap-x-7 gap-y-4">
+              {renderGroup(
+                t("form.creationTypeLabel"),
+                creationTypes,
+                creationType,
+                setCreationType,
+                (id) => {
+                  const Icon = CREATION_TYPE_ICONS[id];
+                  return <Icon className="h-3.5 w-3.5" />;
+                },
+              )}
 
-              <div className="mt-4 flex flex-wrap gap-3">
-                {renderPillButton(
-                  t("creationTypes.wall"),
-                  creationType === "wall",
-                  () => setCreationType("wall"),
-                  isLoading,
-                  <Sparkles className="h-4 w-4" />,
-                )}
-                {renderPillButton(
-                  t("creationTypes.object"),
-                  creationType === "object",
-                  () => setCreationType("object"),
-                  isLoading,
-                  <Palette className="h-4 w-4" />,
-                )}
-                {renderPillButton(
-                  t("creationTypes.light"),
-                  creationType === "light",
-                  () => setCreationType("light"),
-                  isLoading,
-                  <Lamp className="h-4 w-4" />,
-                )}
-              </div>
-            </div>
+              {renderGroup(
+                t("form.styleLabel"),
+                stylePresets,
+                selectedStyle,
+                // Optional: clicking the selected style clears it.
+                (id) =>
+                  setSelectedStyle((current) => (current === id ? null : id)),
+              )}
 
-            <div className="mt-5">
-              <p className="text-sm font-medium text-neutral-200">
-                {t("form.styleLabel")}
-              </p>
+              <div role="group" aria-label={t("form.paletteLabel")} className="w-full">
+                <p className={GROUP_LABEL_CLASS}>
+                  {t("form.paletteLabel")}
+                  {selectedColorLabels.length > 0 ? (
+                    <span className="font-normal text-[#e3bf9d]">
+                      {" · "}
+                      {selectedColorLabels.join(", ")}
+                    </span>
+                  ) : null}
+                </p>
 
-              <div className="mt-4 flex flex-wrap gap-3">
-                {stylePresets.map((preset) => {
-                  const isActive = selectedStyle === preset.id;
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {visibleColorOptions.map((color) => {
+                    const isActive = selectedColors.includes(color.id);
 
-                  return (
-                    <div key={preset.id}>
-                      {renderPillButton(
-                        preset.label,
-                        isActive,
-                        () =>
-                          setSelectedStyle((current) =>
-                            current === preset.id ? null : preset.id,
-                          ),
-                        isLoading,
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="mt-5">
-              <p className="text-sm font-medium text-neutral-200">
-                {t("form.paletteLabel")}
-              </p>
-
-              <p className="mt-2 text-xs leading-6 text-neutral-400">
-                {canShowGradientOption
-                  ? t("form.paletteHelpGradientAvailable")
-                  : t("form.paletteHelpGradientLocked")}
-              </p>
-
-              <div className="mt-4 flex flex-wrap gap-3">
-                {visibleColorOptions.map((color) => (
-                  <div key={color.id}>
-                    {renderPillButton(
-                      color.label,
-                      selectedColors.includes(color.id),
-                      () => toggleColor(color.id),
-                      isLoading,
-                      <ColorSwatch colorId={color.id} />,
-                    )}
-                  </div>
-                ))}
-              </div>
-
-              {selectedColorLabels.length > 0 ? (
-                <div className="mt-4 rounded-[1.25rem] border border-white/10 bg-black/20 px-4 py-3 text-sm text-neutral-300">
-                  <span className="font-medium text-white">
-                    {t("form.selectedColors")}
-                  </span>{" "}
-                  {selectedColorLabels.join(", ")}
-                </div>
-              ) : null}
-            </div>
-
-            {creationType === "wall" ? (
-              <>
-                <div className="mt-5">
-                  <p className="text-sm font-medium text-neutral-200">
-                    {t("form.sizeLabel")}
-                  </p>
-
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    {wallSizeOptions.map((size) => (
-                      <div key={size.id}>
-                        {renderCardButton(
-                          size.label,
-                          selectedWallSize === size.id,
-                          () => setSelectedWallSize(size.id),
-                          isLoading,
-                          <Ruler className="h-4 w-4" />,
-                        )}
-                      </div>
-                    ))}
-                  </div>
+                    return (
+                      <button
+                        key={color.id}
+                        type="button"
+                        disabled={isLoading}
+                        aria-pressed={isActive}
+                        aria-label={color.label}
+                        title={color.label}
+                        onClick={() => toggleColor(color.id)}
+                        className={[
+                          "flex h-9 w-9 items-center justify-center rounded-full border transition duration-300 disabled:cursor-not-allowed disabled:opacity-60",
+                          isActive ? ACTIVE_CLASS : INACTIVE_CLASS,
+                        ].join(" ")}
+                      >
+                        <ColorSwatch colorId={color.id} />
+                      </button>
+                    );
+                  })}
                 </div>
 
-                <div className="mt-5">
-                  <p className="text-sm font-medium text-neutral-200">
-                    {t("form.optionsLabel")}
-                  </p>
+                <p className="mt-1.5 text-xs leading-4 text-neutral-400">
+                  {canShowGradientOption
+                    ? t("form.paletteHelpGradientAvailable")
+                    : t("form.paletteHelpGradientLocked")}
+                </p>
+              </div>
 
-                  {renderToggle(
-                    t("form.withFrame"),
-                    t("form.withFrameDescription"),
-                    withFrame,
-                    () => setWithFrame((prev) => !prev),
+              {creationType === "wall" ? (
+                <>
+                  {renderGroup(
+                    t("form.sizeLabel"),
+                    wallSizeOptions,
+                    selectedWallSize,
+                    setSelectedWallSize,
                   )}
-                </div>
 
-                {withFrame ? (
-                  <>
-                    <div className="mt-5">
-                      <p className="text-sm font-medium text-neutral-200">
-                        {t("form.frameColor")}
-                      </p>
-
-                      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                        {frameColors.map((color) => (
-                          <div key={color.id}>
-                            {renderCardButton(
-                              color.label,
-                              frameColor === color.id,
-                              () => setFrameColor(color.id),
-                              isLoading,
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="mt-5">
-                      <p className="text-sm font-medium text-neutral-200">
-                        {t("form.frameMaterial")}
-                      </p>
-
-                      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        {frameMaterials.map((material) => (
-                          <div key={material.id}>
-                            {renderCardButton(
-                              material.label,
-                              frameMaterial === material.id,
-                              () => setFrameMaterial(material.id),
-                              isLoading,
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="mt-5">
-                      {renderToggle(
-                        t("form.frameGlass"),
-                        t("form.frameGlassDescription"),
-                        frameGlass,
-                        () => setFrameGlass((prev) => !prev),
-                      )}
-                    </div>
-                  </>
-                ) : null}
-              </>
-            ) : null}
-
-            {creationType === "object" ? (
-              <>
-                <div className="mt-5">
-                  <p className="text-sm font-medium text-neutral-200">
-                    {t("form.objectSizeLabel")}
-                  </p>
-
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    {objectSizeOptions.map((size) => (
-                      <div key={size.id}>
-                        {renderCardButton(
-                          size.label,
-                          selectedObjectSize === size.id,
-                          () => setSelectedObjectSize(size.id),
-                          isLoading,
-                          <Ruler className="h-4 w-4" />,
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-5">
-                  <p className="text-sm font-medium text-neutral-200">
-                    {t("form.objectUsageLabel")}
-                  </p>
-
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    {objectUsages.map((usage) => (
-                      <div key={usage.id}>
-                        {renderCardButton(
-                          usage.label,
-                          selectedObjectUsage === usage.id,
-                          () => setSelectedObjectUsage(usage.id),
-                          isLoading,
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-5">
-                  <p className="text-sm font-medium text-neutral-200">
-                    {t("form.objectFinishLabel")}
-                  </p>
-
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    {objectFinishes.map((finish) => (
-                      <div key={finish.id}>
-                        {renderCardButton(
-                          finish.label,
-                          selectedObjectFinish === finish.id,
-                          () => setSelectedObjectFinish(finish.id),
-                          isLoading,
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </>
-            ) : null}
-
-            {creationType === "light" ? (
-              <>
-                <div className="mt-5">
-                  <p className="text-sm font-medium text-neutral-200">
-                    {t("form.lightTypeLabel")}
-                  </p>
-
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {lightTypes.map((lightType) => (
-                      <div key={lightType.id}>
-                        {renderCardButton(
-                          lightType.label,
-                          selectedLightType === lightType.id,
-                          () => setSelectedLightType(lightType.id),
-                          isLoading,
-                          <Lamp className="h-4 w-4" />,
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-5">
-                  <p className="text-sm font-medium text-neutral-200">
-                    {t("form.lightTemperatureLabel")}
-                  </p>
-
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    {lightTemperatures.map((temp) => (
-                      <div key={temp.id}>
-                        {renderCardButton(
-                          temp.label,
-                          selectedLightTemperature === temp.id,
-                          () => setSelectedLightTemperature(temp.id),
-                          isLoading,
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-5">
-                  <p className="text-sm font-medium text-neutral-200">
-                    {t("form.lightIntensityLabel")}
-                  </p>
-
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    {lightIntensities.map((intensity) => (
-                      <div key={intensity.id}>
-                        {renderCardButton(
-                          intensity.label,
-                          selectedLightIntensity === intensity.id,
-                          () => setSelectedLightIntensity(intensity.id),
-                          isLoading,
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-5">
-                  <p className="text-sm font-medium text-neutral-200">
-                    {t("form.lightDiffusionLabel")}
-                  </p>
-
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    {lightDiffusions.map((diffusion) => (
-                      <div key={diffusion.id}>
-                        {renderCardButton(
-                          diffusion.label,
-                          selectedLightDiffusion === diffusion.id,
-                          // Optional: clicking the selected card clears it.
-                          () =>
-                            setSelectedLightDiffusion((current) =>
-                              current === diffusion.id ? null : diffusion.id,
-                            ),
-                          isLoading,
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </>
-            ) : null}
-
-            <div className="mt-5">
-              <p className="text-sm font-medium text-neutral-200">
-                {t("form.textureLabel")}
-              </p>
-
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {textures.map((texture) => (
-                  <div key={texture.id}>
-                    {renderCardButton(
-                      texture.label,
-                      selectedTexture === texture.id,
-                      // Optional: clicking the selected card clears it.
-                      () =>
-                        setSelectedTexture((current) =>
-                          current === texture.id ? null : texture.id,
-                        ),
-                      isLoading,
+                  <div className="w-full">
+                    {renderToggle(
+                      t("form.withFrame"),
+                      t("form.withFrameDescription"),
+                      withFrame,
+                      () => setWithFrame((prev) => !prev),
                     )}
                   </div>
-                ))}
-              </div>
+
+                  {withFrame ? (
+                    <>
+                      {renderGroup(
+                        t("form.frameColor"),
+                        frameColors,
+                        frameColor,
+                        setFrameColor,
+                      )}
+                      {renderGroup(
+                        t("form.frameMaterial"),
+                        frameMaterials,
+                        frameMaterial,
+                        setFrameMaterial,
+                      )}
+                      <div className="w-full">
+                        {renderToggle(
+                          t("form.frameGlass"),
+                          t("form.frameGlassDescription"),
+                          frameGlass,
+                          () => setFrameGlass((prev) => !prev),
+                        )}
+                      </div>
+                    </>
+                  ) : null}
+                </>
+              ) : null}
+
+              {creationType === "object" ? (
+                <>
+                  {renderGroup(
+                    t("form.objectSizeLabel"),
+                    objectSizeOptions,
+                    selectedObjectSize,
+                    setSelectedObjectSize,
+                  )}
+                  {renderGroup(
+                    t("form.objectUsageLabel"),
+                    objectUsages,
+                    selectedObjectUsage,
+                    setSelectedObjectUsage,
+                  )}
+                  {renderGroup(
+                    t("form.objectFinishLabel"),
+                    objectFinishes,
+                    selectedObjectFinish,
+                    setSelectedObjectFinish,
+                  )}
+                </>
+              ) : null}
+
+              {creationType === "light" ? (
+                <>
+                  {renderGroup(
+                    t("form.lightTypeLabel"),
+                    lightTypes,
+                    selectedLightType,
+                    setSelectedLightType,
+                  )}
+                  {renderGroup(
+                    t("form.lightTemperatureLabel"),
+                    lightTemperatures,
+                    selectedLightTemperature,
+                    setSelectedLightTemperature,
+                  )}
+                  {renderGroup(
+                    t("form.lightIntensityLabel"),
+                    lightIntensities,
+                    selectedLightIntensity,
+                    setSelectedLightIntensity,
+                  )}
+                  {renderGroup(
+                    t("form.lightDiffusionLabel"),
+                    lightDiffusions,
+                    selectedLightDiffusion,
+                    // Optional: clicking the selected one clears it.
+                    (id) =>
+                      setSelectedLightDiffusion((current) =>
+                        current === id ? null : id,
+                      ),
+                  )}
+                </>
+              ) : null}
+
+              {renderGroup(
+                t("form.textureLabel"),
+                textures,
+                selectedTexture,
+                // Optional: clicking the selected one clears it.
+                (id) =>
+                  setSelectedTexture((current) => (current === id ? null : id)),
+              )}
             </div>
 
-            <div className="mt-5">
+            <div className="mt-4">
               <label
                 htmlFor="ai-prompt"
-                className="text-sm font-medium text-neutral-200"
+                className={GROUP_LABEL_CLASS}
               >
                 {t("form.label")}
               </label>
@@ -1249,7 +1074,7 @@ export default function AIExperienceSection() {
                 onChange={(e) => setPrompt(e.target.value)}
                 placeholder={t("form.placeholder")}
                 disabled={isLoading}
-                className="mt-3 min-h-[110px] w-full resize-y rounded-[1.5rem] border border-white/10 bg-black/20 px-4 py-3 text-sm leading-7 text-white outline-none transition duration-300 placeholder:text-neutral-500 focus:border-[#caa27c] focus:bg-black/25 focus:ring-2 focus:ring-[#caa27c]/20 disabled:cursor-not-allowed disabled:opacity-70"
+                className="mt-2 min-h-[96px] w-full resize-y rounded-2xl border border-white/10 bg-black/20 px-4 py-3 text-sm leading-6 text-white outline-none transition duration-300 placeholder:text-neutral-500 focus:border-[#caa27c] focus:bg-black/25 focus:ring-2 focus:ring-[#caa27c]/20 disabled:cursor-not-allowed disabled:opacity-70"
               />
             </div>
 
@@ -1260,14 +1085,15 @@ export default function AIExperienceSection() {
             />
 
             {fullPrompt ? (
-              <div className="mt-4 rounded-[1.25rem] border border-[#d9b08c]/18 bg-gradient-to-br from-[#d9b08c]/10 to-transparent p-3 md:p-4">
-                <p className="text-[10px] uppercase tracking-[0.24em] text-[#e3bf9d]">
+              <details className="group mt-3 rounded-2xl border border-[#d9b08c]/18 bg-gradient-to-br from-[#d9b08c]/10 to-transparent px-3 py-2">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-[10px] uppercase tracking-[0.24em] text-[#e3bf9d] [&::-webkit-details-marker]:hidden">
                   {t("promptEnrichedTitle")}
-                </p>
+                  <ChevronDown className="h-3.5 w-3.5 transition group-open:rotate-180" />
+                </summary>
                 <p className="mt-2 max-h-24 overflow-y-auto text-xs leading-5 text-neutral-300">
                   {fullPrompt}
                 </p>
-              </div>
+              </details>
             ) : null}
 
             {paymentSuccessMessage ? (
@@ -1323,17 +1149,17 @@ export default function AIExperienceSection() {
               </div>
             ) : (
               <>
-                <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#d9b08c]/20 bg-[#d9b08c]/10 px-4 py-2 text-xs font-medium text-[#e3bf9d]">
+                <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#d9b08c]/20 bg-[#d9b08c]/10 px-3 py-1 text-xs font-medium text-[#e3bf9d]">
                   <Sparkles className="h-3.5 w-3.5" />
                   {creditsLabel}
                 </p>
 
-                <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
+                <div className="mt-3 flex flex-wrap gap-2.5">
                   <button
                     type="button"
                     onClick={handleGenerate}
                     disabled={isLoading}
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition duration-300 hover:scale-[1.015] hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex grow items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black sm:grow-0 transition duration-300 hover:scale-[1.015] hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {isLoading ? (
                       <>
@@ -1352,7 +1178,7 @@ export default function AIExperienceSection() {
                     type="button"
                     onClick={handleReset}
                     disabled={isLoading}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-6 py-3 text-sm font-medium text-white transition duration-300 hover:bg-white/[0.09] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex grow items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-6 py-3 text-sm font-medium text-white sm:grow-0 transition duration-300 hover:bg-white/[0.09] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <RefreshCcw className="h-4 w-4" />
                     {t("buttons.reset")}
@@ -1363,7 +1189,7 @@ export default function AIExperienceSection() {
           </div>
         </div>
 
-        <div ref={resultRef} className="flex flex-col">
+        <div className="flex flex-col">
           <div className="relative flex min-h-[360px] flex-1 items-center justify-center overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] md:min-h-[440px] md:p-5 xl:p-6">
             {!generatedImage && !isLoading ? (
               <div className="mx-auto max-w-md text-center">
@@ -1394,7 +1220,10 @@ export default function AIExperienceSection() {
                   aria-live="assertive"
                   aria-busy="true"
                 >
-                  <div className="mx-auto flex max-w-md flex-col items-center px-6 text-center">
+                  <div
+                    ref={loadingRef}
+                    className="mx-auto flex max-w-md flex-col items-center px-6 text-center"
+                  >
                     <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-full border border-[#d9b08c]/25 bg-[#d9b08c]/10">
                       <span className="absolute inline-flex h-20 w-20 animate-ping rounded-full border border-[#d9b08c]/20" />
                       <Loader2 className="relative z-10 h-9 w-9 animate-spin text-[#e3bf9d]" />
@@ -1424,7 +1253,8 @@ export default function AIExperienceSection() {
                   width={1024}
                   height={1024}
                   sizes="(max-width: 1280px) 100vw, 50vw"
-                  className="h-auto max-h-[760px] w-auto max-w-full object-contain"
+                  className="h-auto max-h-[clamp(220px,100svh_-_130px,760px)] w-auto max-w-full object-contain"
+                  onLoad={(e) => scrollToCenter(e.currentTarget)}
                   draggable={false}
                   onContextMenu={(e) => e.preventDefault()}
                   style={{ WebkitTouchCallout: "none" }}
