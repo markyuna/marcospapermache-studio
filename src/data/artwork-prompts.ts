@@ -16,11 +16,11 @@ export type ArtworkPrompt = {
 export const ARTWORK_PROMPTS: Record<string, ArtworkPrompt> = {
   "chat-dore": {
     prompt: {
-      fr: "Sculpture murale en papier mâché d’un chat stylisé, tout en hauteur, à la longue queue courbée. Silhouette dorée et ajourée, comme un vitrail sans verre : polygones irréguliers remplis de fines barres parallèles, quelques-unes peintes aux couleurs de l’arc-en-ciel. Un nœud en tissu arc-en-ciel à la nuque. Fin cadre noir au fond vide et clair, la queue dépasse en bas du cadre.",
-      en: "Papier-mâché wall sculpture of a tall stylized cat with a long curved tail. Golden openwork silhouette, like stained glass without the glass: irregular polygons filled with thin parallel bars, a few of them painted in rainbow colours. A rainbow fabric bow at the back of its neck. Thin black frame with an empty light background, the tail hanging below the frame.",
-      es: "Escultura mural de papel maché de un gato estilizado y alargado, con una larga cola curvada. Silueta dorada y calada, como una vidriera sin vidrio: polígonos irregulares rellenos de finas barras paralelas, algunas pintadas con los colores del arcoíris. Un lazo de tela arcoíris en la nuca. Marco negro fino con fondo vacío y claro, la cola sobresale por debajo del marco.",
+      fr: "Sculpture murale en papier mâché d’un chat stylisé, tout en hauteur, à la longue queue courbée. Silhouette dorée et ajourée : polygones irréguliers remplis de fines barres parallèles, quelques-unes peintes aux couleurs de l’arc-en-ciel. Un nœud en tissu arc-en-ciel à la nuque. Fixé sur la vitre transparente d’un fin cadre noir, la queue dépasse en bas ; derrière le verre, le mur clair et son ombre.",
+      en: "Papier-mâché wall sculpture of a tall stylized cat with a long curved tail. Golden openwork silhouette: irregular polygons filled with thin parallel bars, a few of them painted in rainbow colours. A rainbow fabric bow at the back of its neck. Mounted on the clear glass pane of a thin black frame, the tail hanging below it; behind the glass, the light wall and its shadow.",
+      es: "Escultura mural de papel maché de un gato estilizado y alargado, con una larga cola curvada. Silueta dorada y calada: polígonos irregulares rellenos de finas barras paralelas, algunas pintadas con los colores del arcoíris. Un lazo de tela arcoíris en la nuca. Fijado sobre el vidrio transparente de un marco negro fino, la cola sobresale por debajo; tras el vidrio, la pared clara y su sombra.",
     },
-    config: { type: "mural", direction: "geometrique", colors: ["dore", "multicolore"], size: "50x70", frame: true, frameColor: "noir", frameMaterial: "metal" },
+    config: { type: "mural", direction: "geometrique", colors: ["dore", "multicolore"], size: "50x70", frame: true, frameGlass: true, frameColor: "noir", frameMaterial: "metal" },
   },
   emergences: {
     prompt: {
@@ -48,19 +48,19 @@ export const ARTWORK_PROMPTS: Record<string, ArtworkPrompt> = {
   },
   "fragmentation-chromatique": {
     prompt: {
-      fr: "Sculpture murale en papier mâché : un buste humain de profil, composé d’une vingtaine de fragments blancs et irréguliers, séparés par des espaces vides, comme une mosaïque brisée. Les fragments sont éclaboussés de peinture bleue, jaune, orange et verte, avec des coulures et des lignes fines. Fond clair et vide, cadre noir.",
-      en: "Papier-mâché wall sculpture: a human bust in profile made of about twenty irregular white fragments separated by empty gaps, like a broken mosaic. The fragments are splashed with blue, yellow, orange and green paint, with drips and fine lines. Empty light background, black frame.",
-      es: "Escultura mural de papel maché: un busto humano de perfil, compuesto por una veintena de fragmentos blancos e irregulares, separados por espacios vacíos, como un mosaico roto. Los fragmentos están salpicados de pintura azul, amarilla, naranja y verde, con chorreos y líneas finas. Fondo claro y vacío, marco negro.",
+      fr: "Sculpture murale en papier mâché : un buste humain de profil, composé d’une vingtaine de fragments blancs et irréguliers, séparés par des espaces vides, comme une mosaïque brisée. Les fragments sont éclaboussés de peinture bleue, jaune, orange et verte, avec des coulures et des lignes fines. Fragments fixés sur la vitre transparente d’un cadre noir ; derrière le verre et dans les espaces vides, le mur clair et leur ombre.",
+      en: "Papier-mâché wall sculpture: a human bust in profile made of about twenty irregular white fragments separated by empty gaps, like a broken mosaic. The fragments are splashed with blue, yellow, orange and green paint, with drips and fine lines. The fragments are mounted on the clear glass pane of a black frame; behind the glass and in the gaps, the light wall and their shadow.",
+      es: "Escultura mural de papel maché: un busto humano de perfil, compuesto por una veintena de fragmentos blancos e irregulares, separados por espacios vacíos, como un mosaico roto. Los fragmentos están salpicados de pintura azul, amarilla, naranja y verde, con chorreos y líneas finas. Fragmentos fijados sobre el vidrio transparente de un marco negro; tras el vidrio y en los huecos, la pared clara y su sombra.",
     },
-    config: { type: "mural", direction: "figuratif", colors: ["blanc", "bleu", "jaune", "orange"], size: "30x40", frame: true, frameColor: "noir", frameMaterial: "bois" },
+    config: { type: "mural", direction: "figuratif", colors: ["blanc", "bleu", "jaune", "orange"], size: "30x40", frame: true, frameGlass: true, frameColor: "noir", frameMaterial: "bois" },
   },
   "fusion-des-consciences": {
     prompt: {
-      fr: "Sculpture murale en papier mâché, ajourée, en forme de S : deux masses organiques, violette en haut et bleu turquoise en bas, se rejoignent au centre dans une spirale enroulée. Chaque masse est percée de rangées de trous ronds, comme des alvéoles, séparées par de longues nervures sinueuses. Bords irréguliers, comme une matière étirée et déchirée. Le violet se fond dans le turquoise, peinture très brillante, comme laquée. Fond clair et vide visible à travers les trous.",
-      en: "Openwork papier-mâché wall sculpture shaped like an S: two organic masses, violet at the top and turquoise blue at the bottom, meet at the centre in a curled spiral. Each mass is pierced with rows of round holes, like honeycomb cells, separated by long winding ribs. Irregular edges, like stretched and torn matter. The violet melts into the turquoise, very glossy, lacquer-like paint. Plain light background visible through the holes.",
-      es: "Escultura mural calada de papel maché en forma de S: dos masas orgánicas, violeta arriba y azul turquesa abajo, se unen en el centro en una espiral enroscada. Cada masa está perforada con filas de agujeros redondos, como alveolos, separadas por largas nervaduras sinuosas. Bordes irregulares, como una materia estirada y desgarrada. El violeta se funde con el turquesa, pintura muy brillante, como lacada. Fondo claro y vacío visible a través de los agujeros.",
+      fr: "Sculpture murale ajourée en papier mâché, en S : deux masses organiques, violette en haut et bleu turquoise en bas, se rejoignent au centre dans une spirale enroulée. Chaque masse est percée de rangées de trous ronds, comme des alvéoles, séparées par de longues nervures sinueuses. Bords irréguliers, comme étirés et déchirés. Le violet se fond dans le turquoise, peinture brillante, laquée. Fixée sur la vitre transparente d’un cadre noir ; à travers les trous, le mur clair et son ombre.",
+      en: "Openwork papier-mâché wall sculpture shaped like an S: two organic masses, violet at the top and turquoise blue at the bottom, meet at the centre in a curled spiral. Each mass is pierced with rows of round holes, like honeycomb cells, separated by long winding ribs. Irregular edges, like stretched and torn matter. The violet melts into the turquoise, very glossy, lacquer-like paint. Mounted on the clear glass pane of a black frame; light wall and shadow visible through the holes.",
+      es: "Escultura mural calada de papel maché en forma de S: dos masas orgánicas, violeta arriba y azul turquesa abajo, se unen en el centro en una espiral enroscada. Cada masa está perforada con filas de agujeros redondos, como alveolos, separadas por largas nervaduras sinuosas. Bordes irregulares, como estirados y desgarrados. El violeta se funde con el turquesa, pintura brillante, lacada. Fijada sobre el vidrio transparente de un marco negro; por los agujeros, la pared clara y su sombra.",
     },
-    config: { type: "mural", direction: "organique", colors: ["bleu", "turquoise", "degrade"], size: "30x40", frame: true, frameColor: "noir", frameMaterial: "metal", texture: "relief" },
+    config: { type: "mural", direction: "organique", colors: ["bleu", "turquoise", "degrade"], size: "30x40", frame: true, frameGlass: true, frameColor: "noir", frameMaterial: "metal", texture: "relief" },
   },
   "harmonie-naturelle": {
     prompt: {
@@ -112,11 +112,11 @@ export const ARTWORK_PROMPTS: Record<string, ArtworkPrompt> = {
   },
   rugissement: {
     prompt: {
-      fr: "Tête de lion murale en papier mâché, vue de face, gueule ouverte et crocs visibles. Visage blanc aux larges facettes d’origami. Peinture rouge et or versée sur un œil et sur le museau. Crinière plate et anguleuse, en pointe vers le bas, couleur crème avec des éclaboussures orange et saumon. Fin cadre noir au fond vide.",
-      en: "Papier-mâché wall sculpture of a lion’s head seen from the front, jaws open and fangs showing. White face with broad origami facets. Red and gold paint poured over one eye and the muzzle. Flat angular mane coming to a point at the bottom, cream with orange and salmon splashes. Thin black frame with an empty background.",
-      es: "Cabeza de león mural de papel maché, vista de frente, con las fauces abiertas y los colmillos a la vista. Rostro blanco de amplias facetas de origami. Pintura roja y dorada vertida sobre un ojo y el hocico. Melena plana y angulosa, terminada en punta hacia abajo, de color crema con salpicaduras naranjas y salmón. Marco negro fino con fondo vacío.",
+      fr: "Tête de lion murale en papier mâché, vue de face, gueule ouverte et crocs visibles. Visage blanc aux larges facettes d’origami. Peinture rouge et or versée sur un œil et sur le museau. Crinière plate et anguleuse, en pointe vers le bas, couleur crème avec des éclaboussures orange et saumon. Tête fixée sur la vitre transparente d’un fin cadre noir ; derrière le verre, le mur clair et son ombre.",
+      en: "Papier-mâché wall sculpture of a lion’s head seen from the front, jaws open and fangs showing. White face with broad origami facets. Red and gold paint poured over one eye and the muzzle. Flat angular mane coming to a point at the bottom, cream with orange and salmon splashes. The head is mounted on the clear glass pane of a thin black frame; behind the glass, the light wall and its shadow.",
+      es: "Cabeza de león mural de papel maché, vista de frente, con las fauces abiertas y los colmillos a la vista. Rostro blanco de amplias facetas de origami. Pintura roja y dorada vertida sobre un ojo y el hocico. Melena plana y angulosa, terminada en punta hacia abajo, de color crema con salpicaduras naranjas y salmón. Cabeza fijada sobre el vidrio transparente de un marco negro fino; tras el vidrio, la pared clara y su sombra.",
     },
-    config: { type: "mural", direction: "origami", colors: ["blanc", "orange", "rouge", "dore"], size: "50x70", frame: true, frameColor: "noir", frameMaterial: "metal" },
+    config: { type: "mural", direction: "origami", colors: ["blanc", "orange", "rouge", "dore"], size: "50x70", frame: true, frameGlass: true, frameColor: "noir", frameMaterial: "metal" },
   },
   "support-a-vins": {
     prompt: {
@@ -128,27 +128,27 @@ export const ARTWORK_PROMPTS: Record<string, ArtworkPrompt> = {
   },
   "symphonie-florale": {
     prompt: {
-      fr: "Sculpture murale en papier mâché d’un violon blanc, plus haut que le cadre noir qui le porte. Une branche aux feuilles dorées s’enroule autour de l’instrument, avec trois grandes fleurs vert sombre et or aux étamines orange. Un archet blanc traverse le violon en diagonale. Fines cordes lumineuses, ouïes noires. Fond vide.",
-      en: "Papier-mâché wall sculpture of a white violin, taller than the black frame that holds it. A branch with golden leaves winds around the instrument, with three large dark green and gold flowers with orange stamens. A white bow crosses the violin diagonally. Thin glowing strings, black f-holes. Empty background.",
-      es: "Escultura mural de papel maché de un violín blanco, más alto que el marco negro que lo sostiene. Una rama de hojas doradas se enrosca alrededor del instrumento, con tres grandes flores verde oscuro y dorado de estambres naranjas. Un arco blanco cruza el violín en diagonal. Finas cuerdas luminosas, efes negras. Fondo vacío.",
+      fr: "Sculpture murale en papier mâché d’un violon blanc, plus haut que le cadre noir qui le porte. Une branche aux feuilles dorées s’enroule autour de l’instrument, avec trois grandes fleurs vert sombre et or aux étamines orange. Un archet blanc traverse le violon en diagonale. Fines cordes lumineuses, ouïes noires. Violon fixé sur la vitre transparente du cadre ; derrière le verre, le mur clair et son ombre.",
+      en: "Papier-mâché wall sculpture of a white violin, taller than the black frame that holds it. A branch with golden leaves winds around the instrument, with three large dark green and gold flowers with orange stamens. A white bow crosses the violin diagonally. Thin glowing strings, black f-holes. The violin is mounted on the frame’s clear glass pane; behind the glass, the light wall and its shadow.",
+      es: "Escultura mural de papel maché de un violín blanco, más alto que el marco negro que lo sostiene. Una rama de hojas doradas se enrosca alrededor del instrumento, con tres grandes flores verde oscuro y dorado de estambres naranjas. Un arco blanco cruza el violín en diagonal. Finas cuerdas luminosas, efes negras. Violín fijado sobre el vidrio transparente del marco; tras el vidrio, la pared clara y su sombra.",
     },
-    config: { type: "mural", direction: "botanique", colors: ["blanc", "dore", "vert"], size: "50x70", frame: true, frameColor: "noir", frameMaterial: "bois", texture: "relief" },
+    config: { type: "mural", direction: "botanique", colors: ["blanc", "dore", "vert"], size: "50x70", frame: true, frameGlass: true, frameColor: "noir", frameMaterial: "bois", texture: "relief" },
   },
   "tete-de-cerf": {
     prompt: {
-      fr: "Tête de cerf murale en papier mâché, à grandes facettes d’origami. Surface blanche et mate ; sur une partie du visage et du museau, des triangles bleu pâle façon aquarelle, soulignés de lignes dorées. Grands bois dorés et anguleux qui dépassent au-dessus d’un fin cadre noir au fond vide.",
-      en: "Papier-mâché wall sculpture of a deer head with large origami facets. Matte white surface; on part of the face and muzzle, pale blue watercolour-like triangles outlined with golden lines. Large angular golden antlers rising above a thin black frame with an empty background.",
-      es: "Cabeza de ciervo mural de papel maché, con grandes facetas de origami. Superficie blanca y mate; en una parte del rostro y del hocico, triángulos azul pálido como de acuarela, marcados con líneas doradas. Grandes astas doradas y angulosas que sobresalen por encima de un fino marco negro con fondo vacío.",
+      fr: "Tête de cerf murale en papier mâché, à grandes facettes d’origami. Surface blanche et mate ; sur une partie du visage et du museau, des triangles bleu pâle façon aquarelle, soulignés de lignes dorées. Grands bois dorés et anguleux qui dépassent au-dessus d’un fin cadre noir. Tête fixée sur la vitre transparente du cadre ; derrière le verre, le mur clair et son ombre.",
+      en: "Papier-mâché wall sculpture of a deer head with large origami facets. Matte white surface; on part of the face and muzzle, pale blue watercolour-like triangles outlined with golden lines. Large angular golden antlers rising above a thin black frame. The head is mounted on the frame’s clear glass pane; behind the glass, the light wall and its shadow.",
+      es: "Cabeza de ciervo mural de papel maché, con grandes facetas de origami. Superficie blanca y mate; en una parte del rostro y del hocico, triángulos azul pálido como de acuarela, marcados con líneas doradas. Grandes astas doradas y angulosas que sobresalen por encima de un fino marco negro. Cabeza fijada sobre el vidrio transparente del marco; tras el vidrio, la pared clara y su sombra.",
     },
-    config: { type: "mural", direction: "origami", colors: ["blanc", "dore", "bleu"], size: "50x70", frame: true, frameColor: "noir", frameMaterial: "metal" },
+    config: { type: "mural", direction: "origami", colors: ["blanc", "dore", "bleu"], size: "50x70", frame: true, frameGlass: true, frameColor: "noir", frameMaterial: "metal" },
   },
   "tete-de-cerf-fragmentee": {
     prompt: {
-      fr: "Tête de cerf murale en papier mâché, vue de face, faite de triangles assemblés comme un origami. Peinture noire brossée de gris, effet métal usé. Sur le museau, plusieurs triangles sont ouverts et laissent voir l’intérieur sombre. Grands bois dorés et anguleux qui dépassent au-dessus d’un fin cadre noir au fond vide.",
-      en: "Papier-mâché wall sculpture of a deer head seen from the front, made of triangles assembled like origami. Black paint brushed with grey, worn metal effect. On the muzzle, several triangles are open and reveal the dark inside. Large angular golden antlers rising above a thin black frame with an empty background.",
-      es: "Cabeza de ciervo mural de papel maché, vista de frente, hecha de triángulos ensamblados como un origami. Pintura negra cepillada con gris, efecto de metal gastado. En el hocico, varios triángulos están abiertos y dejan ver el interior oscuro. Grandes astas doradas y angulosas que sobresalen por encima de un fino marco negro con fondo vacío.",
+      fr: "Tête de cerf murale en papier mâché, vue de face, faite de triangles assemblés comme un origami. Peinture noire brossée de gris, effet métal usé. Sur le museau, plusieurs triangles sont ouverts et laissent voir l’intérieur sombre. Grands bois dorés et anguleux qui dépassent au-dessus d’un fin cadre noir. Tête fixée sur la vitre transparente du cadre ; derrière le verre, le mur clair et son ombre.",
+      en: "Papier-mâché wall sculpture of a deer head seen from the front, made of triangles assembled like origami. Black paint brushed with grey, worn metal effect. On the muzzle, several triangles are open and reveal the dark inside. Large angular golden antlers rising above a thin black frame. The head is mounted on the frame’s clear glass pane; behind the glass, the light wall and its shadow.",
+      es: "Cabeza de ciervo mural de papel maché, vista de frente, hecha de triángulos ensamblados como un origami. Pintura negra cepillada con gris, efecto de metal gastado. En el hocico, varios triángulos están abiertos y dejan ver el interior oscuro. Grandes astas doradas y angulosas que sobresalen por encima de un fino marco negro. Cabeza fijada sobre el vidrio transparente del marco; tras el vidrio, la pared clara y su sombra.",
     },
-    config: { type: "mural", direction: "origami", colors: ["noir", "gris", "dore"], size: "50x70", frame: true, frameColor: "noir", frameMaterial: "metal" },
+    config: { type: "mural", direction: "origami", colors: ["noir", "gris", "dore"], size: "50x70", frame: true, frameGlass: true, frameColor: "noir", frameMaterial: "metal" },
   },
   trajectoire: {
     prompt: {
