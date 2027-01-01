@@ -40,11 +40,11 @@ export const ARTWORK_PROMPTS: Record<string, ArtworkPrompt> = {
   },
   "fleur-de-lys": {
     prompt: {
-      fr: "Sculpture murale en papier mâché d’une grande fleur de lys naturelle (la fleur du jardin, pas le symbole royal), avec sa tige et deux feuilles. Pétales ondulés aux bords retroussés, rose poudré et blanc, rehaussés d’or patiné, petites étamines blanches au centre. Fleur posée sur un fond clair et vide, dans un large cadre noir en bois. Douce lueur de mini lumières LED.",
-      en: "Papier-mâché wall sculpture of one large natural lily flower (the garden flower, not the royal emblem), with its stem and two leaves. Wavy petals with curled edges, powder pink and white, highlighted with aged gold, small white stamens at the centre. The flower sits on an empty light background in a wide black wooden frame. Soft glow of tiny LED lights.",
-      es: "Escultura mural de papel maché de una gran flor de lirio natural (la flor del jardín, no el emblema real), con su tallo y dos hojas. Pétalos ondulados de bordes rizados, rosa empolvado y blanco, realzados con dorado envejecido, pequeños estambres blancos en el centro. La flor está sobre un fondo claro y vacío, en un ancho marco negro de madera. Brillo suave de mini luces LED.",
+      fr: "Sculpture murale en papier mâché d’une grande fleur de lys naturelle (pas l’emblème royal), grande ouverte et vue de face, petites étamines blanches au centre. L’or vieilli domine toute la surface ; rose et blanc n’apparaissent que dans les creux. Pétales épais, très froissés et tordus, aux bords enroulés, relief marqué. Tige courbe, une feuille aux nervures profondes, une autre longue et ondulée comme un ruban. Fond clair et vide, large cadre noir en bois. Mini lumières LED discrètes.",
+      en: "Papier-mâché wall sculpture of one large natural lily (not the royal emblem), wide open and seen from the front, small white stamens at the centre. Aged gold dominates the whole surface; pink and white only show in the hollows. Thick, heavily crumpled and twisted petals with curled edges, strong relief. Curved stem, one leaf with deep veins, another long and wavy like a ribbon. Empty light background, wide black wooden frame. Discreet tiny LED lights.",
+      es: "Escultura mural de papel maché de un gran lirio natural (no el emblema real), muy abierto y visto de frente, con pequeños estambres blancos en el centro. El dorado envejecido domina toda la superficie; el rosa y el blanco solo asoman en los huecos. Pétalos gruesos, muy arrugados y retorcidos, de bordes enroscados, relieve marcado. Tallo curvo, una hoja de nervaduras profundas y otra larga y ondulada como una cinta. Fondo claro y vacío, ancho marco negro de madera. Mini luces LED discretas.",
     },
-    config: { type: "mural", direction: "botanique", colors: ["dore", "rose", "blanc"], size: "30x40", frame: true, frameColor: "noir", frameMaterial: "bois", texture: "relief" },
+    config: { type: "mural", direction: "botanique", colors: ["dore"], size: "30x40", frame: true, frameColor: "noir", frameMaterial: "bois", texture: "relief" },
   },
   "fragmentation-chromatique": {
     prompt: {
