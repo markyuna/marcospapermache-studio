@@ -445,7 +445,7 @@ export default async function SculptureDetailPage({
                   <p className="text-[11px] uppercase tracking-[0.24em] text-neutral-400">
                     {t("description")}
                   </p>
-                  <p className="mt-3 text-base leading-8 text-neutral-600 md:text-[17px]">
+                  <p className="mt-3 whitespace-pre-line text-base leading-8 text-neutral-600 md:text-[17px]">
                     {localizedArtwork.description}
                   </p>
                 </div>

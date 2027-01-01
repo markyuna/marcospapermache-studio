@@ -99,7 +99,7 @@ Scripted guide mounted in the locale layout (`src/components/assistant/`): no AI
 - `src/lib/assistant/flow.ts` maps pages to messages and messages to the choices offered next; texts are under `Assistant` in `src/messages`.
 - `src/lib/assistant/store.ts` keeps the conversation in sessionStorage; closing a teaser mutes it for the visit.
 - "Recreate it with AI": prepared prompts in `src/data/artwork-prompts.ts` (3 languages, 500 chars max, plus generator options); pieces missing there get one built from their record (`src/lib/assistant/recreate.ts`). It opens `/create?prompt=…` prefilled and never generates by itself. Pieces mounted on glass use `frameGlass: true` (`&frameGlass=1`): without it the generator asks for an open frame with no glass.
-- Sculpture facts (materials, `story_content`, availability) come from the `artworks` table; without a story it tells the shared technique. All pieces: cardboard structure, pulp of egg cartons + white glue + glycerine, liquid gesso, sanding, paint. Never clay.
+- Sculpture facts (materials, `story_content`, availability) come from the `artworks` table; without a story it tells the shared technique. All pieces: cardboard structure, pulp of egg cartons + white glue + glycerine (cornstarch added for a finer pulp on finishing details), liquid gesso, sanding, paint. Never clay.
 
 ### i18n
 

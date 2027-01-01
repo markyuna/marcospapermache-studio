@@ -1411,7 +1411,7 @@
       "pieceMaterials": "Materials: {materials}.",
       "pieceQuestion": "What would you like to know?",
       "makingNoStory": "“{title}” doesn’t have its own studio story yet, but here is how Marcos makes his sculptures.",
-      "technique": "It all starts with a cardboard structure. Marcos then prepares his papier-mâché pulp from egg cartons, white carpenter’s glue and liquid glycerine, which keeps it flexible.\n\nThe piece is modelled by hand. Once dry, it gets a coat of liquid gesso and is sanded before painting.",
+      "technique": "It all starts with a cardboard structure. Marcos then prepares his papier-mâché pulp from egg cartons, white carpenter’s glue and liquid glycerine, which keeps it flexible. For the finishing details, cornstarch makes the pulp finer and smoother.\n\nThe piece is modelled by hand. Once dry, it gets a coat of liquid gesso and is sanded before painting.",
       "availableAt": "Yes, “{title}” is available for €{price}.",
       "available": "Yes, “{title}” is available.",
       "sold": "“{title}” has already found its home. Marcos can create a piece in the same spirit for you.",
