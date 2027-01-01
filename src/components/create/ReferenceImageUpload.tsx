@@ -93,8 +93,8 @@ export default function ReferenceImageUpload({
   const isBusy = disabled || isProcessing;
 
   return (
-    <div className="mt-5">
-      <p id={labelId} className="text-sm font-medium text-neutral-200">
+    <div className="mt-3">
+      <p id={labelId} className="text-[13px] font-medium text-neutral-200">
         {t("title")}
       </p>
 
@@ -108,12 +108,12 @@ export default function ReferenceImageUpload({
       />
 
       {previewUrl ? (
-        <div className="mt-3 flex min-h-[56px] items-center gap-4 rounded-[1.5rem] border border-white/10 bg-black/20 px-4 py-3">
+        <div className="mt-2 flex items-center gap-3 rounded-2xl border border-white/10 bg-black/20 px-3 py-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={previewUrl}
             alt={t("previewAlt")}
-            className="h-16 w-16 shrink-0 rounded-[1rem] border border-white/10 object-cover"
+            className="h-12 w-12 shrink-0 rounded-xl border border-white/10 object-cover"
           />
 
           <div className="min-w-0 flex-1">
@@ -138,7 +138,7 @@ export default function ReferenceImageUpload({
           disabled={isBusy}
           aria-labelledby={labelId}
           aria-describedby={hintId}
-          className="mt-3 flex min-h-[56px] w-full items-center gap-3 rounded-[1.5rem] border border-dashed border-white/15 bg-black/20 px-4 py-3 text-left outline-none transition duration-300 hover:bg-black/25 focus:border-[#caa27c] focus:ring-2 focus:ring-[#caa27c]/20 disabled:cursor-not-allowed disabled:opacity-70"
+          className="mt-2 flex w-full items-center gap-3 rounded-2xl border border-dashed border-white/15 bg-black/20 px-3 py-2 text-left outline-none transition duration-300 hover:bg-black/25 focus:border-[#caa27c] focus:ring-2 focus:ring-[#caa27c]/20 disabled:cursor-not-allowed disabled:opacity-70"
         >
           {isProcessing ? (
             <Loader2
@@ -153,12 +153,12 @@ export default function ReferenceImageUpload({
           )}
 
           <span className="min-w-0">
-            <span className="block text-sm font-medium text-white">
+            <span className="block text-[13px] font-medium text-white">
               {isProcessing ? t("processing") : t("choose")}
             </span>
             <span
               id={hintId}
-              className="mt-0.5 block text-xs leading-5 text-neutral-500"
+              className="block text-xs leading-4 text-neutral-400"
             >
               {t("hint")}
             </span>
