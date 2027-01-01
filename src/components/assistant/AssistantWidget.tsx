@@ -92,7 +92,7 @@ export default function AssistantWidget() {
 
   // Follow the visitor from page to page while the panel is open.
   useEffect(() => {
-    if (open) visitPage(getPageContext(pathname));
+    if (open) visitPage(getPageContext(pathname, window.location.search));
   }, [open, pathname]);
 
   // While closed, say one short line per page, then step back.
@@ -136,7 +136,7 @@ export default function AssistantWidget() {
     track("assistant_opened", { source, page: page?.node ?? "other" });
     setVisibleTeaser(null);
     moveFocusRef.current = true;
-    openAssistant(page);
+    openAssistant(getPageContext(pathname, window.location.search));
   };
 
   const handleClose = () => {

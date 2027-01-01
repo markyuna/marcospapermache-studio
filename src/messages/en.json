@@ -1394,6 +1394,7 @@
       "technique": "Marcos’s technique",
       "availability": "Is it available?",
       "similar": "See similar pieces",
+      "recreate": "Recreate it with AI",
       "lamps": "A lamp",
       "walls": "A wall piece",
       "gift": "A gift",
@@ -1420,6 +1421,7 @@
       "custom": "You share an idea, a place or an image. Marcos turns it into a sketch, builds the structure, sculpts the papier-mâché, then works out the colours with you.\n\nYou can describe your project, or sketch your idea with AI first.",
       "customPage": "This is where a custom piece begins. A few words about your idea or your space are enough, and Marcos replies personally, with no commitment.",
       "create": "Here you describe an idea and the AI suggests an image. It’s a starting point: the sculpture itself is always made by hand by Marcos.",
+      "createReady": "Your text is already in the form, along with the type, style and format. Change whatever you like, then start the generation. If you need to create an account first, you will come back here with your text.\n\nIf you like the result, Marcos can turn it into a real sculpture.",
       "quiz": "This quiz helps you find the style of sculpture that suits you. I’m here if you have a question.",
       "about": "This page introduces Marcos and his approach. Would you like to know how he works with the material?",
       "exhibitions": "You’re on the exhibitions page. I can also show you some pieces or tell you about the technique.",
@@ -1427,6 +1429,13 @@
       "contactPage": "You can write to Marcos here. Meanwhile, I can tell you about his technique or show you some pieces.",
       "contact": "Marcos replies personally. You can write to him from the contact page.",
       "looking": "Tell me what you have in mind. If you’re not sure, the quiz can also give you a lead."
+    },
+    "recreate": {
+      "intro": "Here is a prompt to imagine a sculpture in the spirit of “{title}”:",
+      "note": "The AI gives its own interpretation, not an exact copy. You need an account to generate the image: {count, plural, one {the first one is free} other {the first # are free}}.",
+      "open": "Open in the AI Experience",
+      "copy": "Copy",
+      "copied": "Copied"
     },
     "status": {
       "availableAt": "Available · €{price}",

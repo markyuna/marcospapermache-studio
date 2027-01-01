@@ -5,7 +5,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { hasLocale } from "next-intl";
 
 import { routing } from "@/i18n/routing";
-import { toAssistantArtwork } from "@/lib/assistant/artworks";
+import { toAssistantArtwork } from "@/lib/assistant/artwork-facts";
 import { getArtworks } from "@/lib/artworks";
 
 export async function GET(request: NextRequest) {
