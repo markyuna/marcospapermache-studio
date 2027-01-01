@@ -5,6 +5,8 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
+import RecreatePromptCard from "@/components/assistant/RecreatePromptCard";
+import { LINK_CLASS } from "@/components/assistant/styles";
 import { Link, usePathname } from "@/i18n/navigation";
 import {
   suggestArtworks,
@@ -41,11 +43,6 @@ function isSuggestion(node: AssistantNode): node is SuggestionNode {
   return SUGGESTIONS.some((suggestion) => suggestion === node);
 }
 
-// `!` on the text colour: the unlayered `a { color: inherit }` of globals.css
-// would otherwise win and leave dark text on the dark button.
-const LINK_CLASS =
-  "inline-flex min-h-9 items-center rounded-full bg-espresso px-3.5 py-1 text-[13px] font-medium text-paper-glow! transition-colors hover:bg-[#8b5a2b]";
-
 function Paragraphs({ text }: { text: string }) {
   return text
     .split(/\n+/)
@@ -69,7 +66,11 @@ export default function AssistantMessageView({ message, artworks, onNavigate }: 
   }
 
   const needsCatalog =
-    isSuggestion(node) || node === "piece" || node === "making" || node === "availability";
+    isSuggestion(node) ||
+    node === "piece" ||
+    node === "making" ||
+    node === "availability" ||
+    node === "recreate";
   const piece = Array.isArray(artworks)
     ? artworks.find((artwork) => artwork.slug === slug)
     : undefined;
@@ -121,7 +122,12 @@ export default function AssistantMessageView({ message, artworks, onNavigate }: 
     ) : (
       <p>{t("noSuggestions")}</p>
     );
-  } else if (node === "piece" || node === "making" || node === "availability") {
+  } else if (
+    node === "piece" ||
+    node === "making" ||
+    node === "availability" ||
+    node === "recreate"
+  ) {
     if (!piece) {
       body = <p>{t("pieceNotFound")}</p>;
       links = [{ href: "/sculptures", label: "gallery" }];
@@ -135,6 +141,8 @@ export default function AssistantMessageView({ message, artworks, onNavigate }: 
           <p>{t("messages.pieceQuestion")}</p>
         </>
       );
+    } else if (node === "recreate") {
+      body = <RecreatePromptCard piece={piece} onNavigate={onNavigate} />;
     } else if (node === "making") {
       body = (
         <>

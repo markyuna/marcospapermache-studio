@@ -1,7 +1,7 @@
 // src/lib/assistant/artworks.ts
-import { localizeArtwork } from "@/lib/artwork-i18n";
-import { isSoldAvailability } from "@/lib/availability";
-import type { Artwork } from "@/types/artwork";
+// What the assistant knows about a sculpture (built by artwork-facts.ts on the
+// server) and how it picks suggestions in the browser.
+import type { RecreatePrompt } from "@/lib/assistant/recreate";
 
 export type AssistantArtwork = {
   slug: string;
@@ -14,51 +14,9 @@ export type AssistantArtwork = {
   etsyUrl: string | null;
   group: "lamp" | "wall" | "other";
   imageUrl: string | null;
+  /** Generator prompt for a piece like this one, and the /create query using it. */
+  recreate: RecreatePrompt;
 };
-
-function httpUrl(value?: string | null) {
-  return value && /^https?:\/\//i.test(value) ? value : null;
-}
-
-function getStatus(availability?: string | null): AssistantArtwork["status"] {
-  if (isSoldAvailability(availability)) return "sold";
-
-  const normalized = availability?.toLowerCase().trim() ?? "";
-  if (/indisponible|non disponible|unavailable/.test(normalized)) return "unknown";
-
-  return /disponible|available/.test(normalized) ? "available" : "unknown";
-}
-
-// Categories are free text typed in the admin ("Lampe sculpturale",
-// "Tableau murale", "Sculpture mural"…), hence the loose matching.
-function getGroup(category?: string | null): AssistantArtwork["group"] {
-  const normalized = category?.toLowerCase() ?? "";
-  if (/lamp|lumin|lantern/.test(normalized)) return "lamp";
-  if (/mural|tableau/.test(normalized)) return "wall";
-  return "other";
-}
-
-export function toAssistantArtwork(
-  artwork: Artwork,
-  locale: string
-): AssistantArtwork {
-  const localized = localizeArtwork(artwork, locale);
-  // Status and group are read from the French source fields, not translations.
-  const status = getStatus(artwork.availability);
-
-  return {
-    slug: artwork.slug,
-    title: localized.title,
-    materials: localized.materials,
-    story: localized.story_content,
-    videoUrl: httpUrl(artwork.story_video_url),
-    price: artwork.price,
-    status,
-    etsyUrl: status === "available" ? httpUrl(artwork.etsy_url) : null,
-    group: getGroup(artwork.category),
-    imageUrl: artwork.images[0]?.image_url ?? null,
-  };
-}
 
 const MAX_SUGGESTIONS = 3;
 

@@ -1394,6 +1394,7 @@
       "technique": "La técnica de Marcos",
       "availability": "¿Está disponible?",
       "similar": "Ver piezas parecidas",
+      "recreate": "Recrearla con la IA",
       "lamps": "Una lámpara",
       "walls": "Una pieza mural",
       "gift": "Un regalo",
@@ -1420,6 +1421,7 @@
       "custom": "Tú compartes una idea, un lugar o una imagen. Marcos hace un boceto, construye la estructura, esculpe el papel maché y busca los colores contigo.\n\nPuedes describir tu proyecto o esbozar antes tu idea con la IA.",
       "customPage": "Aquí empieza una pieza a medida. Bastan unas palabras sobre tu idea o tu espacio, y Marcos te responde personalmente, sin compromiso.",
       "create": "Aquí describes una idea y la IA propone una imagen. Es un punto de partida: la escultura siempre la hace Marcos a mano.",
+      "createReady": "Tu texto ya está en el formulario, con el tipo, el estilo y el formato elegidos. Cambia lo que quieras y lanza la generación. Si antes tienes que crear una cuenta, volverás aquí con tu texto.\n\nSi te gusta el resultado, Marcos puede convertirlo en una escultura real.",
       "quiz": "Este quiz te ayuda a encontrar el estilo de escultura que va contigo. Aquí estoy si tienes alguna pregunta.",
       "about": "Esta página presenta a Marcos y su forma de crear. ¿Quieres saber cómo trabaja la materia?",
       "exhibitions": "Estás en la página de exposiciones. También puedo mostrarte piezas o hablarte de la técnica.",
@@ -1427,6 +1429,13 @@
       "contactPage": "Aquí puedes escribir a Marcos. Mientras tanto, puedo hablarte de su técnica o mostrarte piezas.",
       "contact": "Marcos responde personalmente. Puedes escribirle desde la página de contacto.",
       "looking": "Dime qué te gustaría encontrar. Si tienes dudas, el quiz también puede darte una pista."
+    },
+    "recreate": {
+      "intro": "Aquí tienes un prompt para imaginar una escultura con el espíritu de «{title}»:",
+      "note": "La IA propone una interpretación, no una copia exacta. Necesitas una cuenta para generar la imagen: {count, plural, one {la primera es gratis} other {las # primeras son gratis}}.",
+      "open": "Abrir en la Experiencia IA",
+      "copy": "Copiar",
+      "copied": "Copiado"
     },
     "status": {
       "availableAt": "Disponible · {price} €",

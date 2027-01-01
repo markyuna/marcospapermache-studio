@@ -9,6 +9,7 @@ export type PageNode =
   | "piece"
   | "customPage"
   | "create"
+  | "createReady"
   | "quiz"
   | "about"
   | "exhibitions"
@@ -21,6 +22,7 @@ export type ChoiceNode =
   | "technique"
   | "availability"
   | "similar"
+  | "recreate"
   | "lamps"
   | "walls"
   | "gift"
@@ -45,10 +47,17 @@ const PAGES: Record<string, PageNode> = {
   "/contact": "contactPage",
 };
 
-/** `pathname` without its locale. Legal and account pages return null. */
-export function getPageContext(pathname: string): PageContext | null {
+/**
+ * `pathname` without its locale; `search` tells whether the generator was opened
+ * with a prompt already in its form. Legal and account pages return null.
+ */
+export function getPageContext(pathname: string, search = ""): PageContext | null {
   const piece = pathname.match(/^\/sculptures\/([^/]+)\/?$/);
   if (piece) return { node: "piece", slug: piece[1] };
+
+  if (pathname === "/create" && new URLSearchParams(search).has("prompt")) {
+    return { node: "createReady" };
+  }
 
   const node = PAGES[pathname];
   return node ? { node } : null;
@@ -70,10 +79,11 @@ const CHOICES: Record<AssistantNode, ChoiceNode[]> = {
   welcome: ["technique", "lamps", "walls", "gift", "custom"],
   looking: ["lamps", "walls", "gift", "custom", "contact"],
   gallery: ["lamps", "walls", "gift", "technique"],
-  piece: ["making", "availability", "similar", "custom"],
-  making: ["technique", "availability", "similar", "contact"],
-  availability: ["making", "similar", "custom", "contact"],
-  similar: ["custom", "looking", "contact"],
+  piece: ["making", "recreate", "availability", "similar", "custom"],
+  making: ["technique", "recreate", "availability", "similar", "contact"],
+  availability: ["making", "recreate", "similar", "custom", "contact"],
+  similar: ["recreate", "custom", "looking", "contact"],
+  recreate: ["making", "custom", "similar"],
   technique: ["custom", "looking", "contact"],
   lamps: ["walls", "custom", "technique"],
   walls: ["lamps", "custom", "technique"],
@@ -81,6 +91,7 @@ const CHOICES: Record<AssistantNode, ChoiceNode[]> = {
   custom: ["technique", "looking", "contact"],
   customPage: ["technique", "contact", "looking"],
   create: ["custom", "technique", "looking"],
+  createReady: ["custom", "technique", "contact"],
   quiz: ["looking", "technique"],
   about: ["technique", "custom", "looking"],
   exhibitions: ["looking", "technique", "contact"],
@@ -90,11 +101,11 @@ const CHOICES: Record<AssistantNode, ChoiceNode[]> = {
 };
 
 /** Choices that only make sense while talking about one sculpture. */
-const PIECE_ONLY: ChoiceNode[] = ["making", "availability", "similar"];
+const PIECE_ONLY: ChoiceNode[] = ["making", "availability", "similar", "recreate"];
 
 export function getChoices(node: AssistantNode, slug?: string): ChoiceNode[] {
   if (slug && node === "technique") {
-    return ["availability", "similar", "custom", "looking"];
+    return ["recreate", "availability", "similar", "custom"];
   }
   return CHOICES[node].filter((choice) => slug || !PIECE_ONLY.includes(choice));
 }

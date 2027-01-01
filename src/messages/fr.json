@@ -1394,6 +1394,7 @@
       "technique": "La technique de Marcos",
       "availability": "Est-elle disponible ?",
       "similar": "Voir des pièces proches",
+      "recreate": "La recréer avec l’IA",
       "lamps": "Une lampe",
       "walls": "Une pièce murale",
       "gift": "Un cadeau",
@@ -1420,6 +1421,7 @@
       "custom": "Vous partagez une idée, un lieu ou une image. Marcos en tire un croquis, construit la structure, sculpte le papier mâché, puis cherche les couleurs avec vous.\n\nVous pouvez décrire votre projet, ou esquisser d’abord votre idée avec l’IA.",
       "customPage": "C’est ici que commence une création sur mesure. Quelques mots sur votre idée ou votre intérieur suffisent, et Marcos vous répond personnellement, sans engagement.",
       "create": "Ici, vous décrivez une idée et l’IA en propose une image. Elle sert de point de départ : la sculpture, elle, est toujours faite à la main par Marcos.",
+      "createReady": "Votre texte est déjà dans le formulaire, avec le type, le style et le format choisis. Changez ce que vous voulez, puis lancez la génération. Si vous devez d’abord créer un compte, vous reviendrez ici avec votre texte.\n\nSi le résultat vous plaît, Marcos peut en faire une vraie sculpture.",
       "quiz": "Ce quiz vous aide à trouver l’univers de sculpture qui vous ressemble. Je reste là si vous avez une question.",
       "about": "Vous découvrez ici Marcos et sa démarche. Voulez-vous savoir comment il travaille la matière ?",
       "exhibitions": "Vous êtes sur la page des expositions. Je peux aussi vous montrer des pièces ou vous parler de la technique.",
@@ -1427,6 +1429,13 @@
       "contactPage": "Vous pouvez écrire à Marcos ici. En attendant, je peux vous parler de sa technique ou vous montrer des pièces.",
       "contact": "Marcos répond personnellement. Écrivez-lui depuis la page de contact.",
       "looking": "Dites-moi ce qui vous ferait plaisir. Si vous hésitez, le quiz peut aussi vous donner une piste."
+    },
+    "recreate": {
+      "intro": "Voici un prompt pour imaginer une sculpture dans l’esprit de « {title} » :",
+      "note": "L’IA en propose une interprétation, pas une copie exacte. Il faut un compte pour générer l’image : {count, plural, one {la première est offerte} other {les # premières sont offertes}}.",
+      "open": "Ouvrir dans l’Expérience IA",
+      "copy": "Copier",
+      "copied": "Copié"
     },
     "status": {
       "availableAt": "Disponible · {price} €",
