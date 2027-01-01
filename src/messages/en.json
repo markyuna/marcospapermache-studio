@@ -14,7 +14,8 @@
   "AccountMenu": {
     "login": "Log in",
     "accountLabel": "My account",
-    "dashboard": "My dashboard"
+    "dashboard": "My dashboard",
+    "admin": "Admin"
   },
   "Hero": {
     "badge": "CONTEMPORARY ART · UNIQUE PIECES",
