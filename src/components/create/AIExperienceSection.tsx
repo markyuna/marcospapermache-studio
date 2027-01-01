@@ -142,6 +142,27 @@ function ColorSwatch({ colorId }: { colorId: ColorOption }) {
   );
 }
 
+// Room taken by the site header at the top of the window.
+const HEADER_OFFSET = 90;
+
+// Puts an element in the middle of the window, below the header. On wide screens
+// the result panel is as tall as the form, so its top edge is far from what it
+// shows: aim at the content itself, never at the panel.
+function scrollToCenter(element: HTMLElement | null) {
+  if (!element) return;
+
+  const { top, height } = element.getBoundingClientRect();
+  const freeSpace = window.innerHeight - HEADER_OFFSET - height;
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  window.scrollTo({
+    top: top + window.scrollY - HEADER_OFFSET - Math.max(freeSpace / 2, 0),
+    behavior: reducedMotion ? "instant" : "smooth",
+  });
+}
+
 export default function AIExperienceSection() {
   const t = useTranslations("AIExperience");
   const router = useRouter();
@@ -290,7 +311,7 @@ export default function AIExperienceSection() {
   const [isRedirectingToCheckout, setIsRedirectingToCheckout] = useState(false);
   const [paymentSuccessMessage, setPaymentSuccessMessage] = useState("");
 
-  const resultRef = useRef<HTMLDivElement | null>(null);
+  const loadingRef = useRef<HTMLDivElement | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
 
   // Prompt coming from a link (?prompt=, e.g. the quiz): fill the field and
@@ -413,6 +434,11 @@ export default function AIExperienceSection() {
     return () => {
       window.removeEventListener("beforeunload", handleBeforeUnload);
     };
+  }, [isLoading]);
+
+  // The finished image does the same once it has loaded (see onLoad below).
+  useEffect(() => {
+    if (isLoading) scrollToCenter(loadingRef.current);
   }, [isLoading]);
 
   // Visible generation counter: signup pitch → free allowance → paid credits.
@@ -578,18 +604,6 @@ export default function AIExperienceSection() {
     });
   }
 
-  function scrollToResult(offset = 100) {
-    if (!resultRef.current || typeof window === "undefined") return;
-
-    const top =
-      resultRef.current.getBoundingClientRect().top + window.scrollY - offset;
-
-    window.scrollTo({
-      top,
-      behavior: "smooth",
-    });
-  }
-
   async function handleGenerate() {
     if (!fullPrompt) {
       setError(t("errors.emptyPrompt"));
@@ -625,10 +639,6 @@ export default function AIExperienceSection() {
       setIsLoading(true);
       setError("");
       setGeneratedImage(null);
-
-      requestAnimationFrame(() => {
-        scrollToResult(90);
-      });
 
       const frameFlag = creationType === "wall" ? withFrame : false;
       let requestInit: RequestInit;
@@ -708,9 +718,6 @@ export default function AIExperienceSection() {
         }
       }
 
-      setTimeout(() => {
-        scrollToResult(90);
-      }, 250);
     } catch (err) {
       const message =
         err instanceof Error ? err.message : t("errors.unknown");
@@ -1363,7 +1370,7 @@ export default function AIExperienceSection() {
           </div>
         </div>
 
-        <div ref={resultRef} className="flex flex-col">
+        <div className="flex flex-col">
           <div className="relative flex min-h-[360px] flex-1 items-center justify-center overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] md:min-h-[440px] md:p-5 xl:p-6">
             {!generatedImage && !isLoading ? (
               <div className="mx-auto max-w-md text-center">
@@ -1394,7 +1401,10 @@ export default function AIExperienceSection() {
                   aria-live="assertive"
                   aria-busy="true"
                 >
-                  <div className="mx-auto flex max-w-md flex-col items-center px-6 text-center">
+                  <div
+                    ref={loadingRef}
+                    className="mx-auto flex max-w-md flex-col items-center px-6 text-center"
+                  >
                     <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-full border border-[#d9b08c]/25 bg-[#d9b08c]/10">
                       <span className="absolute inline-flex h-20 w-20 animate-ping rounded-full border border-[#d9b08c]/20" />
                       <Loader2 className="relative z-10 h-9 w-9 animate-spin text-[#e3bf9d]" />
@@ -1424,7 +1434,8 @@ export default function AIExperienceSection() {
                   width={1024}
                   height={1024}
                   sizes="(max-width: 1280px) 100vw, 50vw"
-                  className="h-auto max-h-[760px] w-auto max-w-full object-contain"
+                  className="h-auto max-h-[clamp(220px,100svh_-_130px,760px)] w-auto max-w-full object-contain"
+                  onLoad={(e) => scrollToCenter(e.currentTarget)}
                   draggable={false}
                   onContextMenu={(e) => e.preventDefault()}
                   style={{ WebkitTouchCallout: "none" }}
