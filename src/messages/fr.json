@@ -720,6 +720,8 @@
       "withFrameDescription": "Intégration dans un cadre fin et ouvert, où la sculpture interagit avec la structure sans être enfermée.",
       "frameColor": "Couleur du cadre",
       "frameMaterial": "Matériau du cadre",
+      "frameGlass": "Vitre transparente",
+      "frameGlassDescription": "La sculpture est posée sur une vitre : on voit le mur et son ombre derrière, avec un léger reflet.",
       "objectSizeLabel": "Taille de l’objet",
       "objectUsageLabel": "Usage",
       "objectFinishLabel": "Finition",

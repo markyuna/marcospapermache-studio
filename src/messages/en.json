@@ -720,6 +720,8 @@
       "withFrameDescription": "Integrated into a slim open frame, where the sculpture interacts with the structure without being enclosed.",
       "frameColor": "Frame color",
       "frameMaterial": "Frame material",
+      "frameGlass": "Clear glass pane",
+      "frameGlassDescription": "The sculpture is mounted on glass: the wall and its shadow show behind it, with a faint reflection.",
       "objectSizeLabel": "Object size",
       "objectUsageLabel": "Usage",
       "objectFinishLabel": "Finish",

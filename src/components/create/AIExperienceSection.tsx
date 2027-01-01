@@ -256,6 +256,7 @@ export default function AIExperienceSection() {
   const [withFrame, setWithFrame] = useState(false);
   const [frameColor, setFrameColor] = useState<FrameColor>("black");
   const [frameMaterial, setFrameMaterial] = useState<FrameMaterial>("metal");
+  const [frameGlass, setFrameGlass] = useState(false);
 
   const [selectedObjectUsage, setSelectedObjectUsage] =
     useState<ObjectUsage>("table");
@@ -326,6 +327,7 @@ export default function AIExperienceSection() {
       if (prefill.frame && prefill.frameMaterial) {
         setFrameMaterial(PANEL_FRAME_MATERIAL[prefill.frameMaterial]);
       }
+      setFrameGlass(prefill.frame && prefill.frameGlass === true);
     }
 
     // Light placement and diffusion only exist for light sculptures.
@@ -482,6 +484,7 @@ export default function AIExperienceSection() {
           withFrame,
           frameColor,
           frameMaterial,
+          frameGlass,
           objectSize: selectedObjectSize,
           objectUsage: selectedObjectUsage,
           objectFinish: selectedObjectFinish,
@@ -499,6 +502,7 @@ export default function AIExperienceSection() {
     [
       creationType,
       frameColor,
+      frameGlass,
       frameMaterial,
       prompt,
       selectedColors,
@@ -516,6 +520,49 @@ export default function AIExperienceSection() {
       withFrame,
     ],
   );
+
+  function renderToggle(
+    title: string,
+    description: string,
+    active: boolean,
+    onToggle: () => void,
+  ) {
+    return (
+      <button
+        type="button"
+        disabled={isLoading}
+        aria-pressed={active}
+        onClick={onToggle}
+        className={[
+          "mt-4 flex w-full items-start gap-3 rounded-[1.35rem] border px-4 py-4 text-left transition duration-300 disabled:cursor-not-allowed disabled:opacity-60",
+          active
+            ? "border-[#d9b08c] bg-[#d9b08c]/14 text-white shadow-[0_0_0_1px_rgba(217,176,140,0.22)]"
+            : "border-white/10 bg-white/[0.05] text-neutral-300 hover:border-white/20 hover:bg-white/[0.09] hover:text-white",
+        ].join(" ")}
+      >
+        <span
+          className={[
+            "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition duration-300",
+            active
+              ? "border-[#e3bf9d] bg-[#e3bf9d] text-black"
+              : "border-white/20 bg-transparent text-transparent",
+          ].join(" ")}
+        >
+          <Check className="h-3.5 w-3.5" />
+        </span>
+
+        <span className="flex-1">
+          <span className="flex items-center gap-2 text-sm font-medium">
+            <Sparkles className="h-4 w-4 text-[#e3bf9d]" />
+            {title}
+          </span>
+          <span className="mt-1 block text-sm leading-6 text-neutral-400">
+            {description}
+          </span>
+        </span>
+      </button>
+    );
+  }
 
   function toggleColor(colorId: ColorOption) {
     setSelectedColors((current) => {
@@ -957,38 +1004,12 @@ export default function AIExperienceSection() {
                     {t("form.optionsLabel")}
                   </p>
 
-                  <button
-                    type="button"
-                    disabled={isLoading}
-                    onClick={() => setWithFrame((prev) => !prev)}
-                    className={[
-                      "mt-4 flex w-full items-start gap-3 rounded-[1.35rem] border px-4 py-4 text-left transition duration-300 disabled:cursor-not-allowed disabled:opacity-60",
-                      withFrame
-                        ? "border-[#d9b08c] bg-[#d9b08c]/14 text-white shadow-[0_0_0_1px_rgba(217,176,140,0.22)]"
-                        : "border-white/10 bg-white/[0.05] text-neutral-300 hover:border-white/20 hover:bg-white/[0.09] hover:text-white",
-                    ].join(" ")}
-                  >
-                    <span
-                      className={[
-                        "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition duration-300",
-                        withFrame
-                          ? "border-[#e3bf9d] bg-[#e3bf9d] text-black"
-                          : "border-white/20 bg-transparent text-transparent",
-                      ].join(" ")}
-                    >
-                      <Check className="h-3.5 w-3.5" />
-                    </span>
-
-                    <span className="flex-1">
-                      <span className="flex items-center gap-2 text-sm font-medium">
-                        <Sparkles className="h-4 w-4 text-[#e3bf9d]" />
-                        {t("form.withFrame")}
-                      </span>
-                      <span className="mt-1 block text-sm leading-6 text-neutral-400">
-                        {t("form.withFrameDescription")}
-                      </span>
-                    </span>
-                  </button>
+                  {renderToggle(
+                    t("form.withFrame"),
+                    t("form.withFrameDescription"),
+                    withFrame,
+                    () => setWithFrame((prev) => !prev),
+                  )}
                 </div>
 
                 {withFrame ? (
@@ -1029,6 +1050,15 @@ export default function AIExperienceSection() {
                           </div>
                         ))}
                       </div>
+                    </div>
+
+                    <div className="mt-5">
+                      {renderToggle(
+                        t("form.frameGlass"),
+                        t("form.frameGlassDescription"),
+                        frameGlass,
+                        () => setFrameGlass((prev) => !prev),
+                      )}
                     </div>
                   </>
                 ) : null}
