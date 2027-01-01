@@ -44,6 +44,7 @@ Public:
 - `POST /api/commandes` — submit a custom order (sends email via Resend)
 - `GET /api/commandes/token` — signed token the order form must send back (anti-spam)
 - `GET /api/user/commande-defaults` — signed-in customer's details, to prefill the order form on static pages
+- `GET /api/user/role` — whether the signed-in user is an admin (shows the admin link in the account menu)
 - `POST /api/generate-image` — OpenAI image generation (DALL-E 3)
 - `GET /api/health` — health check
 - `POST /api/analytics/collect` — first-party analytics beacon (page views, engagement, events)

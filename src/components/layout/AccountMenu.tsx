@@ -1,5 +1,6 @@
 "use client";
 
+import NextLink from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { User } from "@supabase/supabase-js";
@@ -26,6 +27,7 @@ export default function AccountMenu({ onNavigate }: AccountMenuProps = {}) {
   const t = useTranslations("AccountMenu");
 
   const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [adminUserId, setAdminUserId] = useState<string | null>(null);
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
   const [dropdownPosition, setDropdownPosition] = useState<DropdownPosition | null>(null);
@@ -57,6 +59,24 @@ export default function AccountMenu({ onNavigate }: AccountMenuProps = {}) {
 
     return () => subscription.unsubscribe();
   }, [refreshAuthState]);
+
+  const userId = currentUser?.id;
+
+  useEffect(() => {
+    if (!userId) return;
+
+    const controller = new AbortController();
+
+    fetch("/api/user/role", { signal: controller.signal })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => setAdminUserId(data?.isAdmin ? userId : null))
+      // Without an answer the menu simply stays the customer one.
+      .catch(() => {});
+
+    return () => controller.abort();
+  }, [userId]);
+
+  const isAdmin = Boolean(userId) && adminUserId === userId;
 
   const updateDropdownPosition = useCallback(() => {
     const trigger = triggerRef.current;
@@ -164,6 +184,21 @@ export default function AccountMenu({ onNavigate }: AccountMenuProps = {}) {
               >
                 {t("dashboard")}
               </Link>
+
+              {/* The admin lives outside the locale routes, hence next/link. */}
+              {isAdmin ? (
+                <NextLink
+                  href="/admin"
+                  prefetch={false}
+                  onClick={() => {
+                    setShowDropdown(false);
+                    onNavigate?.();
+                  }}
+                  className="block rounded-xl px-3 py-2.5 text-sm font-medium text-neutral-700 transition hover:bg-[#f8f1e8] hover:text-neutral-950"
+                >
+                  {t("admin")}
+                </NextLink>
+              ) : null}
 
               <div className="mt-1 px-1">
                 <LogoutButton onLoggedOut={onNavigate} />

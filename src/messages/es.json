@@ -14,7 +14,8 @@
   "AccountMenu": {
     "login": "Iniciar sesión",
     "accountLabel": "Mi cuenta",
-    "dashboard": "Mi panel"
+    "dashboard": "Mi panel",
+    "admin": "Administración"
   },
   "Hero": {
     "badge": "ARTE CONTEMPORÁNEO · PIEZAS ÚNICAS",

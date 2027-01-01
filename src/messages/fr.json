@@ -14,7 +14,8 @@
   "AccountMenu": {
     "login": "Se connecter",
     "accountLabel": "Mon compte",
-    "dashboard": "Mon tableau de bord"
+    "dashboard": "Mon tableau de bord",
+    "admin": "Administration"
   },
   "Hero": {
     "badge": "ART CONTEMPORAIN · PIÈCES UNIQUES",
