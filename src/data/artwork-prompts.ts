@@ -1,7 +1,8 @@
 // src/data/artwork-prompts.ts
 // Ready-made generator prompts, one per sculpture, offered by the site assistant
-// ("Recreate it with AI"). They only describe what is visible in the piece; the
-// options fill the panel of /create. Each text must fit in
+// ("Recreate it with AI"). They describe the piece as its cover photo shows it
+// (shapes, colours, frame): look at the photo before writing one. The options
+// fill the panel of /create. Each text must fit in
 // MAX_PREFILL_PROMPT_LENGTH (500). A sculpture missing here gets an automatic
 // prompt built from its own record (src/lib/assistant/recreate.ts).
 import type { GeneratorConfig } from "@/data/quiz/generator";
@@ -15,146 +16,146 @@ export type ArtworkPrompt = {
 export const ARTWORK_PROMPTS: Record<string, ArtworkPrompt> = {
   "chat-dore": {
     prompt: {
-      fr: "Sculpture murale en papier mâché d’un chat stylisé, construit en formes géométriques inspirées de l’origami. Structure ajourée qui laisse passer la lumière, surface dorée, petites touches arc-en-ciel et nœud en tissu arc-en-ciel sur la tête. Le chat semble flotter dans son cadre.",
-      en: "Papier-mâché wall sculpture of a stylized cat built from origami-inspired geometric shapes. Openwork structure that lets the light through, golden surface, small rainbow touches and a rainbow fabric bow on its head. The cat seems to float inside its frame.",
-      es: "Escultura mural de papel maché de un gato estilizado, construido con formas geométricas inspiradas en el origami. Estructura calada que deja pasar la luz, superficie dorada, pequeños toques arcoíris y un lazo de tela arcoíris en la cabeza. El gato parece flotar en su marco.",
+      fr: "Sculpture murale en papier mâché d’un chat stylisé, tout en hauteur, à la longue queue courbée. Silhouette dorée et ajourée, comme un vitrail sans verre : polygones irréguliers remplis de fines barres parallèles, quelques-unes peintes aux couleurs de l’arc-en-ciel. Un nœud en tissu arc-en-ciel à la nuque. Fin cadre noir au fond vide et clair, la queue dépasse en bas du cadre.",
+      en: "Papier-mâché wall sculpture of a tall stylized cat with a long curved tail. Golden openwork silhouette, like stained glass without the glass: irregular polygons filled with thin parallel bars, a few of them painted in rainbow colours. A rainbow fabric bow at the back of its neck. Thin black frame with an empty light background, the tail hanging below the frame.",
+      es: "Escultura mural de papel maché de un gato estilizado y alargado, con una larga cola curvada. Silueta dorada y calada, como una vidriera sin vidrio: polígonos irregulares rellenos de finas barras paralelas, algunas pintadas con los colores del arcoíris. Un lazo de tela arcoíris en la nuca. Marco negro fino con fondo vacío y claro, la cola sobresale por debajo del marco.",
     },
-    config: { type: "mural", direction: "origami", colors: ["dore", "multicolore"], size: "50x70", frame: true, frameColor: "noir", frameMaterial: "metal" },
+    config: { type: "mural", direction: "geometrique", colors: ["dore", "multicolore"], size: "50x70", frame: true, frameColor: "noir", frameMaterial: "metal" },
   },
   emergences: {
     prompt: {
-      fr: "Sculpture murale en papier mâché au relief organique, inspirée des cellules et des alvéoles naturelles. Les cavités et les courbes s’enchaînent dans un mouvement fluide, comme une matière vivante qui grandit, et la lumière rasante en révèle la profondeur.",
-      en: "Papier-mâché wall sculpture with an organic relief inspired by cells and natural honeycombs. Hollows and curves follow one another in a fluid movement, like living matter growing, and raking light reveals their depth.",
-      es: "Escultura mural de papel maché con un relieve orgánico inspirado en las células y los alveolos naturales. Las cavidades y las curvas se encadenan en un movimiento fluido, como una materia viva que crece, y la luz rasante revela su profundidad.",
+      fr: "Relief mural en papier mâché entièrement blanc et mat, sur un panneau rectangulaire. Au centre, un groupe de grandes alvéoles hexagonales irrégulières et profondes, comme une ruche, laisse voir d’autres formes dessous. Tout autour, la matière ondule en plis doux, comme des racines ou du tissu. Lumière rasante, ombres délicates. Cadre en chêne clair, avec un espace vide entre le panneau et le cadre.",
+      en: "All-white matte papier-mâché wall relief on a rectangular panel. At the centre, a cluster of large, deep, irregular hexagonal cells, like a beehive, reveals more shapes underneath. All around, the material ripples in soft folds, like roots or fabric. Raking light, delicate shadows. Light oak frame, with an empty gap between the panel and the frame.",
+      es: "Relieve mural de papel maché completamente blanco y mate, sobre un panel rectangular. En el centro, un grupo de grandes alveolos hexagonales irregulares y profundos, como una colmena, deja ver otras formas debajo. Alrededor, la materia ondula en pliegues suaves, como raíces o tela. Luz rasante, sombras delicadas. Marco de roble claro, con un espacio vacío entre el panel y el marco.",
     },
-    config: { type: "mural", direction: "organique", colors: [], size: "50x70", frame: false, texture: "relief" },
+    config: { type: "mural", direction: "organique", colors: ["blanc"], size: "50x70", frame: true, frameColor: "dore", frameMaterial: "bois", texture: "relief" },
   },
   "eveil-lumineux": {
     prompt: {
-      fr: "Lampe sculpturale en papier mâché aux lignes fluides, presque aquatiques, autour d’un cercle central rétroéclairé qui évoque un œil ouvert sur le monde. Touches dorées texturées qui captent la lumière, présence douce et contemporaine.",
-      en: "Papier-mâché sculptural lamp with fluid, almost aquatic lines flowing around a backlit central circle that suggests an eye open to the world. Textured golden accents catch the light, with a soft contemporary presence.",
-      es: "Lámpara escultural de papel maché con líneas fluidas, casi acuáticas, alrededor de un círculo central retroiluminado que evoca un ojo abierto al mundo. Toques dorados con textura que captan la luz, presencia suave y contemporánea.",
+      fr: "Lampe sculpturale en papier mâché blanc mat, à la silhouette ovale penchée, posée sur un socle rectangulaire blanc. Dans le haut, un grand anneau de lumière blanche, vide au centre. À gauche, des nervures ramifiées et ajourées, comme une feuille ou une aile. À droite, un large ruban strié brun doré s’enroule autour de l’anneau et descend jusqu’au socle.",
+      en: "Sculptural lamp in matte white papier-mâché, a leaning oval silhouette on a white rectangular base. Near the top, a large ring of white light, empty in the middle. On the left, branching openwork ribs, like a leaf or a wing. On the right, a wide ridged golden-brown ribbon curls around the ring and runs down to the base.",
+      es: "Lámpara escultural de papel maché blanco mate, de silueta ovalada e inclinada, sobre una base rectangular blanca. Arriba, un gran anillo de luz blanca, vacío en el centro. A la izquierda, nervaduras ramificadas y caladas, como una hoja o un ala. A la derecha, una ancha cinta estriada de color marrón dorado rodea el anillo y baja hasta la base.",
     },
-    config: { type: "luminosa", direction: "organique", colors: ["dore"], size: "30x40", frame: false, lightType: "table", lightDiffusion: "interieure", texture: "relief" },
+    config: { type: "luminosa", direction: "organique", colors: ["blanc", "dore"], size: "30x40", frame: false, lightType: "table", lightDiffusion: "interieure", texture: "relief" },
   },
   "fleur-de-lys": {
     prompt: {
-      fr: "Petit tableau mural avec une fleur de lys sculptée en papier mâché, posée sur la vitre transparente d’un cadre en bois. De minuscules lumières LED intégrées l’entourent d’une lueur douce. Composition centrée, élégante et raffinée.",
-      en: "Small wall piece with a fleur-de-lis sculpted in papier-mâché, set on the clear glass of a wooden frame. Tiny integrated LED lights surround it with a soft glow. Centred, elegant and refined composition.",
-      es: "Pequeño cuadro mural con una flor de lis esculpida en papel maché, colocada sobre el vidrio transparente de un marco de madera. Diminutas luces LED integradas la rodean de un brillo suave. Composición centrada, elegante y refinada.",
+      fr: "Sculpture murale en papier mâché d’une grande fleur de lys naturelle (la fleur du jardin, pas le symbole royal), avec sa tige et deux feuilles. Pétales ondulés aux bords retroussés, rose poudré et blanc, rehaussés d’or patiné, petites étamines blanches au centre. Fleur posée sur un fond clair et vide, dans un large cadre noir en bois. Douce lueur de mini lumières LED.",
+      en: "Papier-mâché wall sculpture of one large natural lily flower (the garden flower, not the royal emblem), with its stem and two leaves. Wavy petals with curled edges, powder pink and white, highlighted with aged gold, small white stamens at the centre. The flower sits on an empty light background in a wide black wooden frame. Soft glow of tiny LED lights.",
+      es: "Escultura mural de papel maché de una gran flor de lirio natural (la flor del jardín, no el emblema real), con su tallo y dos hojas. Pétalos ondulados de bordes rizados, rosa empolvado y blanco, realzados con dorado envejecido, pequeños estambres blancos en el centro. La flor está sobre un fondo claro y vacío, en un ancho marco negro de madera. Brillo suave de mini luces LED.",
     },
-    config: { type: "mural", direction: "lumineux", colors: [], size: "30x40", frame: true, frameMaterial: "bois" },
+    config: { type: "mural", direction: "botanique", colors: ["dore", "rose", "blanc"], size: "30x40", frame: true, frameColor: "noir", frameMaterial: "bois", texture: "relief" },
   },
   "fragmentation-chromatique": {
     prompt: {
-      fr: "Sculpture murale abstraite faite de fragments de papier mâché façonnés et peints à la main. Éclats de couleurs vives, assemblage précis et espaces vides entre les morceaux, comme une forme qui se défait et se recompose.",
-      en: "Abstract wall sculpture made of papier-mâché fragments shaped and painted by hand. Bursts of vivid colour, precise assembly and empty spaces between the pieces, like a form coming apart and being rebuilt.",
-      es: "Escultura mural abstracta hecha de fragmentos de papel maché modelados y pintados a mano. Destellos de colores vivos, ensamblaje preciso y espacios vacíos entre las piezas, como una forma que se deshace y se recompone.",
+      fr: "Sculpture murale en papier mâché : un buste humain de profil, composé d’une vingtaine de fragments blancs et irréguliers, séparés par des espaces vides, comme une mosaïque brisée. Les fragments sont éclaboussés de peinture bleue, jaune, orange et verte, avec des coulures et des lignes fines. Fond clair et vide, cadre noir.",
+      en: "Papier-mâché wall sculpture: a human bust in profile made of about twenty irregular white fragments separated by empty gaps, like a broken mosaic. The fragments are splashed with blue, yellow, orange and green paint, with drips and fine lines. Empty light background, black frame.",
+      es: "Escultura mural de papel maché: un busto humano de perfil, compuesto por una veintena de fragmentos blancos e irregulares, separados por espacios vacíos, como un mosaico roto. Los fragmentos están salpicados de pintura azul, amarilla, naranja y verde, con chorreos y líneas finas. Fondo claro y vacío, marco negro.",
     },
-    config: { type: "mural", direction: "abstrait", colors: ["multicolore"], size: "30x40", frame: true, frameColor: "noir", frameMaterial: "bois" },
+    config: { type: "mural", direction: "figuratif", colors: ["blanc", "bleu", "jaune", "orange"], size: "30x40", frame: true, frameColor: "noir", frameMaterial: "bois" },
   },
   "fusion-des-consciences": {
     prompt: {
-      fr: "Sculpture murale en papier mâché représentant la rencontre de deux consciences : deux formes en relief venues de mondes différents se rejoignent et fusionnent en une seule. Composition symbolique, calme et puissante.",
-      en: "Papier-mâché wall sculpture showing the meeting of two consciousnesses: two relief forms from different worlds come together and merge into one. Symbolic composition, calm and powerful.",
-      es: "Escultura mural de papel maché que representa el encuentro de dos conciencias: dos formas en relieve llegadas de mundos distintos se unen y se funden en una sola. Composición simbólica, serena y poderosa.",
+      fr: "Sculpture murale en papier mâché, ajourée, en forme de S : deux masses organiques, violette en haut et bleu turquoise en bas, se rejoignent au centre dans une spirale enroulée. Chaque masse est percée de rangées de trous ronds, comme des alvéoles, séparées par de longues nervures sinueuses. Bords irréguliers, comme une matière étirée et déchirée. Le violet se fond dans le turquoise, peinture très brillante, comme laquée. Fond clair et vide visible à travers les trous.",
+      en: "Openwork papier-mâché wall sculpture shaped like an S: two organic masses, violet at the top and turquoise blue at the bottom, meet at the centre in a curled spiral. Each mass is pierced with rows of round holes, like honeycomb cells, separated by long winding ribs. Irregular edges, like stretched and torn matter. The violet melts into the turquoise, very glossy, lacquer-like paint. Plain light background visible through the holes.",
+      es: "Escultura mural calada de papel maché en forma de S: dos masas orgánicas, violeta arriba y azul turquesa abajo, se unen en el centro en una espiral enroscada. Cada masa está perforada con filas de agujeros redondos, como alveolos, separadas por largas nervaduras sinuosas. Bordes irregulares, como una materia estirada y desgarrada. El violeta se funde con el turquesa, pintura muy brillante, como lacada. Fondo claro y vacío visible a través de los agujeros.",
     },
-    config: { type: "mural", direction: "abstrait", colors: [], size: "30x40", frame: true, frameColor: "noir", frameMaterial: "metal" },
+    config: { type: "mural", direction: "organique", colors: ["bleu", "turquoise", "degrade"], size: "30x40", frame: true, frameColor: "noir", frameMaterial: "metal", texture: "relief" },
   },
   "harmonie-naturelle": {
     prompt: {
-      fr: "Sculpture murale en papier mâché où des fleurs, des racines et des formes végétales en pleine croissance débordent d’un cadre aux lignes strictes. Volumes modelés à la main, nuances de blanc, d’or et de vert, matière délicate et vivante.",
-      en: "Papier-mâché wall sculpture where flowers, roots and growing plant forms spill out of a strict, straight-lined frame. Hand-modelled volumes in shades of white, gold and green, delicate and living material.",
-      es: "Escultura mural de papel maché en la que flores, raíces y formas vegetales en pleno crecimiento desbordan un marco de líneas rectas. Volúmenes modelados a mano, matices de blanco, dorado y verde, materia delicada y viva.",
+      fr: "Sculpture murale en papier mâché : de longues tiges brunes et dorées montent en courbes, avec des fleurs blanches proches de l’arum, au cœur jaune, et de grandes feuilles vertes aux bords ondulés rehaussés d’or. Les plantes s’enroulent et débordent d’un fin cadre noir ouvert, sans fond. Volumes généreux, peinture satinée, esprit Art nouveau.",
+      en: "Papier-mâché wall sculpture: long brown and golden stems rise in curves, with white calla-like flowers with yellow hearts, and large green leaves with ruffled edges highlighted in gold. The plants twist and spill out of a thin open black frame with no backing. Generous volumes, satin paint, Art Nouveau spirit.",
+      es: "Escultura mural de papel maché: largos tallos marrones y dorados suben en curvas, con flores blancas parecidas a calas, de corazón amarillo, y grandes hojas verdes de bordes ondulados realzados en dorado. Las plantas se enroscan y desbordan un fino marco negro abierto, sin fondo. Volúmenes generosos, pintura satinada, espíritu Art nouveau.",
     },
-    config: { type: "mural", direction: "botanique", colors: ["blanc", "dore", "vert"], size: "50x70", frame: true, frameColor: "noir", frameMaterial: "metal" },
+    config: { type: "mural", direction: "botanique", colors: ["vert", "dore", "blanc"], size: "50x70", frame: true, frameColor: "noir", frameMaterial: "metal", texture: "relief" },
   },
   iron: {
     prompt: {
-      fr: "Sculpture lumineuse en papier mâché d’un oiseau aquatique au long cou incliné, plumes modelées une à une. Des branches et des feuilles montent du socle jusqu’au bec. Finition dorée, lumière LED douce qui traverse les plumes.",
-      en: "Luminous papier-mâché sculpture of a water bird with a long bowed neck and feathers modelled one by one. Branches and leaves rise from the base up to its beak. Golden finish, soft LED light shining through the feathers.",
-      es: "Escultura luminosa de papel maché de un ave acuática de largo cuello inclinado, con plumas modeladas una a una. Ramas y hojas suben desde la base hasta el pico. Acabado dorado, luz LED suave que atraviesa las plumas.",
+      fr: "Sculpture lumineuse en papier mâché d’un oiseau aquatique debout sur un socle rond, entièrement doré. Long cou incliné vers l’avant et long bec pointé vers le bas, qui rejoint des branches torsadées dorées aux petites feuilles blanches. Plumes modelées une à une sur l’aile ; une lumière chaude s’échappe entre elles.",
+      en: "Luminous papier-mâché sculpture of a water bird standing on a round base, golden all over. Long neck bowed forward and a long beak pointing down to meet twisted golden branches with small white leaves. Feathers modelled one by one on the wing, with warm light escaping between them.",
+      es: "Escultura luminosa de papel maché de un ave acuática de pie sobre una base redonda, toda dorada. Largo cuello inclinado hacia delante y largo pico apuntando hacia abajo, que se une a unas ramas retorcidas doradas con pequeñas hojas blancas. Plumas modeladas una a una en el ala; una luz cálida sale entre ellas.",
     },
-    config: { type: "luminosa", direction: "figuratif", colors: ["dore"], size: "30x40", frame: false, lightType: "table", lightDiffusion: "ajouree", texture: "relief" },
+    config: { type: "luminosa", direction: "figuratif", colors: ["dore", "blanc"], size: "30x40", frame: false, lightType: "table", lightDiffusion: "ajouree", texture: "relief" },
   },
   "lampe-totem": {
     prompt: {
-      fr: "Lampe totem en papier mâché montée sur trois pieds élancés. Corps blanc ajouré, décoré de motifs géométriques noirs peints à la main. La lumière chaude passe par les ouvertures, dans un style ethnique contemporain.",
-      en: "Papier-mâché totem lamp standing on three slender legs. White openwork body decorated with hand-painted black geometric patterns. Warm light passes through the openings, in a contemporary ethnic style.",
-      es: "Lámpara tótem de papel maché sobre tres patas estilizadas. Cuerpo blanco calado, decorado con motivos geométricos negros pintados a mano. La luz cálida pasa por las aberturas, con un estilo étnico contemporáneo.",
+      fr: "Petite lampe de table en papier mâché sur trois pieds blancs, coniques et écartés. Corps arrondi blanc à la texture brute, percé d’ouvertures irrégulières aux bords arrondis, à l’intérieur orangé. Large bande noire en haut, fine bande noire au milieu et lignes noires croisées, peintes à la main. Lumière chaude à travers les ouvertures.",
+      en: "Small papier-mâché table lamp on three white, tapered, splayed legs. Rounded white body with a raw texture, pierced with irregular openings with rounded edges and an orange interior. Wide black band at the top, thin black band around the middle and hand-painted crossing black lines. Warm light through the openings.",
+      es: "Pequeña lámpara de mesa de papel maché sobre tres patas blancas, cónicas y abiertas. Cuerpo redondeado blanco de textura rugosa, perforado con aberturas irregulares de bordes redondeados e interior anaranjado. Ancha banda negra arriba, fina banda negra en el centro y líneas negras cruzadas, pintadas a mano. Luz cálida a través de las aberturas.",
     },
-    config: { type: "luminosa", direction: "geometrique", colors: ["noir", "blanc"], size: "30x40", frame: false, lightType: "table", lightDiffusion: "ajouree" },
+    config: { type: "luminosa", direction: "geometrique", colors: ["noir", "blanc", "orange"], size: "30x40", frame: false, lightType: "table", lightDiffusion: "ajouree" },
   },
   "lanterne-plafonnier": {
     prompt: {
-      fr: "Lanterne de plafond en papier mâché, inspirée des luminaires coloniaux de Cuba. Motifs ornementaux sculptés en détail à la main, finition dorée, suspendue à une chaîne. Lumière chaleureuse à travers ses panneaux latéraux.",
-      en: "Papier-mâché ceiling lantern inspired by the colonial lights of Cuba. Ornamental motifs sculpted by hand in fine detail, golden finish, hanging from a chain. Warm light shining through its side panels.",
-      es: "Farol de techo de papel maché inspirado en las luminarias coloniales de Cuba. Motivos ornamentales esculpidos a mano con detalle, acabado dorado, suspendido de una cadena. Luz cálida a través de sus paneles laterales.",
+      fr: "Lanterne ancienne en papier mâché, suspendue à une chaîne noire, inspirée des luminaires coloniaux de Cuba. Corps à plusieurs pans, plus étroit en bas, avec de hautes fenêtres rectangulaires d’où sort une lumière chaude. Feuillages sculptés, volutes et vrilles torsadées en haut, sur les arêtes et en bas. Patine cuivre et or vieilli.",
+      en: "Antique-style papier-mâché lantern hanging from a black chain, inspired by the colonial lights of Cuba. Multi-sided body, narrower at the bottom, with tall rectangular windows giving off warm light. Sculpted foliage, scrolls and twisted tendrils at the top, along the edges and at the bottom. Copper and aged gold patina.",
+      es: "Farol antiguo de papel maché, suspendido de una cadena negra, inspirado en las luminarias coloniales de Cuba. Cuerpo de varias caras, más estrecho abajo, con altas ventanas rectangulares de las que sale una luz cálida. Follaje esculpido, volutas y zarcillos retorcidos arriba, en las aristas y abajo. Pátina de cobre y dorado envejecido.",
     },
-    config: { type: "luminosa", direction: "lumineux", colors: ["dore"], size: "50x70", frame: false, lightType: "suspension", lightDiffusion: "ajouree", texture: "relief" },
+    config: { type: "luminosa", direction: "botanique", colors: ["dore", "brun"], size: "50x70", frame: false, lightType: "suspension", lightDiffusion: "ajouree", texture: "relief" },
   },
   "ondulation-lumineuse": {
     prompt: {
-      fr: "Lampe-sculpture abstraite en papier mâché aux courbes fluides. Surface blanche et mate, ouvertures sculptées d’où sort une lumière douce, blanche et jaune. Silhouette organique, élégante et épurée.",
-      en: "Abstract papier-mâché lamp sculpture with fluid curves. Matte white surface and sculpted openings that give off a soft white and yellow light. Organic, elegant and uncluttered silhouette.",
-      es: "Lámpara-escultura abstracta de papel maché con curvas fluidas. Superficie blanca y mate, aberturas esculpidas de las que sale una luz suave, blanca y amarilla. Silueta orgánica, elegante y depurada.",
+      fr: "Lampe-sculpture abstraite en papier mâché, haute et sinueuse, comme un large ruban épais qui s’enroule sur lui-même en forme de S. Surface mate gris-bleu pâle, légèrement texturée, aux bords nets et arrondis. Dans les grandes ouvertures creusées entre les plis, une lumière jaune vif éclaire l’intérieur.",
+      en: "Abstract papier-mâché lamp sculpture, tall and sinuous, like a wide thick ribbon folding over itself in an S shape. Matte pale grey-blue surface, slightly textured, with clean rounded edges. Inside the large hollows carved between the folds, a bright yellow light glows.",
+      es: "Lámpara-escultura abstracta de papel maché, alta y sinuosa, como una cinta ancha y gruesa que se enrolla sobre sí misma en forma de S. Superficie mate de un gris azulado pálido, con una ligera textura y bordes limpios y redondeados. En las grandes aberturas entre los pliegues, una luz amarilla intensa ilumina el interior.",
     },
-    config: { type: "luminosa", direction: "organique", colors: ["blanc"], size: "30x40", frame: false, lightType: "table", lightDiffusion: "interieure", texture: "lisse" },
+    config: { type: "luminosa", direction: "organique", colors: ["gris", "bleu"], size: "30x40", frame: false, lightType: "table", lightDiffusion: "interieure" },
   },
   "perroquet-lumineux": {
     prompt: {
-      fr: "Sculpture murale en papier mâché d’un perroquet perché sur une branche. Plumage vert émeraude, or et cuivré, branche blanche qui ondule comme une liane. Une lumière intégrée éclaire discrètement l’ensemble, entre nature et rêve.",
-      en: "Papier-mâché wall sculpture of a parrot perched on a branch. Emerald green, gold and copper plumage, white branch winding like a vine. An integrated light softly illuminates the whole piece, between nature and dream.",
-      es: "Escultura mural de papel maché de un loro posado sobre una rama. Plumaje verde esmeralda, dorado y cobrizo, rama blanca que ondula como una liana. Una luz integrada ilumina discretamente el conjunto, entre la naturaleza y el sueño.",
+      fr: "Sculpture murale en papier mâché d’un perroquet à facettes, comme un origami, aux reflets vert émeraude, turquoise et or, avec une douce lumière intérieure. Il est perché en haut d’une grande branche blanche et anguleuse, placée en diagonale. De fines lianes blanches torsadées s’enroulent autour et s’échappent sur les côtés. Pièce tout en hauteur, sans cadre.",
+      en: "Papier-mâché wall sculpture of a faceted parrot, like origami, with emerald green, turquoise and gold reflections and a soft inner light. It is perched at the top of a large angular white branch set on the diagonal. Thin twisted white vines wind around it and escape at the sides. Tall vertical piece, no frame.",
+      es: "Escultura mural de papel maché de un loro facetado, como un origami, con reflejos verde esmeralda, turquesa y dorado, y una suave luz interior. Está posado en lo alto de una gran rama blanca y angulosa, colocada en diagonal. Finas lianas blancas retorcidas la rodean y escapan por los lados. Pieza vertical y alta, sin marco.",
     },
-    config: { type: "mural", direction: "figuratif", colors: ["vert", "dore", "blanc"], size: "50x70", frame: false, texture: "relief" },
+    config: { type: "mural", direction: "figuratif", colors: ["vert", "turquoise", "dore", "blanc"], size: "50x70", frame: false, texture: "relief" },
   },
   rugissement: {
     prompt: {
-      fr: "Tête de lion murale en papier mâché, gueule ouverte et crocs visibles, qui surgit de son cadre. Facettes inspirées de l’origami, visage blanc, coulures de peinture orange et saumon dans la crinière, rouge, jaune et doré sur le museau.",
-      en: "Papier-mâché wall sculpture of a lion’s head, jaws open and fangs showing, bursting out of its frame. Origami-inspired facets, white face, drips of orange and salmon paint in the mane, red, yellow and gold on the muzzle.",
-      es: "Cabeza de león mural de papel maché, con las fauces abiertas y los colmillos a la vista, que surge de su marco. Facetas inspiradas en el origami, rostro blanco, pintura naranja y salmón que chorrea por la melena, rojo, amarillo y dorado en el hocico.",
+      fr: "Tête de lion murale en papier mâché, vue de face, gueule ouverte et crocs visibles. Visage blanc aux larges facettes d’origami. Peinture rouge et or versée sur un œil et sur le museau. Crinière plate et anguleuse, en pointe vers le bas, couleur crème avec des éclaboussures orange et saumon. Fin cadre noir au fond vide.",
+      en: "Papier-mâché wall sculpture of a lion’s head seen from the front, jaws open and fangs showing. White face with broad origami facets. Red and gold paint poured over one eye and the muzzle. Flat angular mane coming to a point at the bottom, cream with orange and salmon splashes. Thin black frame with an empty background.",
+      es: "Cabeza de león mural de papel maché, vista de frente, con las fauces abiertas y los colmillos a la vista. Rostro blanco de amplias facetas de origami. Pintura roja y dorada vertida sobre un ojo y el hocico. Melena plana y angulosa, terminada en punta hacia abajo, de color crema con salpicaduras naranjas y salmón. Marco negro fino con fondo vacío.",
     },
-    config: { type: "mural", direction: "origami", colors: ["blanc", "orange", "rouge", "jaune"], size: "50x70", frame: true, frameColor: "noir", frameMaterial: "metal" },
+    config: { type: "mural", direction: "origami", colors: ["blanc", "orange", "rouge", "dore"], size: "50x70", frame: true, frameColor: "noir", frameMaterial: "metal" },
   },
   "support-a-vins": {
     prompt: {
-      fr: "Meuble à vin sculptural en papier mâché. Des formes ondulantes, presque liquides, entourent les bouteilles comme une vague. Alvéoles dorées à l’intérieur, comme une ruche ou un corail, éclairage chaud intégré et plateau supérieur doré.",
-      en: "Sculptural papier-mâché wine cabinet. Undulating, almost liquid shapes wrap around the bottles like a wave. Golden cells inside, like a beehive or coral, warm integrated lighting and a golden top.",
-      es: "Mueble para vinos escultural de papel maché. Formas ondulantes, casi líquidas, rodean las botellas como una ola. Alveolos dorados en el interior, como una colmena o un coral, iluminación cálida integrada y superficie superior dorada.",
+      fr: "Meuble à vin sculptural en papier mâché, haut et posé au sol. Grandes vagues blanches et mates qui s’enroulent autour de trois niches, où reposent des bouteilles à l’horizontale. Dans les niches, une dentelle percée comme du corail, éclairée de l’intérieur par une lumière chaude. Plateau supérieur ondulé, couleur bronze doré.",
+      en: "Tall sculptural papier-mâché wine cabinet standing on the floor. Large matte white waves wrap around three niches where bottles lie horizontally. Inside the niches, pierced lacework like coral, lit from within by warm light. Wavy top in golden bronze.",
+      es: "Mueble para vinos escultural de papel maché, alto y apoyado en el suelo. Grandes olas blancas y mates se enroscan alrededor de tres nichos donde descansan botellas en horizontal. Dentro de los nichos, un encaje perforado como el coral, iluminado desde dentro con luz cálida. Superficie superior ondulada, de color bronce dorado.",
     },
-    config: { type: "objeto", direction: "organique", colors: ["dore"], size: "70x100", frame: false, texture: "relief" },
+    config: { type: "objeto", direction: "oceanique", colors: ["blanc", "dore"], size: "70x100", frame: false, texture: "relief" },
   },
   "symphonie-florale": {
     prompt: {
-      fr: "Sculpture murale en papier mâché d’un violon suspendu, entouré de branches fleuries. Ses cordes sont des lignes de lumière LED verte qui traversent le corps blanc de l’instrument. Ambiance poétique et végétale.",
-      en: "Papier-mâché wall sculpture of a suspended violin surrounded by flowering branches. Its strings are lines of green LED light running across the white body of the instrument. Poetic, botanical mood.",
-      es: "Escultura mural de papel maché de un violín suspendido, rodeado de ramas floridas. Sus cuerdas son líneas de luz LED verde que recorren el cuerpo blanco del instrumento. Ambiente poético y vegetal.",
+      fr: "Sculpture murale en papier mâché d’un violon blanc, plus haut que le cadre noir qui le porte. Une branche aux feuilles dorées s’enroule autour de l’instrument, avec trois grandes fleurs vert sombre et or aux étamines orange. Un archet blanc traverse le violon en diagonale. Fines cordes lumineuses, ouïes noires. Fond vide.",
+      en: "Papier-mâché wall sculpture of a white violin, taller than the black frame that holds it. A branch with golden leaves winds around the instrument, with three large dark green and gold flowers with orange stamens. A white bow crosses the violin diagonally. Thin glowing strings, black f-holes. Empty background.",
+      es: "Escultura mural de papel maché de un violín blanco, más alto que el marco negro que lo sostiene. Una rama de hojas doradas se enrosca alrededor del instrumento, con tres grandes flores verde oscuro y dorado de estambres naranjas. Un arco blanco cruza el violín en diagonal. Finas cuerdas luminosas, efes negras. Fondo vacío.",
     },
-    config: { type: "mural", direction: "botanique", colors: ["blanc", "vert"], size: "50x70", frame: true, frameMaterial: "bois" },
+    config: { type: "mural", direction: "botanique", colors: ["blanc", "dore", "vert"], size: "50x70", frame: true, frameColor: "noir", frameMaterial: "bois", texture: "relief" },
   },
   "tete-de-cerf": {
     prompt: {
-      fr: "Tête de cerf murale en papier mâché, aux facettes géométriques inspirées de l’origami. Surface blanche et mate, fines lignes dorées qui soulignent les arêtes, quelques facettes bleu pâle et bois dorés. Composition centrée, élégante et épurée.",
-      en: "Papier-mâché wall sculpture of a deer head with origami-inspired geometric facets. Matte white surface, thin golden lines along the edges, a few pale blue facets and golden antlers. Centred, elegant and uncluttered composition.",
-      es: "Cabeza de ciervo mural de papel maché, con facetas geométricas inspiradas en el origami. Superficie blanca y mate, finas líneas doradas que marcan las aristas, algunas facetas azul pálido y astas doradas. Composición centrada, elegante y depurada.",
+      fr: "Tête de cerf murale en papier mâché, à grandes facettes d’origami. Surface blanche et mate ; sur une partie du visage et du museau, des triangles bleu pâle façon aquarelle, soulignés de lignes dorées. Grands bois dorés et anguleux qui dépassent au-dessus d’un fin cadre noir au fond vide.",
+      en: "Papier-mâché wall sculpture of a deer head with large origami facets. Matte white surface; on part of the face and muzzle, pale blue watercolour-like triangles outlined with golden lines. Large angular golden antlers rising above a thin black frame with an empty background.",
+      es: "Cabeza de ciervo mural de papel maché, con grandes facetas de origami. Superficie blanca y mate; en una parte del rostro y del hocico, triángulos azul pálido como de acuarela, marcados con líneas doradas. Grandes astas doradas y angulosas que sobresalen por encima de un fino marco negro con fondo vacío.",
     },
     config: { type: "mural", direction: "origami", colors: ["blanc", "dore", "bleu"], size: "50x70", frame: true, frameColor: "noir", frameMaterial: "metal" },
   },
   "tete-de-cerf-fragmentee": {
     prompt: {
-      fr: "Tête de cerf murale en papier mâché, faite de pièces anguleuses assemblées comme un origami. Structure ajourée qui laisse voir l’intérieur, peinture noire nuancée à l’effet métallique brut, bois dorés très contrastés. Elle semble flotter dans son cadre.",
-      en: "Papier-mâché wall sculpture of a deer head made of angular pieces assembled like origami. Openwork structure revealing the inside, shaded black paint with a raw metallic effect, strongly contrasting golden antlers. It seems to float in its frame.",
-      es: "Cabeza de ciervo mural de papel maché, hecha de piezas angulares ensambladas como un origami. Estructura calada que deja ver el interior, pintura negra matizada con efecto metálico bruto, astas doradas muy contrastadas. Parece flotar en su marco.",
+      fr: "Tête de cerf murale en papier mâché, vue de face, faite de triangles assemblés comme un origami. Peinture noire brossée de gris, effet métal usé. Sur le museau, plusieurs triangles sont ouverts et laissent voir l’intérieur sombre. Grands bois dorés et anguleux qui dépassent au-dessus d’un fin cadre noir au fond vide.",
+      en: "Papier-mâché wall sculpture of a deer head seen from the front, made of triangles assembled like origami. Black paint brushed with grey, worn metal effect. On the muzzle, several triangles are open and reveal the dark inside. Large angular golden antlers rising above a thin black frame with an empty background.",
+      es: "Cabeza de ciervo mural de papel maché, vista de frente, hecha de triángulos ensamblados como un origami. Pintura negra cepillada con gris, efecto de metal gastado. En el hocico, varios triángulos están abiertos y dejan ver el interior oscuro. Grandes astas doradas y angulosas que sobresalen por encima de un fino marco negro con fondo vacío.",
     },
-    config: { type: "mural", direction: "origami", colors: ["noir", "dore"], size: "50x70", frame: true, frameColor: "noir", frameMaterial: "metal" },
+    config: { type: "mural", direction: "origami", colors: ["noir", "gris", "dore"], size: "50x70", frame: true, frameColor: "noir", frameMaterial: "metal" },
   },
   trajectoire: {
     prompt: {
-      fr: "Sculpture murale en papier mâché au relief organique, traversée par une trajectoire de capsules de café recyclées et dorées. Les éléments dorés avancent sur la surface texturée comme un chemin en mouvement.",
-      en: "Papier-mâché wall sculpture with an organic relief, crossed by a trajectory of recycled golden coffee capsules. The golden elements travel over the textured surface like a path in motion.",
-      es: "Escultura mural de papel maché con relieve orgánico, atravesada por una trayectoria de cápsulas de café recicladas y doradas. Los elementos dorados avanzan sobre la superficie texturizada como un camino en movimiento.",
+      fr: "Relief mural en papier mâché blanc cassé et mat, sur un panneau rectangulaire. Une trentaine de petites cavités rondes, dorées à l’intérieur (capsules de café recyclées), forment une large bande sinueuse du haut à gauche jusqu’au bas à droite. Autour, de fines lignes en relief ondulent comme des courbes de niveau. Cadre en chêne clair, avec un espace vide autour du panneau.",
+      en: "Matte off-white papier-mâché wall relief on a rectangular panel. About thirty small round cavities, golden inside (recycled coffee capsules), form a wide winding band from the top left to the bottom right. Around them, thin raised lines ripple like contour lines on a map. Light oak frame, with an empty gap around the panel.",
+      es: "Relieve mural de papel maché blanco roto y mate, sobre un panel rectangular. Una treintena de pequeñas cavidades redondas, doradas por dentro (cápsulas de café recicladas), forman una ancha banda sinuosa desde arriba a la izquierda hasta abajo a la derecha. Alrededor, finas líneas en relieve ondulan como curvas de nivel. Marco de roble claro, con un espacio vacío alrededor del panel.",
     },
-    config: { type: "mural", direction: "abstrait", colors: ["dore"], size: "50x70", frame: false, texture: "relief" },
+    config: { type: "mural", direction: "organique", colors: ["blanc", "dore"], size: "50x70", frame: true, frameColor: "dore", frameMaterial: "bois", texture: "relief" },
   },
 };
