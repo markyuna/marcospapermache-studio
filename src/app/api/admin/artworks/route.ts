@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { supabaseAdmin } from "@/lib/supabase";
 import { requireAdmin } from "@/lib/admin-auth";
+import { optimizeImage } from "@/lib/optimize-image";
 
 function slugify(value: string) {
   return value
@@ -117,6 +118,22 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Before anything is saved, so an unreadable file leaves no half-made artwork.
+    const optimizedImages: { buffer: Buffer; contentType: string }[] = [];
+
+    for (const file of files) {
+      try {
+        const { buffer, contentType } = await optimizeImage(file);
+        optimizedImages.push({ buffer, contentType });
+      } catch (error) {
+        console.error("Erreur conversion image:", error);
+        return NextResponse.json(
+          { error: `Image illisible : ${file.name}. Utilisez un fichier JPG, PNG ou WebP.` },
+          { status: 400 }
+        );
+      }
+    }
+
     const { data: artwork, error: artworkError } = await supabaseAdmin
       .from("artworks")
       .insert({
@@ -164,20 +181,13 @@ export async function POST(request: NextRequest) {
       position: number;
     }[] = [];
 
-    for (let index = 0; index < files.length; index += 1) {
-      const file = files[index];
-      const extension = file.name.split(".").pop()?.toLowerCase() || "jpg";
-      const safeTitle = slugify(title);
-      const fileName = `${Date.now()}-${index}.${extension}`;
-      const storagePath = `${safeTitle}/${fileName}`;
-
-      const arrayBuffer = await file.arrayBuffer();
-      const buffer = Buffer.from(arrayBuffer);
+    for (const [index, { buffer, contentType }] of optimizedImages.entries()) {
+      const storagePath = `${slug}/${Date.now()}-${index}.webp`;
 
       const { error: uploadError } = await supabaseAdmin.storage
         .from("artworks")
         .upload(storagePath, buffer, {
-          contentType: file.type || "image/jpeg",
+          contentType,
           upsert: false,
         });
 
