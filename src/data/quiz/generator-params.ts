@@ -111,6 +111,7 @@ export interface GeneratorPrefill {
   frame?: boolean;
   frameColor?: FrameColor;
   frameMaterial?: FrameMaterial;
+  frameGlass?: boolean;
   lightType?: LightType;
   lightDiffusion?: LightDiffusion;
   texture?: Texture;
@@ -136,6 +137,7 @@ export function buildGeneratorQuery(
       if (config.frame && config.frameMaterial) {
         params.set("frameMaterial", config.frameMaterial);
       }
+      if (config.frame && config.frameGlass) params.set("frameGlass", "1");
     }
     if (config.type === "luminosa") {
       if (config.lightType) params.set("lightType", config.lightType);
@@ -197,6 +199,8 @@ export function parseGeneratorParams(params: {
   const frameMaterial = pick(params.get("frameMaterial"), FRAME_MATERIALS);
   if (frameMaterial) prefill.frameMaterial = frameMaterial;
 
+  if (params.get("frameGlass") === "1") prefill.frameGlass = true;
+
   const lightType = pick(params.get("lightType"), LIGHT_TYPES);
   if (lightType) prefill.lightType = lightType;
 
@@ -240,6 +244,7 @@ export function quizConfigToSelection(
     ...(isWall && config.frame && config.frameMaterial
       ? { frameMaterial: PANEL_FRAME_MATERIAL[config.frameMaterial] }
       : {}),
+    frameGlass: isWall && config.frame && config.frameGlass === true,
     // Light placement and diffusion only exist for light sculptures.
     ...(isLight && config.lightType
       ? { lightType: PANEL_LIGHT_TYPE[config.lightType] }
@@ -285,6 +290,7 @@ export function parseGeneratorConfig(value: unknown): GeneratorConfig | null {
     frame: v.frame,
     ...(frameColor ? { frameColor } : {}),
     ...(frameMaterial ? { frameMaterial } : {}),
+    ...(v.frameGlass === true ? { frameGlass: true } : {}),
     ...(lightType ? { lightType } : {}),
     ...(lightDiffusion ? { lightDiffusion } : {}),
     ...(texture ? { texture } : {}),

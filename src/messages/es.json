@@ -720,6 +720,8 @@
       "withFrameDescription": "Integración en un marco fino y abierto, donde la escultura interactúa con la estructura sin quedar encerrada.",
       "frameColor": "Color del marco",
       "frameMaterial": "Material del marco",
+      "frameGlass": "Vidrio transparente",
+      "frameGlassDescription": "La escultura va montada sobre un vidrio: detrás se ven la pared y su sombra, con un leve reflejo.",
       "objectSizeLabel": "Tamaño del objeto",
       "objectUsageLabel": "Uso",
       "objectFinishLabel": "Acabado",

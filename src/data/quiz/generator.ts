@@ -42,6 +42,8 @@ export interface GeneratorConfig {
   frame: boolean;
   frameColor?: FrameColor;
   frameMaterial?: FrameMaterial;
+  // Sculpture mounted on a clear glass pane. Never set by the quiz.
+  frameGlass?: boolean;
   // Optional: results saved before these questions existed have none.
   lightType?: LightType;
   lightDiffusion?: LightDiffusion;

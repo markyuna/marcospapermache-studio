@@ -207,6 +207,18 @@ const FRAME_MATERIAL_PROMPTS: Record<FrameMaterialId, string> = {
   wood: "wood",
 };
 
+// Glass is only noticeable through what it does to the light, so the reflection
+// and the shadow on the wall behind are spelled out.
+const GLASS_MOUNT_PROMPT =
+  "the sculpture is mounted on the front surface of the glass pane, which fills the whole frame opening, " +
+  "the pane stands a few centimetres in front of a plain light wall, the same wall is visible through the glass and around the frame, " +
+  "the glass is clearly noticeable: a soft diagonal window reflection and pale light streaks on the empty areas of the pane, a thin bright glass edge along the frame, " +
+  "the sculpture casts a soft blurred shadow on the wall behind the glass, shifted to one side with a visible gap, " +
+  "clear depth between sculpture, glass and wall, the reflections never hide the sculpture, ";
+
+const GLASS_FRAME_RULES =
+  "flat frame only, visible frame structure, no invisible frame, no opaque backing, no grey or colored panel behind the sculpture, no canvas, no shadow box, no display case, no glass in front of the sculpture";
+
 const OBJECT_USAGE_PROMPTS: Record<ObjectUsageId, string> = {
   table:
     "designed for a table or console display, front-facing studio object presentation",
@@ -280,6 +292,9 @@ export type GenerationSelection = {
   withFrame: boolean;
   frameColor: FrameColorId;
   frameMaterial: FrameMaterialId;
+  // The sculpture is mounted on a clear glass pane held by the frame. Only read
+  // when there is a frame.
+  frameGlass: boolean;
   objectSize: ObjectSizeId;
   objectUsage: ObjectUsageId;
   objectFinish: ObjectFinishId;
@@ -308,6 +323,7 @@ export const DEFAULT_GENERATION_SELECTION: Omit<GenerationSelection, "prompt"> =
   withFrame: false,
   frameColor: "black",
   frameMaterial: "metal",
+  frameGlass: false,
   objectSize: "medium",
   objectUsage: "table",
   objectFinish: "matte",
@@ -376,7 +392,10 @@ export function buildGenerationPrompt(
       const colorPrompt = FRAME_COLOR_PROMPTS[selection.frameColor];
       const materialPrompt = FRAME_MATERIAL_PROMPTS[selection.frameMaterial];
 
-      const frameDescription = `clearly visible thin flat open ${colorPrompt ?? "black"} ${materialPrompt ?? "metal"} frame`;
+      const frameName = `${colorPrompt ?? "black"} ${materialPrompt ?? "metal"} frame`;
+      const frameDescription = selection.frameGlass
+        ? `clearly visible flat ${frameName} fitted with one large pane of clear transparent glass`
+        : `clearly visible thin flat open ${frameName}`;
 
       basePrompt +=
         `, designed as framed wall art, ${frameDescription}, ` +
@@ -385,12 +404,17 @@ export function buildGenerationPrompt(
         "comfortable and even margin around the full frame, " +
         "no cropped frame, no cut frame, no partial frame, no cut-off corners, " +
         "the frame is an essential and visible part of the artwork, " +
-        "the sculpture is physically attached to and integrated into the frame, " +
+        (selection.frameGlass
+          ? GLASS_MOUNT_PROMPT
+          : "the sculpture is physically attached to and integrated into the frame, ") +
         "the sculpture may interact with the inner edges of the frame, " +
         "but the outer perimeter of the frame must remain entirely visible and readable, " +
         "zoomed out slightly so the whole frame fits naturally inside the image, " +
         "neutral studio-style presentation, no room staging, no furniture, no large decorative background, " +
-        "premium contemporary art photography, realistic handmade texture, subtle natural shadows, open frame only, flat frame only, visible frame structure, no invisible frame, no box frame, no shadow box, no display case, no glass enclosure";
+        "premium contemporary art photography, realistic handmade texture, subtle natural shadows, " +
+        (selection.frameGlass
+          ? GLASS_FRAME_RULES
+          : "open frame only, flat frame only, visible frame structure, no invisible frame, no box frame, no shadow box, no display case, no glass enclosure");
 
       if (style?.framed) {
         basePrompt += `, ${style.framed}`;
