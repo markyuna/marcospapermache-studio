@@ -1411,7 +1411,7 @@
       "pieceMaterials": "Matériaux : {materials}.",
       "pieceQuestion": "Que souhaitez-vous savoir ?",
       "makingNoStory": "« {title} » n’a pas encore son propre récit d’atelier, mais voici comment Marcos fabrique ses sculptures.",
-      "technique": "Tout commence par une structure en carton. Marcos prépare ensuite sa pâte à papier mâché : du carton de boîtes à œufs, de la colle blanche de menuisier et de la glycérine liquide, qui la rend souple.\n\nLa pièce est modelée à la main. Une fois sèche, elle reçoit une couche de gesso liquide, puis elle est poncée avant la peinture.",
+      "technique": "Tout commence par une structure en carton. Marcos prépare ensuite sa pâte à papier mâché : du carton de boîtes à œufs, de la colle blanche de menuisier et de la glycérine liquide, qui la rend souple. Pour les détails de finition, la maïzena rend la pâte plus fine et plus lisse.\n\nLa pièce est modelée à la main. Une fois sèche, elle reçoit une couche de gesso liquide, puis elle est poncée avant la peinture.",
       "availableAt": "Oui, « {title} » est disponible au prix de {price} €.",
       "available": "Oui, « {title} » est disponible.",
       "sold": "« {title} » a déjà trouvé sa place chez quelqu’un. Marcos peut créer pour vous une pièce dans le même esprit.",

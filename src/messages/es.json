@@ -1411,7 +1411,7 @@
       "pieceMaterials": "Materiales: {materials}.",
       "pieceQuestion": "¿Qué te gustaría saber?",
       "makingNoStory": "«{title}» todavía no tiene su propia historia de taller, pero así fabrica Marcos sus esculturas.",
-      "technique": "Todo empieza con una estructura de cartón. Marcos prepara después su masa de papel maché con cartón de huevo, cola blanca de carpintero y glicerina líquida, que la hace flexible.\n\nLa pieza se modela a mano. Una vez seca, recibe una capa de yeso líquido (gesso) y se lija antes de la pintura.",
+      "technique": "Todo empieza con una estructura de cartón. Marcos prepara después su masa de papel maché con cartón de huevo, cola blanca de carpintero y glicerina líquida, que la hace flexible. Para los detalles de acabado, la maicena vuelve la masa más fina y lisa.\n\nLa pieza se modela a mano. Una vez seca, recibe una capa de yeso líquido (gesso) y se lija antes de la pintura.",
       "availableAt": "Sí, «{title}» está disponible por {price} €.",
       "available": "Sí, «{title}» está disponible.",
       "sold": "«{title}» ya encontró su lugar en casa de alguien. Marcos puede crear para ti una pieza con el mismo espíritu.",
