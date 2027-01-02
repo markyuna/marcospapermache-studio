@@ -51,7 +51,7 @@ Public:
 - `GET /api/assistant/artworks?locale=` — localized sculpture facts for the site assistant
 
 Admin (all require `requireAdmin()` from `src/lib/admin-auth.ts`):
-- `/api/admin/artworks` — artwork CRUD
+- `/api/admin/artworks` — artwork CRUD. `PATCH` takes `{ changes, expected }`: only the changed fields are written, and a field stored since the page was opened returns 409 (`src/lib/artwork-fields.ts`; add new editable columns there)
 - `/api/admin/artworks/[id]/images` — image upload/delete per artwork
 - `/api/admin/artworks/[id]/cutout` — upload/delete the transparent cut-out used by "Voir chez moi"
 - `/api/admin/commandes/[id]` — order detail & status updates

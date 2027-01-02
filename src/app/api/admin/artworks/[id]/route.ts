@@ -3,6 +3,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { supabaseAdmin } from "@/lib/supabase";
 import { requireAdmin } from "@/lib/admin-auth";
+import {
+  ARTWORK_FIELD_LABELS,
+  ARTWORK_FIELDS,
+  toFieldText,
+  type ArtworkField,
+} from "@/lib/artwork-fields";
 
 type RouteContext = {
   params: Promise<{
@@ -10,10 +16,18 @@ type RouteContext = {
   }>;
 };
 
-function normalizeOptionalString(value: unknown) {
-  return typeof value === "string" && value.trim() ? value.trim() : null;
+/** Turns the form's text back into what the column stores. */
+function toColumnValue(field: ArtworkField, text: string) {
+  if (field === "is_featured") return text === "true";
+  if (!text) return null;
+  return field === "year" ? Number(text) : text;
 }
 
+/**
+ * Updates only the fields listed in `changes`. `expected` holds what the admin
+ * page had read for each of them: if someone stored something else since, nothing
+ * is written and the admin is told.
+ */
 export async function PATCH(request: NextRequest, context: RouteContext) {
   const auth = await requireAdmin();
   if (!auth.ok) {
@@ -24,131 +38,126 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     const { id } = await context.params;
     const body = await request.json();
 
-    const title = typeof body?.title === "string" ? body.title.trim() : "";
-    const title_en = normalizeOptionalString(body?.title_en);
-    const title_es = normalizeOptionalString(body?.title_es);
+    // Pages opened before this format existed send every field at once.
+    if (!body?.changes || !body?.expected) {
+      return NextResponse.json(
+        {
+          error:
+            "Cette page est trop ancienne. Recharge-la avant d’enregistrer.",
+        },
+        { status: 409 }
+      );
+    }
 
-    const slug = typeof body?.slug === "string" ? body.slug.trim() : "";
+    const changes: Partial<Record<ArtworkField, string>> = {};
+    for (const field of ARTWORK_FIELDS) {
+      if (field in body.changes) {
+        changes[field] = toFieldText(field, body.changes[field]);
+      }
+    }
+    const changedFields = Object.keys(changes) as ArtworkField[];
 
-    const subtitle = normalizeOptionalString(body?.subtitle);
-    const subtitle_en = normalizeOptionalString(body?.subtitle_en);
-    const subtitle_es = normalizeOptionalString(body?.subtitle_es);
-
-    const description = normalizeOptionalString(body?.description);
-    const description_en = normalizeOptionalString(body?.description_en);
-    const description_es = normalizeOptionalString(body?.description_es);
-
-    const category = normalizeOptionalString(body?.category);
-    const category_en = normalizeOptionalString(body?.category_en);
-    const category_es = normalizeOptionalString(body?.category_es);
-
-    const dimensions = normalizeOptionalString(body?.dimensions);
-    const price = normalizeOptionalString(body?.price);
-
-    const materials = normalizeOptionalString(body?.materials);
-    const materials_en = normalizeOptionalString(body?.materials_en);
-    const materials_es = normalizeOptionalString(body?.materials_es);
-
-    const availability = normalizeOptionalString(body?.availability);
-    const availability_en = normalizeOptionalString(body?.availability_en);
-    const availability_es = normalizeOptionalString(body?.availability_es);
-
-    const etsy_url = normalizeOptionalString(body?.etsy_url);
-
-    const story_title = normalizeOptionalString(body?.story_title);
-    const story_title_en = normalizeOptionalString(body?.story_title_en);
-    const story_title_es = normalizeOptionalString(body?.story_title_es);
-    const story_content = normalizeOptionalString(body?.story_content);
-    const story_content_en = normalizeOptionalString(body?.story_content_en);
-    const story_content_es = normalizeOptionalString(body?.story_content_es);
-    const story_video_url = normalizeOptionalString(body?.story_video_url);
-
-    const parsedYear =
-      typeof body?.year === "number"
-        ? body.year
-        : typeof body?.year === "string" && body.year.trim()
-          ? Number(body.year)
-          : null;
-
-    const year =
-      typeof parsedYear === "number" && Number.isFinite(parsedYear)
-        ? parsedYear
-        : null;
-
-    const is_featured =
-      typeof body?.is_featured === "boolean" ? body.is_featured : false;
-
-    if (!title) {
+    if (changes.title === "") {
       return NextResponse.json(
         { error: "Le titre est requis." },
         { status: 400 }
       );
     }
 
-    if (!slug) {
+    if (changes.slug === "") {
       return NextResponse.json(
         { error: "Le slug est requis." },
         { status: 400 }
       );
     }
 
-    const { data: existingArtwork, error: slugCheckError } = await supabaseAdmin
+    if (changes.year && !/^\d+$/.test(changes.year)) {
+      return NextResponse.json(
+        { error: "L’année doit être un nombre valide." },
+        { status: 400 }
+      );
+    }
+
+    if (changedFields.length === 0) {
+      return NextResponse.json({ success: true });
+    }
+
+    const { data: current, error: currentError } = await supabaseAdmin
       .from("artworks")
-      .select("id")
-      .eq("slug", slug)
-      .neq("id", id)
+      .select("*")
+      .eq("id", id)
       .maybeSingle();
 
-    if (slugCheckError) {
-      console.error("Erreur vérification slug:", slugCheckError);
+    if (currentError) {
+      console.error("Erreur lecture artwork:", currentError);
       return NextResponse.json(
-        { error: "Impossible de vérifier le slug." },
+        { error: "Impossible de lire l’œuvre." },
         { status: 500 }
       );
     }
 
-    if (existingArtwork) {
+    if (!current) {
       return NextResponse.json(
-        { error: "Une autre œuvre utilise déjà ce slug." },
+        { error: "Cette œuvre n’existe plus." },
+        { status: 404 }
+      );
+    }
+
+    const conflicts = changedFields.filter((field) => {
+      const now = toFieldText(field, current[field]);
+      return (
+        now !== toFieldText(field, body.expected[field]) &&
+        now !== changes[field]
+      );
+    });
+
+    if (conflicts.length > 0) {
+      const names = conflicts
+        .map((field) => `« ${ARTWORK_FIELD_LABELS[field]} »`)
+        .join(", ");
+
+      return NextResponse.json(
+        {
+          error: `Rien n’a été enregistré : ${names} a changé depuis l’ouverture de cette page. Copie ton texte, recharge la page, puis recommence.`,
+        },
         { status: 409 }
       );
     }
 
+    if (changes.slug) {
+      const { data: existingArtwork, error: slugCheckError } = await supabaseAdmin
+        .from("artworks")
+        .select("id")
+        .eq("slug", changes.slug)
+        .neq("id", id)
+        .maybeSingle();
+
+      if (slugCheckError) {
+        console.error("Erreur vérification slug:", slugCheckError);
+        return NextResponse.json(
+          { error: "Impossible de vérifier le slug." },
+          { status: 500 }
+        );
+      }
+
+      if (existingArtwork) {
+        return NextResponse.json(
+          { error: "Une autre œuvre utilise déjà ce slug." },
+          { status: 409 }
+        );
+      }
+    }
+
     const { error: updateArtworkError } = await supabaseAdmin
       .from("artworks")
-      .update({
-        title,
-        title_en,
-        title_es,
-        slug,
-        subtitle,
-        subtitle_en,
-        subtitle_es,
-        description,
-        description_en,
-        description_es,
-        category,
-        category_en,
-        category_es,
-        year,
-        dimensions,
-        price,
-        materials,
-        materials_en,
-        materials_es,
-        availability,
-        availability_en,
-        availability_es,
-        etsy_url,
-        is_featured,
-        story_title,
-        story_title_en,
-        story_title_es,
-        story_content,
-        story_content_en,
-        story_content_es,
-        story_video_url,
-      })
+      .update(
+        Object.fromEntries(
+          changedFields.map((field) => [
+            field,
+            toColumnValue(field, changes[field] ?? ""),
+          ])
+        )
+      )
       .eq("id", id);
 
     if (updateArtworkError) {
