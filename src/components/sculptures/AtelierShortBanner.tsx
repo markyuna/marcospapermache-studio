@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
-const PLAYER_ORIGIN = "https://www.youtube-nocookie.com";
+const PLAYER_ORIGIN = "https://www.youtube.com";
 
 type Props = {
   videoId: string;
@@ -14,9 +14,10 @@ type Props = {
 
 /**
  * Small card for a vertical video (YouTube Short), looping without controls.
- * YouTube offers no way to remove the channel name and buttons it draws along
- * the edges of the player, so the player is much taller than the card: the
- * video stays centred in it and those edges are clipped away.
+ * The player keeps its usual 16:9 shape, where a vertical video sits in the
+ * middle between two black bars. It is sized so that the video is as wide as the
+ * card: the bars, and the channel name and logo YouTube draws in the corners,
+ * are clipped away. (A tall, narrow player stayed black.)
  */
 export default function AtelierShortBanner({ videoId, title }: Props) {
   const t = useTranslations("SculptureDetailPage.atelier");
@@ -115,7 +116,7 @@ export default function AtelierShortBanner({ videoId, title }: Props) {
             allow="autoplay; encrypted-media; picture-in-picture"
             tabIndex={isLocked ? -1 : 0}
             onLoad={listenToPlayer}
-            className={`absolute left-0 top-[-300px] h-[calc(100%+600px)] w-full border-0 ${
+            className={`absolute left-1/2 top-1/2 aspect-video w-[318%] max-w-none -translate-x-1/2 -translate-y-1/2 border-0 ${
               isLocked ? "pointer-events-none" : ""
             }`}
           />
