@@ -394,7 +394,27 @@ export default function AtelierCarousel({ images }: Props) {
   }
 
   return (
-    <div className="-mt-6">
+    <div>
+      <div className="mx-auto flex max-w-[1200px] items-center gap-5 px-4 md:px-6">
+        <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-neutral-500">
+          {t("carouselLabel")}
+        </p>
+        <span aria-hidden="true" className="h-px flex-1 bg-black/[0.08]" />
+        <button
+          type="button"
+          onClick={() => setUserPlaying(!isPlaying)}
+          aria-label={isPlaying ? t("pause") : t("play")}
+          title={isPlaying ? t("pause") : t("play")}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/[0.06] text-[#181512] transition-colors duration-300 hover:bg-black/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#181512]/60"
+        >
+          {isPlaying ? (
+            <Pause className="h-4 w-4" fill="currentColor" strokeWidth={0} />
+          ) : (
+            <Play className="ml-0.5 h-4 w-4" fill="currentColor" strokeWidth={0} />
+          )}
+        </button>
+      </div>
+
       <div
         ref={viewportRef}
         role="region"
@@ -423,22 +443,6 @@ export default function AtelierCarousel({ images }: Props) {
             </div>
           ))}
         </div>
-      </div>
-
-      <div className="mx-auto flex max-w-[1200px] justify-end px-4 md:px-6">
-        <button
-          type="button"
-          onClick={() => setUserPlaying(!isPlaying)}
-          aria-label={isPlaying ? t("pause") : t("play")}
-          title={isPlaying ? t("pause") : t("play")}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/[0.06] text-[#181512] transition-colors duration-300 hover:bg-black/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#181512]/60"
-        >
-          {isPlaying ? (
-            <Pause className="h-4 w-4" fill="currentColor" strokeWidth={0} />
-          ) : (
-            <Play className="ml-0.5 h-4 w-4" fill="currentColor" strokeWidth={0} />
-          )}
-        </button>
       </div>
 
       <Lightbox

@@ -1,4 +1,4 @@
-// src/components/sculptures/AtelierShortBanner.tsx
+// src/components/sculptures/AtelierShortPlayer.tsx
 
 "use client";
 
@@ -13,13 +13,13 @@ type Props = {
 };
 
 /**
- * Small card for a vertical video (YouTube Short), looping without controls.
+ * Vertical video (YouTube Short), looping without controls.
  * The player keeps its usual 16:9 shape, where a vertical video sits in the
  * middle between two black bars. It is sized so that the video is as wide as the
- * card: the bars, and the channel name and logo YouTube draws in the corners,
+ * frame: the bars, and the channel name and logo YouTube draws in the corners,
  * are clipped away. (A tall, narrow player stayed black.)
  */
-export default function AtelierShortBanner({ videoId, title }: Props) {
+export default function AtelierShortPlayer({ videoId, title }: Props) {
   const t = useTranslations("SculptureDetailPage.atelier");
 
   const frameRef = useRef<HTMLDivElement>(null);
@@ -97,31 +97,23 @@ export default function AtelierShortBanner({ videoId, title }: Props) {
   const isLocked = autoplay && hasStarted;
 
   return (
-    <div className="mx-auto mb-10 flex max-w-[1200px] flex-col items-center px-4 md:px-6">
-      {title ? (
-        <h2 className="mb-6 text-center text-2xl font-medium tracking-[-0.04em] text-[#181512] md:text-3xl">
-          {title}
-        </h2>
+    <div
+      ref={frameRef}
+      className="relative aspect-[9/16] w-full overflow-hidden rounded-[28px] bg-espresso-deep"
+    >
+      {src ? (
+        <iframe
+          ref={playerRef}
+          src={src}
+          title={title || t("videoTitle")}
+          allow="autoplay; encrypted-media; picture-in-picture"
+          tabIndex={isLocked ? -1 : 0}
+          onLoad={listenToPlayer}
+          className={`absolute left-1/2 top-1/2 aspect-video w-[318%] max-w-none -translate-x-1/2 -translate-y-1/2 border-0 ${
+            isLocked ? "pointer-events-none" : ""
+          }`}
+        />
       ) : null}
-
-      <div
-        ref={frameRef}
-        className="relative aspect-[3/4] w-[220px] overflow-hidden rounded-[20px] bg-espresso-deep shadow-[0_12px_32px_rgba(0,0,0,0.12)] md:w-[280px]"
-      >
-        {src ? (
-          <iframe
-            ref={playerRef}
-            src={src}
-            title={title || t("videoTitle")}
-            allow="autoplay; encrypted-media; picture-in-picture"
-            tabIndex={isLocked ? -1 : 0}
-            onLoad={listenToPlayer}
-            className={`absolute left-1/2 top-1/2 aspect-video w-[318%] max-w-none -translate-x-1/2 -translate-y-1/2 border-0 ${
-              isLocked ? "pointer-events-none" : ""
-            }`}
-          />
-        ) : null}
-      </div>
     </div>
   );
 }
