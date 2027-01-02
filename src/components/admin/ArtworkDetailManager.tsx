@@ -13,6 +13,13 @@ import {
   Upload,
 } from "lucide-react";
 
+import {
+  ARTWORK_FIELDS,
+  readArtworkFields,
+  toFieldText,
+  type ArtworkField,
+  type ArtworkFieldValues,
+} from "@/lib/artwork-fields";
 import { uploadImagesOneByOne } from "@/lib/upload-images";
 import ArtworkCutoutManager from "@/components/admin/ArtworkCutoutManager";
 
@@ -265,6 +272,66 @@ export default function ArtworkDetailManager({ artwork }: Props) {
   const [storyContentEs, setStoryContentEs] = useState(artwork.story_content_es ?? "");
   const [storyVideoUrl, setStoryVideoUrl] = useState(artwork.story_video_url ?? "");
 
+  /** Each editable column: what the form holds, and how to change it. */
+  const fields: Record<ArtworkField, [string, (value: string) => void]> = {
+    title: [title, setTitle],
+    title_en: [titleEn, setTitleEn],
+    title_es: [titleEs, setTitleEs],
+    slug: [slug, setSlug],
+    category: [category, setCategory],
+    category_en: [categoryEn, setCategoryEn],
+    category_es: [categoryEs, setCategoryEs],
+    year: [year, setYear],
+    subtitle: [subtitle, setSubtitle],
+    subtitle_en: [subtitleEn, setSubtitleEn],
+    subtitle_es: [subtitleEs, setSubtitleEs],
+    description: [description, setDescription],
+    description_en: [descriptionEn, setDescriptionEn],
+    description_es: [descriptionEs, setDescriptionEs],
+    dimensions: [dimensions, setDimensions],
+    price: [price, setPrice],
+    materials: [materials, setMaterials],
+    materials_en: [materialsEn, setMaterialsEn],
+    materials_es: [materialsEs, setMaterialsEs],
+    availability: [availability, setAvailability],
+    availability_en: [availabilityEn, setAvailabilityEn],
+    availability_es: [availabilityEs, setAvailabilityEs],
+    etsy_url: [etsyUrl, setEtsyUrl],
+    is_featured: [
+      String(isFeatured),
+      (value) => setIsFeatured(value === "true"),
+    ],
+    story_title: [storyTitle, setStoryTitle],
+    story_title_en: [storyTitleEn, setStoryTitleEn],
+    story_title_es: [storyTitleEs, setStoryTitleEs],
+    story_content: [storyContent, setStoryContent],
+    story_content_en: [storyContentEn, setStoryContentEn],
+    story_content_es: [storyContentEs, setStoryContentEs],
+    story_video_url: [storyVideoUrl, setStoryVideoUrl],
+  };
+
+  // What was stored when each field was last read. Only the fields that differ
+  // from it are sent, so a page left open cannot bring old texts back.
+  const [stored, setStored] = useState(() => readArtworkFields(artwork));
+  const [shownArtwork, setShownArtwork] = useState(artwork);
+
+  // After a refresh, the fields without unsaved edits take the latest values.
+  if (artwork !== shownArtwork) {
+    const latest = readArtworkFields(artwork);
+    const nextStored = { ...stored };
+
+    for (const field of ARTWORK_FIELDS) {
+      const [value, setValue] = fields[field];
+      if (toFieldText(field, value) !== stored[field]) continue;
+
+      nextStored[field] = latest[field];
+      if (latest[field] !== stored[field]) setValue(latest[field]);
+    }
+
+    setShownArtwork(artwork);
+    setStored(nextStored);
+  }
+
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [selectedStoryFiles, setSelectedStoryFiles] = useState<File[]>([]);
 
@@ -357,38 +424,10 @@ export default function ArtworkDetailManager({ artwork }: Props) {
     resetMessages();
 
     const trimmedTitle = title.trim();
-    const trimmedTitleEn = titleEn.trim();
-    const trimmedTitleEs = titleEs.trim();
-
-    const trimmedSlug = normalizeSlug(slug);
-
-    const trimmedCategory = category.trim();
-    const trimmedCategoryEn = categoryEn.trim();
-    const trimmedCategoryEs = categoryEs.trim();
-
-    const trimmedSubtitle = subtitle.trim();
-    const trimmedSubtitleEn = subtitleEn.trim();
-    const trimmedSubtitleEs = subtitleEs.trim();
-
-    const trimmedDescription = description.trim();
-    const trimmedDescriptionEn = descriptionEn.trim();
-    const trimmedDescriptionEs = descriptionEs.trim();
-
-    const trimmedDimensions = dimensions.trim();
-    const trimmedPrice = price.trim();
-
-    const trimmedMaterials = materials.trim();
-    const trimmedMaterialsEn = materialsEn.trim();
-    const trimmedMaterialsEs = materialsEs.trim();
-
-    const trimmedAvailability = availability.trim();
-    const trimmedAvailabilityEn = availabilityEn.trim();
-    const trimmedAvailabilityEs = availabilityEs.trim();
-
+    const trimmedSlug =
+      slug.trim() === stored.slug ? stored.slug : normalizeSlug(slug);
     const trimmedEtsyUrl = etsyUrl.trim();
     const trimmedYear = year.trim();
-
-    const parsedYear = parseYearValue(trimmedYear);
 
     if (!trimmedTitle) {
       setErrorMessage("Le titre français est requis.");
@@ -400,7 +439,7 @@ export default function ArtworkDetailManager({ artwork }: Props) {
       return;
     }
 
-    if (trimmedYear && parsedYear === null) {
+    if (trimmedYear && parseYearValue(trimmedYear) === null) {
       setErrorMessage("L’année doit être un nombre valide.");
       return;
     }
@@ -415,6 +454,23 @@ export default function ArtworkDetailManager({ artwork }: Props) {
       return;
     }
 
+    const changes: Partial<ArtworkFieldValues> = {};
+    const expected: Partial<ArtworkFieldValues> = {};
+
+    for (const field of ARTWORK_FIELDS) {
+      const value =
+        field === "slug" ? trimmedSlug : toFieldText(field, fields[field][0]);
+      if (value === stored[field]) continue;
+
+      changes[field] = value;
+      expected[field] = stored[field];
+    }
+
+    if (Object.keys(changes).length === 0) {
+      setFeedback("Aucune modification à enregistrer.");
+      return;
+    }
+
     try {
       setIsSavingArtwork(true);
 
@@ -423,54 +479,13 @@ export default function ArtworkDetailManager({ artwork }: Props) {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          title: trimmedTitle,
-          title_en: trimmedTitleEn || null,
-          title_es: trimmedTitleEs || null,
-
-          slug: trimmedSlug,
-
-          category: trimmedCategory || null,
-          category_en: trimmedCategoryEn || null,
-          category_es: trimmedCategoryEs || null,
-
-          year: parsedYear,
-
-          subtitle: trimmedSubtitle || null,
-          subtitle_en: trimmedSubtitleEn || null,
-          subtitle_es: trimmedSubtitleEs || null,
-
-          description: trimmedDescription || null,
-          description_en: trimmedDescriptionEn || null,
-          description_es: trimmedDescriptionEs || null,
-
-          dimensions: trimmedDimensions || null,
-          price: trimmedPrice || null,
-
-          materials: trimmedMaterials || null,
-          materials_en: trimmedMaterialsEn || null,
-          materials_es: trimmedMaterialsEs || null,
-
-          availability: trimmedAvailability || null,
-          availability_en: trimmedAvailabilityEn || null,
-          availability_es: trimmedAvailabilityEs || null,
-
-          etsy_url: trimmedEtsyUrl || null,
-          is_featured: isFeatured,
-
-          story_title: storyTitle.trim() || null,
-          story_title_en: storyTitleEn.trim() || null,
-          story_title_es: storyTitleEs.trim() || null,
-          story_content: storyContent.trim() || null,
-          story_content_en: storyContentEn.trim() || null,
-          story_content_es: storyContentEs.trim() || null,
-          story_video_url: storyVideoUrl.trim() || null,
-        }),
+        body: JSON.stringify({ changes, expected }),
       });
 
       await parseApiResponse(response, "Impossible de mettre à jour l’œuvre.");
 
       setSlug(trimmedSlug);
+      setStored({ ...stored, ...changes });
       setFeedback("Œuvre mise à jour avec succès.");
       refreshPage();
     } catch (error) {
