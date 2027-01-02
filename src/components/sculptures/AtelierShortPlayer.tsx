@@ -2,14 +2,21 @@
 
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
 const PLAYER_ORIGIN = "https://www.youtube.com";
+/** YouTube shows its buttons for about three seconds when a video starts. */
+const CONTROLS_FADE_MS = 3500;
+/** Without news from the player, uncover it: its play button may be needed. */
+const POSTER_TIMEOUT_MS = 6000;
 
 type Props = {
   videoId: string;
   title: string;
+  /** Picture shown while the video starts. */
+  posterUrl?: string | null;
 };
 
 /**
@@ -19,7 +26,11 @@ type Props = {
  * frame: the bars, and the channel name and logo YouTube draws in the corners,
  * are clipped away. (A tall, narrow player stayed black.)
  */
-export default function AtelierShortPlayer({ videoId, title }: Props) {
+export default function AtelierShortPlayer({
+  videoId,
+  title,
+  posterUrl,
+}: Props) {
   const t = useTranslations("SculptureDetailPage.atelier");
 
   const frameRef = useRef<HTMLDivElement>(null);
@@ -27,6 +38,7 @@ export default function AtelierShortPlayer({ videoId, title }: Props) {
   const [src, setSrc] = useState<string | null>(null);
   const [hasStarted, setHasStarted] = useState(false);
   const [autoplay, setAutoplay] = useState(true);
+  const [isPosterDone, setIsPosterDone] = useState(false);
 
   // The player is only loaded once the visitor gets close to it.
   useEffect(() => {
@@ -85,6 +97,15 @@ export default function AtelierShortPlayer({ videoId, title }: Props) {
     return () => window.removeEventListener("message", handleMessage);
   }, []);
 
+  useEffect(() => {
+    if (!src) return;
+    const timer = window.setTimeout(
+      () => setIsPosterDone(true),
+      hasStarted ? CONTROLS_FADE_MS : POSTER_TIMEOUT_MS
+    );
+    return () => window.clearTimeout(timer);
+  }, [src, hasStarted]);
+
   function listenToPlayer() {
     playerRef.current?.contentWindow?.postMessage(
       JSON.stringify({ event: "listening", id: videoId, channel: "widget" }),
@@ -95,6 +116,7 @@ export default function AtelierShortPlayer({ videoId, title }: Props) {
   // Until the video runs it stays tappable: some phones (iOS in low power mode)
   // block autoplay. Once it runs, taps can no longer bring up player controls.
   const isLocked = autoplay && hasStarted;
+  const showPoster = autoplay && !isPosterDone;
 
   return (
     <div
@@ -111,6 +133,19 @@ export default function AtelierShortPlayer({ videoId, title }: Props) {
           onLoad={listenToPlayer}
           className={`absolute left-1/2 top-1/2 aspect-video w-[318%] max-w-none -translate-x-1/2 -translate-y-1/2 border-0 ${
             isLocked ? "pointer-events-none" : ""
+          }`}
+        />
+      ) : null}
+
+      {posterUrl ? (
+        <Image
+          src={posterUrl}
+          alt=""
+          fill
+          unoptimized
+          sizes="280px"
+          className={`pointer-events-none object-cover transition-opacity duration-1000 ${
+            showPoster ? "opacity-100" : "opacity-0"
           }`}
         />
       ) : null}

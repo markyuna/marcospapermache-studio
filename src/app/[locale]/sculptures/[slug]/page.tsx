@@ -472,6 +472,7 @@ export default async function SculptureDetailPage({
         </Container>
         <AtelierStorySection
           artworkTitle={localizedArtwork.title}
+          coverUrl={coverImage}
           storyTitle={localizedArtwork.story_title}
           storyContent={localizedArtwork.story_content}
           storyVideoUrl={localizedArtwork.story_video_url}

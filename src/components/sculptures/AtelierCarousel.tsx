@@ -24,14 +24,14 @@ import type { ArtworkStoryImage } from "@/types/artwork";
 
 type Props = {
   images: ArtworkStoryImage[];
+  /** Side padding of the surrounding panel; the photos run edge to edge. */
+  gutterClassName: string;
 };
 
 /** Pixels the pointer must travel before a press becomes a drag. */
 const DRAG_THRESHOLD = 6;
 /** Delay before auto-scroll resumes after a touch interaction. */
 const TOUCH_RESUME_DELAY_MS = 1800;
-/** Max content width of the page, used to align the first card. */
-const CONTENT_MAX_WIDTH = 1200;
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -55,7 +55,7 @@ function wrap(value: number, length: number) {
 
 /** Auto-scroll speed in px/s, slightly faster on wide screens. */
 function getBaseSpeed(viewportWidth: number) {
-  return Math.min(60, Math.max(32, viewportWidth * 0.045));
+  return Math.min(36, Math.max(22, viewportWidth * 0.03));
 }
 
 type DragState = {
@@ -69,9 +69,10 @@ type DragState = {
   moved: boolean;
 };
 
-export default function AtelierCarousel({ images }: Props) {
+export default function AtelierCarousel({ images, gutterClassName }: Props) {
   const t = useTranslations("SculptureDetailPage.atelier");
 
+  const captionRef = useRef<HTMLParagraphElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const firstSetRef = useRef<HTMLDivElement>(null);
@@ -149,8 +150,9 @@ export default function AtelierCarousel({ images }: Props) {
       viewportWidthRef.current = viewportWidth;
 
       if (!hasAlignedRef.current) {
-        // Start with the first card aligned to the page content edge.
-        const inset = Math.max(16, (viewportWidth - CONTENT_MAX_WIDTH) / 2 + 24);
+        // Start with the first card aligned with the caption above it.
+        const captionLeft = captionRef.current?.getBoundingClientRect().left ?? 0;
+        const inset = captionLeft - viewport.getBoundingClientRect().left;
         offsetRef.current = wrap(-inset, setWidth);
         hasAlignedRef.current = true;
       } else if (previousSetWidth > 0 && previousSetWidth !== setWidth) {
@@ -354,7 +356,7 @@ export default function AtelierCarousel({ images }: Props) {
         tabIndex={isClone ? -1 : 0}
         onClick={() => openImage(index)}
         aria-label={t("openImage", { index: index + 1, total: images.length })}
-        className="group relative aspect-[4/5] w-[56vw] shrink-0 cursor-zoom-in overflow-hidden rounded-[28px] bg-[#efe8dc] shadow-[0_18px_40px_rgba(40,28,15,0.10)] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#181512]/60 focus-visible:ring-offset-4 focus-visible:ring-offset-[#f6f1ea] sm:w-[34vw] md:w-[250px] md:hover:-translate-y-1.5 md:hover:shadow-[0_28px_60px_rgba(40,28,15,0.18)] lg:w-[290px]"
+        className="group relative aspect-[4/5] w-[116px] shrink-0 cursor-zoom-in overflow-hidden rounded-[18px] bg-white/[0.06] ring-1 ring-white/10 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold md:w-[136px] md:hover:-translate-y-1 md:hover:ring-gold/60 lg:w-[150px]"
       >
         <Image
           src={image.image_url}
@@ -362,15 +364,15 @@ export default function AtelierCarousel({ images }: Props) {
           fill
           unoptimized
           draggable={false}
-          sizes="(max-width: 640px) 56vw, (max-width: 768px) 34vw, 290px"
+          sizes="150px"
           className="pointer-events-none select-none object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
         />
 
         <span
           aria-hidden="true"
-          className="absolute bottom-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/85 text-[#181512] shadow-[0_6px_18px_rgba(0,0,0,0.15)] backdrop-blur-md transition-transform duration-300 group-hover:scale-110"
+          className="absolute bottom-2 right-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-md transition-colors duration-300 group-hover:bg-gold group-hover:text-espresso-deep"
         >
-          <Plus className="h-4 w-4" strokeWidth={2.5} />
+          <Plus className="h-3 w-3" strokeWidth={2.5} />
         </span>
       </button>
     );
@@ -381,7 +383,7 @@ export default function AtelierCarousel({ images }: Props) {
   // A single photo doesn't need to loop: show it as one card.
   if (images.length === 1) {
     return (
-      <div className="mx-auto max-w-[1200px] px-4 md:px-6">
+      <div className={gutterClassName}>
         {renderCard(images[0], 0, false)}
         <Lightbox
           images={lightboxImages}
@@ -395,17 +397,20 @@ export default function AtelierCarousel({ images }: Props) {
 
   return (
     <div>
-      <div className="mx-auto flex max-w-[1200px] items-center gap-5 px-4 md:px-6">
-        <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-neutral-500">
+      <div className={`flex items-center gap-5 ${gutterClassName}`}>
+        <p
+          ref={captionRef}
+          className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#f5ece0]/65"
+        >
           {t("carouselLabel")}
         </p>
-        <span aria-hidden="true" className="h-px flex-1 bg-black/[0.08]" />
+        <span aria-hidden="true" className="h-px flex-1 bg-white/10" />
         <button
           type="button"
           onClick={() => setUserPlaying(!isPlaying)}
           aria-label={isPlaying ? t("pause") : t("play")}
           title={isPlaying ? t("pause") : t("play")}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/[0.06] text-[#181512] transition-colors duration-300 hover:bg-black/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#181512]/60"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#f5ece0] transition-colors duration-300 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
           {isPlaying ? (
             <Pause className="h-4 w-4" fill="currentColor" strokeWidth={0} />
@@ -420,7 +425,7 @@ export default function AtelierCarousel({ images }: Props) {
         role="region"
         aria-roledescription="carousel"
         aria-label={t("carouselLabel")}
-        className="relative w-full touch-pan-y select-none overflow-x-clip py-8 [-webkit-mask-image:linear-gradient(to_right,transparent,#000_5%,#000_95%,transparent)] [mask-image:linear-gradient(to_right,transparent,#000_5%,#000_95%,transparent)]"
+        className="relative w-full touch-pan-y select-none overflow-hidden pb-1 pt-4 [-webkit-mask-image:linear-gradient(to_right,transparent,#000_5%,#000_95%,transparent)] [mask-image:linear-gradient(to_right,transparent,#000_5%,#000_95%,transparent)]"
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
         onPointerDown={handlePointerDown}
@@ -437,7 +442,7 @@ export default function AtelierCarousel({ images }: Props) {
               key={copyIndex}
               ref={copyIndex === 0 ? firstSetRef : undefined}
               aria-hidden={copyIndex === 0 ? undefined : true}
-              className="flex shrink-0 gap-4 pr-4 md:gap-6 md:pr-6"
+              className="flex shrink-0 gap-3 pr-3 md:gap-4 md:pr-4"
             >
               {images.map((image, index) => renderCard(image, index, copyIndex !== 0))}
             </div>
