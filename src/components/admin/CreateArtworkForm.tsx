@@ -2,8 +2,42 @@
 
 import { useState } from "react";
 
+import { prepareImage } from "@/lib/upload-images";
+
 export default function CreateArtworkForm() {
   const [activeLang, setActiveLang] = useState<"fr" | "en" | "es">("fr");
+  const [isPreparing, setIsPreparing] = useState(false);
+  const [imageError, setImageError] = useState("");
+
+  // This form is sent by the browser itself, so the picked photos are replaced
+  // in the field by versions the server can read.
+  async function handleImagesChange(
+    event: React.ChangeEvent<HTMLInputElement>
+  ) {
+    const input = event.currentTarget;
+    const files = Array.from(input.files ?? []);
+
+    setImageError("");
+    setIsPreparing(true);
+
+    try {
+      const prepared: File[] = [];
+      for (const file of files) prepared.push(await prepareImage(file));
+
+      if (prepared.some((file, index) => file !== files[index])) {
+        const transfer = new DataTransfer();
+        prepared.forEach((file) => transfer.items.add(file));
+        input.files = transfer.files;
+      }
+    } catch (error) {
+      input.value = "";
+      setImageError(
+        error instanceof Error ? error.message : "Impossible de lire les images."
+      );
+    } finally {
+      setIsPreparing(false);
+    }
+  }
 
   const inputCls =
     "w-full rounded-lg border border-neutral-200 bg-paper-surface px-3 py-2 text-base outline-none transition focus:border-neutral-400 sm:text-sm";
@@ -33,8 +67,12 @@ export default function CreateArtworkForm() {
             multiple
             required
             accept="image/*"
+            onChange={handleImagesChange}
             className="block w-full rounded-lg border border-dashed border-neutral-300 bg-paper-base px-2 py-1.5 text-sm text-neutral-600 file:mr-3 file:rounded-md file:border-0 file:bg-neutral-900 file:px-3 file:py-1 file:text-xs file:font-medium file:text-white hover:file:bg-neutral-800"
           />
+          <p role="status" className="text-xs text-red-700 empty:hidden">
+            {imageError}
+          </p>
         </div>
         <div className="col-span-2 space-y-1">
           <label htmlFor="year" className={labelCls}>Année</label>
@@ -292,9 +330,10 @@ export default function CreateArtworkForm() {
 
       <button
         type="submit"
-        className="flex w-full items-center justify-center rounded-lg bg-neutral-950 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-800"
+        disabled={isPreparing}
+        className="flex w-full items-center justify-center rounded-lg bg-neutral-950 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:opacity-60"
       >
-        Ajouter l&apos;œuvre
+        {isPreparing ? "Préparation des photos…" : "Ajouter l’œuvre"}
       </button>
     </form>
   );
