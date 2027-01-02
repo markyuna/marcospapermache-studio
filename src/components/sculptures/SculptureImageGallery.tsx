@@ -4,6 +4,7 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import clsx from "clsx";
 
@@ -16,6 +17,7 @@ type Props = {
 };
 
 export default function SculptureImageGallery({ images, title }: Props) {
+  const t = useTranslations("ImageGallery");
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
@@ -67,7 +69,7 @@ export default function SculptureImageGallery({ images, title }: Props) {
             type="button"
             onClick={() => openLightbox(safeActiveIndex)}
             className="relative block w-full text-left"
-            aria-label={`Ouvrir l'image de ${title} en grand`}
+            aria-label={t("openImage", { title })}
           >
             <div className="relative w-full aspect-[4/5]">
               <Image
@@ -88,7 +90,7 @@ export default function SculptureImageGallery({ images, title }: Props) {
             <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between p-4 opacity-0 transition duration-300 group-hover:opacity-100">
               <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/88 px-3 py-1.5 text-xs font-medium text-neutral-900 backdrop-blur-md">
                 <Expand className="h-3.5 w-3.5" />
-                Voir en grand
+                {t("viewLarge")}
               </span>
 
               {hasMultiple && (
@@ -105,7 +107,7 @@ export default function SculptureImageGallery({ images, title }: Props) {
               <button
                 type="button"
                 onClick={handlePrev}
-                aria-label="Image précédente"
+                aria-label={t("previousImage")}
                 className="absolute left-3 top-1/2 z-10 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/80 text-neutral-700 shadow-md backdrop-blur-sm transition duration-200 hover:bg-white hover:text-neutral-900 hover:shadow-lg"
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -114,7 +116,7 @@ export default function SculptureImageGallery({ images, title }: Props) {
               <button
                 type="button"
                 onClick={handleNext}
-                aria-label="Image suivante"
+                aria-label={t("nextImage")}
                 className="absolute right-3 top-1/2 z-10 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/80 text-neutral-700 shadow-md backdrop-blur-sm transition duration-200 hover:bg-white hover:text-neutral-900 hover:shadow-lg"
               >
                 <ChevronRight className="h-4 w-4" />
@@ -137,7 +139,7 @@ export default function SculptureImageGallery({ images, title }: Props) {
                     ? "border-black/70 opacity-100 shadow-[0_6px_18px_rgba(0,0,0,0.12)]"
                     : "border-black/10 opacity-60 hover:opacity-90"
                 )}
-                aria-label={`Afficher l'image ${index + 1}`}
+                aria-label={t("showImage", { number: index + 1 })}
                 aria-pressed={index === safeActiveIndex ? "true" : "false"}
               >
                 <Image
