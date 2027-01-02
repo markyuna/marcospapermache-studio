@@ -1452,5 +1452,19 @@
       "video": "Voir la vidéo",
       "etsy": "Voir sur Etsy"
     }
+  },
+  "ImageGallery": {
+    "viewLarge": "Voir en grand",
+    "openImage": "Ouvrir l’image de {title} en grand",
+    "previousImage": "Image précédente",
+    "nextImage": "Image suivante",
+    "showImage": "Afficher l’image {number}",
+    "fullScreen": "Galerie plein écran",
+    "close": "Fermer la galerie",
+    "label": "Galerie",
+    "untitled": "Image",
+    "showInGallery": "Afficher l’image {number} dans la galerie",
+    "download": "Télécharger",
+    "imageNumber": "Image {number}"
   }
 }

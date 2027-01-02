@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Download, Loader2, X } from "lucide-react";
 import clsx from "clsx";
+import { useTranslations } from "next-intl";
 
 type LightboxImage = {
   src: string;
@@ -28,8 +29,9 @@ export default function Lightbox({
   isOpen,
   onClose,
   showDownload = false,
-  downloadLabel = "Télécharger",
+  downloadLabel,
 }: Props) {
+  const t = useTranslations("ImageGallery");
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previouslyFocusedElementRef = useRef<HTMLElement | null>(null);
@@ -202,7 +204,7 @@ export default function Lightbox({
       className="fixed inset-0 z-[999999] bg-black/92 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
-      aria-label="Galerie plein écran"
+      aria-label={t("fullScreen")}
       onClick={handleClose}
     >
       <div className="pointer-events-none absolute inset-0 opacity-90">
@@ -219,7 +221,7 @@ export default function Lightbox({
           }}
           disabled={isDownloading}
           className="absolute right-[4.25rem] top-4 z-[1000001] inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/10 text-white backdrop-blur-md transition duration-300 hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-60 md:right-[4.75rem] md:top-6"
-          aria-label={downloadLabel}
+          aria-label={downloadLabel ?? t("download")}
         >
           {isDownloading ? (
             <Loader2 className="h-5 w-5 animate-spin" />
@@ -234,7 +236,7 @@ export default function Lightbox({
         type="button"
         onClick={handleClose}
         className="absolute right-4 top-4 z-[1000001] inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/10 text-white backdrop-blur-md transition duration-300 hover:bg-white/15 md:right-6 md:top-6"
-        aria-label="Fermer la galerie"
+        aria-label={t("close")}
       >
         <X className="h-5 w-5" />
       </button>
@@ -248,7 +250,7 @@ export default function Lightbox({
               goToPrevious();
             }}
             className="absolute left-3 top-1/2 z-[1000001] inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-white/10 text-white backdrop-blur-md transition duration-300 hover:bg-white/15 md:left-6"
-            aria-label="Image précédente"
+            aria-label={t("previousImage")}
           >
             <ChevronLeft className="h-6 w-6" />
           </button>
@@ -260,7 +262,7 @@ export default function Lightbox({
               goToNext();
             }}
             className="absolute right-3 top-1/2 z-[1000001] inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-white/10 text-white backdrop-blur-md transition duration-300 hover:bg-white/15 md:right-6"
-            aria-label="Image suivante"
+            aria-label={t("nextImage")}
           >
             <ChevronRight className="h-6 w-6" />
           </button>
@@ -295,11 +297,11 @@ export default function Lightbox({
           >
             <div className="min-w-0">
               <p className="text-[11px] uppercase tracking-[0.28em] text-white/40">
-                Galerie
+                {t("label")}
               </p>
 
               <h3 className="mt-1 truncate text-lg font-medium">
-                {image.alt || "Image"}
+                {image.alt || t("untitled")}
               </h3>
             </div>
 
@@ -329,14 +331,17 @@ export default function Lightbox({
                       ? "border-white/50 opacity-100 shadow-[0_12px_30px_rgba(0,0,0,0.4)]"
                       : "border-white/15 opacity-55 hover:opacity-100"
                   )}
-                  aria-label={`Afficher l’image ${
-                    thumbnailIndex + 1
-                  } dans la galerie`}
+                  aria-label={t("showInGallery", {
+                    number: thumbnailIndex + 1,
+                  })}
                   aria-pressed={thumbnailIndex === currentIndex ? "true" : "false"}
                 >
                   <Image
                     src={thumbnail.src}
-                    alt={thumbnail.alt || `Image ${thumbnailIndex + 1}`}
+                    alt={
+                      thumbnail.alt ||
+                      t("imageNumber", { number: thumbnailIndex + 1 })
+                    }
                     fill
                     unoptimized
                     sizes="64px"
