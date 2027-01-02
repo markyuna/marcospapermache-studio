@@ -64,7 +64,9 @@ export default function AtelierStorySection({
   if (!hasContent) return null;
 
   const shortId = storyVideoUrl ? getShortId(storyVideoUrl) : null;
-  const embedUrl = storyVideoUrl ? getEmbedUrl(storyVideoUrl) : null;
+  // A Short already plays in its banner: never show the same video twice.
+  const embedUrl =
+    storyVideoUrl && !shortId ? getEmbedUrl(storyVideoUrl) : null;
   // The banner shows the story title itself.
   const headingTitle = shortId ? "" : storyTitle;
 
