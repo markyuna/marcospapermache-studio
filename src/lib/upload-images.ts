@@ -1,13 +1,43 @@
 // Vercel rejects request bodies over 4.5 MB before they reach the API route,
 // so images are sent one per request and heavy ones are shrunk in the browser.
+// Photos in HEIC, which the server can't read, are converted there too.
 
 const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 const MAX_DIMENSION = 2400;
 
-async function shrinkImage(file: File): Promise<File> {
-  if (file.size <= MAX_UPLOAD_BYTES) return file;
+/**
+ * HEIC is the iPhone's photo format. Only Safari can display it, and the image
+ * library on the server can't read it. Checked on the content, because Windows
+ * gives these files no type.
+ */
+async function isHeic(file: File) {
+  const header = await file.slice(4, 32).text();
+  return (
+    /^ftyp(hei[cxms]|hev[cxms]|mif1|msf1)/.test(header) &&
+    !header.includes("avif")
+  );
+}
 
-  const bitmap = await createImageBitmap(file);
+async function decodeHeic(file: File) {
+  // Large decoder: only downloaded when there is a HEIC photo to convert.
+  const { heicTo } = await import("heic-to/next");
+  return heicTo({ blob: file, type: "bitmap" });
+}
+
+/** Makes a picked photo ready to send: HEIC and heavy files become a JPEG. */
+export async function prepareImage(file: File): Promise<File> {
+  const heic = await isHeic(file);
+  if (!heic && file.size <= MAX_UPLOAD_BYTES) return file;
+
+  let bitmap: ImageBitmap;
+  try {
+    bitmap = heic ? await decodeHeic(file) : await createImageBitmap(file);
+  } catch {
+    throw new Error(
+      `Impossible de lire ${file.name}. Enregistre la photo en JPEG et réessaie.`
+    );
+  }
+
   const scale = Math.min(1, MAX_DIMENSION / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(bitmap.width * scale);
@@ -44,7 +74,7 @@ export async function uploadImagesOneByOne(
 ) {
   for (const file of files) {
     const formData = new FormData();
-    formData.append("images", await shrinkImage(file));
+    formData.append("images", await prepareImage(file));
 
     await handleResponse(await fetch(url, { method: "POST", body: formData }));
     onUploaded(file);
